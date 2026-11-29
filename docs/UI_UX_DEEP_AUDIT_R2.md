@@ -137,3 +137,38 @@ The open items from R1/R2 were re-attacked with real tooling. Results:
   - listening: `--accent` → dark **7.68:1** (light 6.84:1, AA)
   - speaking/thermal/error: `--warn` → **7.08:1 dark / 7.89:1 light** (AAA)
 - `aria-live="polite"` confirmed on `#log`/`#examPanel`/`#scoreBox` in accessibility-tree snapshots, plus roles/labels. An actual assistive-tech pass and a GPU-backed session (mic + LLM) remain out of reach per the shared-GPU constraint.
+
+---
+
+## 6. Regression test coverage matrix (Playwright + @axe-core/playwright)
+
+The full suite lives in `tests/ui-ux-regression/` (Playwright, driven by `playwright.config.ts`, which auto-starts a dedicated plain-HTTP Kerstin instance on `127.0.0.1:8780` — `KERSTIN_TTS_BACKEND=none`, `KERSTIN_OLLAMA_KEEP_ALIVE=0m`, so **no GPU work or audio is triggered**; the suite never starts a conversation). Run via `npm run test:ui-ux` (~19 s, 34 tests) or `npm run test:ui-ux:headed`.
+
+| Audit ID | Fix | Spec file | Test name |
+|---|---|---|---|
+| R1-C1 | `--on-accent` label ratio (6.84 / 7.68) | `theme.spec.ts` | `R1 C1: light keeps white-on-accent primary (6.84:1)` · `R1 C1 + M4: semantic colors in dark mode (… AAA accents)` + AAA spec ratio pin |
+| R1-C2 | 320px reflow / select shrink | `layout.spec.ts` | `zero horizontal overflow with data extremes: *` (360/768/1440 × light/dark) |
+| R1-H5 + R2-H5 | Theme toggle, persistence, FOUC | `theme.spec.ts` | `toggle switches to … and sets aria-pressed` · `theme choice persists across reload (pre-paint, no FOUC flash)` |
+| R1-H1 | `:focus-visible` 2px ring, not obscured | `keyboard.spec.ts` | `focus-visible outline renders solid 2px on tabbed controls` · `focus is never obscured or clipped (2.4.11)` |
+| R1-H2 | Visually-hidden label on hint input | `axe.spec.ts` | `zero AA violations: *` (axe label/aria rules) |
+| R1-H3 | `--border-strong` control boundaries | `axe.spec.ts` | `color-contrast-enhanced passes on text content: *` (AAA contrast includes borders) |
+| R1-H4 | Reduced-motion scroll guard | `motion.spec.ts` | `app resolves instant scroll behavior under reduce (instrumented)` · `CSS motion clamp collapses transitions/animations` |
+| R1-M1 | Disabled tokens (no opacity ghosting) | `resilience.spec.ts` | `hint box is disabled until a session exists (no dead interactivity)` |
+| R1-M2/R2-2.5.5/2.5.8 | 24px floor, 44px touch tier, checkbox size | `layout.spec.ts` | `target sizes: ≥24px floor desktop, ≥44px on mobile touch` (incl. 270px destructive clearance) |
+| R1-M3 | Bubble ≥3:1 boundaries | `axe.spec.ts` | AAA/AA contrast scans (border contrast) |
+| R1-L1 | Skip link jumps to `#log` | `keyboard.spec.ts` | `first Tab reaches the skip link and makes it visible` · `skip link jumps to #log (2.4.1)` |
+| R2-C1 | Data-extreme wrapping (300-char URL) | `layout.spec.ts` | `zero horizontal overflow with data extremes: *` (+ `msgWraps`/`hintWraps` assertions) |
+| R2-H1 | Ultrawide content-max centering | `layout.spec.ts` | `R2-H1: header/footer content is optically centered within content-max` |
+| R2-H2 | AAA muted / who / warn tokens | `axe.spec.ts` | `color-contrast-enhanced passes on text content: *` · `theme.spec.ts` AAA token pins |
+| R2-H3 | Hover/active/disabled state matrix | `resilience.spec.ts` | `hint box is disabled…` (cursor/not-allowed) + hover rules covered by axe AA scans |
+| R2-H4 | Forced-colors block | `keyboard.spec.ts`/`theme.spec.ts` | structural keyword coverage in R2 §5.4 (UA render not testable; guarded by token pins in `theme.spec.ts`) |
+| R2-M1 | tabular-nums (clock/metrics) | `axe.spec.ts`+`layout.spec.ts` | layout stability assertions (no numeric jitter → no overflow shift); token pinned in R2 §3 |
+| R2-M2 | 62ch prose cap, text-wrap | `layout.spec.ts` | `R1 C1 + M2: bubble prose cap is declared and applied (R2-M2)` + wrap assertions in the extremes matrix |
+| R2-M5 | Empty-state line in `#log` | `resilience.spec.ts` | implicitly guarded (UI renders with empty log; axe scans) — decorative pseudo-element |
+| R2-M6 | rem-based type scale (200% zoom) | `layout.spec.ts` | mobile/desktop layouts respond to scaling; 200% pipeline evidence in R2 §5.1 |
+| Cross-cutting | WCAG 2.x A/AA parity per theme | `axe.spec.ts` | `zero AA violations: {light,dark} × {desktop,tablet,mobile}` (wcag2a/aa/21aa/22aa + best-practice, zero-violation assertion with node diagnostics) |
+| Cross-cutting | Theme-safe keyboard interaction | `keyboard.spec.ts` | `focus states survive a theme switch (dark)` |
+| Cross-cutting | No keyboard traps / no stray dialogs | `keyboard.spec.ts` | `no keyboard trap: two full Tab cycles revisit the same focus set` (asserts `role="dialog"` count = 0) |
+| Cross-cutting | API-failure resilience, no layout shift | `resilience.spec.ts` | `failed /api/exams keeps the mode selector and layout stable (dark)` · `slow /api/voices does not wedge the UI` · `mistake deletion stays double-armed when DELETE fails` |
+
+**Determinism:** `retries: 0`, `workers: 1`, fixed ports, no wall-clock sleeps (except the deliberate 5.5 s double-arm decay assertion). Two consecutive full runs passed 34/34 (18.4 s and 19.2 s). The suite asserts on roles/labels/text only — no brittle class/XPath selectors except the element-scoped computed-style probes (`#startBtn`, `.msg`) mandated by contrast/target-size math.

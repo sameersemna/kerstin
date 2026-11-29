@@ -1,0 +1,16 @@
+{
+  "name": "kerstin",
+  "private": true,
+  "description": "DEV-ONLY npm wrapper for the Playwright + axe UI/UX regression suite. The app itself is vanilla JS (no npm runtime dependencies); frontend/tests/*.js are CommonJS, so no \"type\" field is set.",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test:ui-ux": "playwright test",
+    "test:ui-ux:headed": "playwright test --headed"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.11.0",
+    "@playwright/test": "^1.57.0"
+  }
+}

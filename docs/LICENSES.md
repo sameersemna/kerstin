@@ -27,5 +27,7 @@ Kerstin may become a public, paid service. Every shipped component must allow co
 | @ricky0123/vad-web | browser VAD | ISC | ✅ | |
 | Silero VAD model | VAD | MIT | ✅ | |
 | onnxruntime-web | browser runtime | MIT | ✅ | |
+| @playwright/test | E2E test runner (dev-only) | Apache-2.0 | ✅ | never ships to users; installs browsers separately (`npx playwright install`) |
+| @axe-core/playwright | a11y scan (dev-only) | MPL-2.0 | ✅ | testing library; MPL file-level copyleft does not affect the app |
 
 The browser assets for `@ricky0123/vad-web`, the Silero VAD model and `onnxruntime-web` are downloaded by `make vendor` into `frontend/vendor/` (gitignored) together with each package's `LICENSE` file.

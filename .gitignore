@@ -84,3 +84,9 @@ htmlcov/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# --- Frontend tooling (Playwright/axe regression suite) ---------------------
+node_modules/
+test-results/
+playwright-report/
+
