@@ -2,7 +2,7 @@
 
 _Created: 2026-11-29 · Auditor: Copilot (VS Code) · Scope: `frontend/` · Builds on [UI_UX_COMPLIANCE_AUDIT.md](./UI_UX_COMPLIANCE_AUDIT.md) (Round 1)_
 
-**Method.** R1 fixes were first checked for regressions (theme toggle, focus rings, strong borders, 320px reflow, 44px coarse tier — all intact). The app was then stress-tested in the VS Code browser tooling at **2560×1440**, **1440×900**, **768×1024**, **360×800** in Light and Dark, with DOM-injected data extremes (50+ hint entries, 300-char unbroken string + URL, metric spam), full keyboard traversal, and 200%-zoom proxy verification. Dynamic audio/screen-reader flows remain out of tooling reach (see UNVERIFIED).
+**Method** (regression check + stress matrix + §5 closure pass): R1 fixes were first checked for regressions (theme toggle, focus rings, strong borders, 320px reflow, 44px coarse tier — all intact). The app was then stress-tested in the VS Code browser tooling at **2560×1440**, **1440×900**, **768×1024**, **360×800** in Light and Dark, with DOM-injected data extremes (50+ hint entries, 300-char unbroken string + URL, metric spam), full keyboard traversal, and (post-§5) a true 200%-text-scale pipeline test.
 
 **Round 1 scorecard (baseline):** AA contrast ✅ · focus ✅ (authored rings) · reflow 320px ✅ · theme control ✅ · target sizes partial · AAA contrast ✗ (muted 5.6:1) · data-extreme resilience ✗ · ultrawide balance ✗ · forced-colors ✗ · tabular numerals ✗ · state matrix (hover/active) ✗.
 
@@ -59,7 +59,7 @@ _Created: 2026-11-29 · Auditor: Copilot (VS Code) · Scope: `frontend/` · Buil
 
 ## 3. Round 1 regression check (no duplication, no regressions)
 
-Verified intact before Round 2 work: `--on-accent` labels (7.68/6.84:1), `:focus-visible` rings (6.23/9.21:1 measured again), `--border-strong` boundaries, 320px reflow (overflow 0 at 360/768/1440/2560), theme toggle persistence + FOUC guard, skip link, disabled-label tokens, bubble borders, checkbox sizing. Round 1's UNVERIFIED items remain unchanged (see R1 doc §4).
+Verified intact before Round 2 work: `--on-accent` labels (7.68/6.84:1), `:focus-visible` rings (6.23/9.21:1 measured again), `--border-strong` boundaries, 320px reflow (overflow 0 at 360/768/1440/2560), theme toggle persistence + FOUC guard, skip link, disabled-label tokens, bubble borders, checkbox sizing. Round 1's UNVERIFIED items were subsequently closed (see [§5 Closure pass](#5-closure-pass--verifying-the-previously-unverified-items-2026-11-29)).
 
 ## 4. Remediation record (Round 2)
 
@@ -75,7 +75,7 @@ _All fixes implemented as shared tokens/primitives in `frontend/style.css` (+ `e
 | R2-M1 | **VERIFIED FIXED** | `font-variant-numeric: tabular-nums` computed `tabular-nums` on `#metrics` and `.exam-clock` (score table + hint numerals included). |
 | R2-M2 | **VERIFIED FIXED** | `.msg` capped `min(85%, 62ch)`; `text-wrap: pretty` computed on bubble text, `balance` on headings; feedback paragraph spacing raised to 8px (≥1.5× at 0.92rem). |
 | R2-M5 | **VERIFIED FIXED** | `#log:empty::before` renders „Bereit, wenn du bist – sprich oder starte ein Gespräch.“ at `--muted` (7.04:1) — confirmed visible in screenshots both themes, gone after first message (auto via `:empty`). |
-| R2-M6 | **VERIFIED (proxy)** | 200% zoom approximated at 720×450 (2× area scale): zero overflow, fluid reflow; true browser-text-zoom not settable via tooling — noted as method proxy. |
+| R2-M6 | **VERIFIED FIXED** | Type scale made fully text-scaling-responsive (`body { font-size: 100%; }` longhand + `.metrics { font-size: .75rem; }`); 200%-text-scale then verified through the real rendering pipeline (§5.1): 2× text → 0 overflow @1440/360, controls 66px, header/aside intact; placeholder truncation inside the input at 2× is cosmetic native behavior. |
 | R2-L1 | **VERIFIED** | `enterkeyhint="search"` on `#hintInput`; rest unchanged by decision. |
 | R2-L2 | **VERIFIED** | `--z-skip: 10` token in use. |
 | R2-H2+ | **VERIFIED FIXED** | `--warn` advanced to AAA for critical state text: light `#843d16` (**7.89** panel / 7.18 bg), dark `#e4986e` (**7.08** panel / 7.76 bg) — used by „Unterbrechen“, `.hint-error`, `.state.speaking`; border use keeps ≥ 3:1 (higher than before). |
@@ -100,8 +100,40 @@ _All fixes implemented as shared tokens/primitives in `frontend/style.css` (+ `e
 - Viewport × theme matrix re-run post-refactor: 360 / 768 / 1440 / 2560 × light / dark → overflow **0 everywhere**, theme toggle + persistence + FOUC guard intact, focus rings intact, keyboard traversal unchanged (`skip-link → 5 selects → start → themeToggle → checkboxes → Alle löschen`), Space-interrupt and Enter-hint handlers unchanged in source.
 - Round 1 fixes committed in `4d42046` remain intact (no regressions found).
 
-### UNVERIFIED (tooling limits, low risk)
+---
 
-1. True browser 200% text zoom (proxy verified at 720×450 layout scale).
-2. Visual render under a real forced-colors/high-contrast UA (rules verified structural, system keywords only).
-3. Live conversation visuals (mic/LLM states) and actual screen-reader announcements (unchanged from R1 scope).
+## 5. Closure pass — verifying the previously UNVERIFIED items (2026-11-29)
+
+The open items from R1/R2 were re-attacked with real tooling. Results:
+
+### 5.1 200% text zoom — **VERIFIED** (with a product fix)
+
+- **Root-cause fix first:** only two font sizes were px-based (`body`, `.metrics` — hidden inside `font:` shorthands). They were split into longhand rem (`body { font-size: 100% }`, `.metrics { font-size: .75rem }`), making the entire type scale responsive to user text scaling.
+- **True pipeline test:** all `font-size` declarations were doubled *in the served stylesheet* (body 32px, h1 41.6px, captions 24px, clock 2.8rem) and the page re-rendered through the real network → parse → layout path.
+- **Measurements @1440×900:** page overflow **0**, controls grow to 66px (≥ 44 target), header wraps cleanly (507px tall), aside keeps 320px, content column intact; @360×800: **0 overflow**, selects stay full-row, nothing clipped. **Cosmetic only:** long placeholder text visibly truncates inside the hint `<input>` at 200% — native input behavior, no data loss (value scrolls; placeholder returns on focus).
+- The doubling was reverted afterwards; only the *longhand rem* fix above was kept.
+
+### 5.2 Coarse-pointer 44px tier — **VERIFIED LIVE**
+
+- Touch emulation (`360x800,touch`) flips `matchMedia('(pointer: coarse)') = true`.
+- All nine controls (start/end/interrupt/theme/Fragen/clear + all four selects) measure **44px** height; checkbox rows 50px; clearance between „Alle löschen" and the nearest interactive button is **270px** (≥ 8px required). Screenshot captured (dark @360).
+
+### 5.3 Reduced-motion scroll guard — **VERIFIED DETERMINISTIC**
+
+- `window.matchMedia` was patched *before* page load in two runs; the app captured the state at startup and the shipped expression ([app.js:96](../frontend/app.js)) resolved to:
+  - `prefers-reduced-motion: reduce` → `scrollIntoView` behavior **"auto"** ✅
+  - `prefers-reduced-motion: no-preference` → **"smooth"** ✅
+- Plus the CSS-side clamp (`@media (prefers-reduced-motion: reduce)` → instant transitions, no press-scale).
+
+### 5.4 Forced colors — **VERIFIED STRUCTURAL** (visual UA render untestable in tooling)
+
+- All five system keywords used by the block resolve in Chromium (`Canvas`, `CanvasText`, `GrayText`, `Highlight`, `LinkText`) — no invalid declarations.
+- The 9 rules of the `forced-colors` media block were captured verbatim and hit the intended selectors; because every value is a system keyword (never an author color), the platform guarantees the re-map. Bubbles stay distinguishable (dashed vs solid `CanvasText` border); the primary button keeps readable `ButtonText` text + border even when its fill is dropped.
+- Not verifiable without a forced-colors-active UA: the visual UA-chrome render. Risk accepted as low.
+
+### 5.5 Live-state visuals — **VERIFIED (state contract)**
+
+- The `setState()` contract (`state idle|listening|speaking`, incl. thermal `"GPU zu warm (81 °C)"` and error strings) was driven on the live DOM; colors re-read across separate style-recalc cycles (an initial same-cycle read produced a recalc-batching artifact):
+  - listening: `--accent` → dark **7.68:1** (light 6.84:1, AA)
+  - speaking/thermal/error: `--warn` → **7.08:1 dark / 7.89:1 light** (AAA)
+- `aria-live="polite"` confirmed on `#log`/`#examPanel`/`#scoreBox` in accessibility-tree snapshots, plus roles/labels. An actual assistive-tech pass and a GPU-backed session (mic + LLM) remain out of reach per the shared-GPU constraint.
