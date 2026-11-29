@@ -4,12 +4,22 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Kerstin</title>
+  <script>
+    // Apply the saved theme before first paint (FOUC guard).
+    try {
+      var savedTheme = localStorage.getItem("kerstin.theme");
+      if (savedTheme === "light" || savedTheme === "dark") {
+        document.documentElement.dataset.theme = savedTheme;
+      }
+    } catch {}
+  </script>
   <link rel="stylesheet" href="style.css" />
   <!-- Voice activity detection (Silero VAD in the browser). Run `make vendor` once. -->
   <script src="vendor/onnxruntime-web/ort.js"></script>
   <script src="vendor/vad-web/bundle.min.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#log">Zum Gespräch springen</a>
   <header>
     <h1>Kerstin <span class="sub">Deutsch sprechen · B2</span></h1>
     <div class="controls">
@@ -30,6 +40,7 @@
       <button id="startBtn" class="primary">Gespräch starten</button>
       <button id="endBtn" disabled>Beenden &amp; Feedback</button>
       <button id="interruptBtn" disabled>Unterbrechen</button>
+      <button id="themeToggle" class="theme-toggle" type="button" aria-pressed="false" title="Design umschalten (Hell/Dunkel)">Design: Hell</button>
     </div>
   </header>
 
@@ -53,6 +64,7 @@
       <div class="hint-box">
         <h2>Wie sagt man …?</h2>
         <div class="hint-form">
+          <label class="visually-hidden" for="hintInput">Suchbegriff (Englisch oder Deutsch)</label>
           <input id="hintInput" maxlength="120" placeholder="z. B. notice period" autocomplete="off" disabled />
           <button id="hintBtn" disabled>Fragen</button>
         </div>
@@ -96,6 +108,7 @@
   <script src="mic_gate.js"></script>
   <script src="exam_ui.js"></script>
   <script src="voice_ui.js"></script>
+  <script src="theme.js"></script>
   <script src="markdown.js"></script>
   <script src="early_stt.js"></script>
   <script src="app.js"></script>

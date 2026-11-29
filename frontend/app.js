@@ -68,6 +68,8 @@ try {
 let voiceList = [];
 
 // ---------- UI helpers ----------
+const REDUCED_MOTION =
+  typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 function setState(text, cls = "idle") {
   stateEl.textContent = text;
   stateEl.className = "state " + cls;
@@ -91,7 +93,7 @@ function addMsg(who, text) {
   el.innerHTML = `<span class="who">${who === "me" ? "Du" : "Kerstin"}</span><span class="t"></span>`;
   el.querySelector(".t").textContent = text;
   logEl.appendChild(el);
-  el.scrollIntoView({ behavior: "smooth", block: "end" });
+  el.scrollIntoView({ behavior: REDUCED_MOTION ? "auto" : "smooth", block: "end" });
   return el;
 }
 function appendHer(text) {
