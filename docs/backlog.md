@@ -68,6 +68,8 @@ _Last updated: 2026-12-30 (T050 third final audit)_
 
 ## Final-audit external gates
 
+See `docs/RELEASE_GATES.md` for the evidence checklist.
+
 - [ ] Replace operator/legal placeholders and complete qualified review.
 - [ ] Run live provider deployment and real GPU/STT/LLM/TTS cost benchmark.
 - [ ] Run real microphone/GPU latency and assistive-technology checks.

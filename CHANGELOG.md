@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- T050 release gates: added an evidence checklist for operator/legal, live cloud, manual performance, CSP/HSTS, GPL and metrics decisions.
+
 - T050 third final audit: complete executable acceptance matrix and external-gate record.
 
 - T043 license recheck: confirmed Gemma 4, Qwen3, Kokoro/Thorsten upstream cards and documented Piper/espeak GPL distribution obligations.

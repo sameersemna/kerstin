@@ -130,4 +130,5 @@ All settings are `KERSTIN_*` environment variables (see `.env.example`, defined 
 | `docs/AI_DISCLOSURE.md` | Visible AI-system disclosure |
 | `docs/CLOUD_DEPLOYMENT.md` | Vendor-neutral Docker/GPU cloud path and cost model |
 | `docs/LICENSES.md` | Component licenses (matters if Kerstin goes public) |
+| `docs/RELEASE_GATES.md` | External operator, cloud, manual, policy and legal release evidence |
 | `docs/tasks/` | Task specs for Kilo Code |
