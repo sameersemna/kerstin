@@ -1,21 +1,22 @@
 {
   "projectId": "3253855799073165922",
   "pulledAt": "2026-12-30T18:56:20+01:00",
-  "projectPreview": "cycle-5-history-preview.png",
+  "projectPreview": "cycle-7-to-9-cross-screen-preview.png",
   "previewHistory": [
     "cycle-1-main-preview.png",
     "cycle-2-metrics-legal-preview.png",
     "cycle-4-exam-feedback-preview.png",
-    "cycle-5-history-preview.png"
+    "cycle-5-history-preview.png",
+    "cycle-7-to-9-cross-screen-preview.png"
   ],
-  "variantCallCount": 10,
-  "variantCalls": ["exam", "feedback", "history-desktop-and-mobile", "login", "main-conversation", "metrics-legal", "exam-feedback-c4", "history-desktop-mobile-c5", "main-conversation-c1", "metrics-legal-c2"],
+  "variantCallCount": 13,
+  "variantCalls": ["exam", "feedback", "history-desktop-and-mobile", "login", "main-conversation", "metrics-legal", "exam-feedback-c4", "history-desktop-mobile-c5", "main-conversation-c1", "metrics-legal-c2", "login-c7", "main-metrics-c8", "cross-screen-c9"],
   "variantTimeouts": ["main-conversation"],
   "variantRetries": ["main-conversation"],
-  "recursiveIterations": 6,
-  "currentIteration": 6,
+  "recursiveIterations": 9,
+  "currentIteration": 9,
   "cycleStatus": "completed",
-  "lastRecursiveSyncAt": "2026-12-30T20:10:00+01:00",
+  "lastRecursiveSyncAt": "2026-12-30T20:25:00+01:00",
   "screens": [
     {"feature":"main-idle","screenId":"node_16359620552150287259","file":"01-main-idle.html","device":"desktop","status":"fetched"},
     {"feature":"main-active","screenId":"node_8703942123260068961","file":"02-main-active.html","device":"desktop","status":"fetched"},

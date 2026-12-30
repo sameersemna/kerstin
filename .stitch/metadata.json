@@ -1,18 +1,17 @@
 {
   "stitchProjectId": "3253855799073165922",
-  "variantCallCount": 10,
-  "recursiveIterations": 6,
-  "currentIteration": 6,
+  "variantCallCount": 13,
+  "recursiveIterations": 9,
+  "currentIteration": 9,
   "cycleStatus": "completed",
-  "lastRecursiveSyncAt": "2026-12-30T20:15:00+01:00",
-  "projectPreview": "designs/cycle-5-history-preview.png",
+  "lastRecursiveSyncAt": "2026-12-30T20:25:00+01:00",
+  "projectPreview": "designs/cycle-7-to-9-cross-screen-preview.png",
   "previewHistory": [
     "designs/cycle-1-main-preview.png",
     "designs/cycle-2-metrics-legal-preview.png",
     "designs/cycle-4-exam-feedback-preview.png",
     "designs/cycle-5-history-preview.png",
-    "designs/cycle-4-exam-feedback-preview.png",
-    "designs/cycle-5-history-preview.png"
+    "designs/cycle-7-to-9-cross-screen-preview.png"
   ],
   "variantTimeouts": [
     "main-conversation"
@@ -30,7 +29,10 @@
     "exam-feedback-c4",
     "history-desktop-mobile-c5",
     "main-conversation-c1",
-    "metrics-legal-c2"
+    "metrics-legal-c2",
+    "login-c7",
+    "main-metrics-c8",
+    "cross-screen-c9"
   ],
   "features": {
     "main-conversation": {
