@@ -170,3 +170,15 @@ After an exam, `exam_score` gives an estimate for four independent criteria (Auf
   counters without a third-party service.
 - **Status:** Accepted.
 - **Date:** 2026-12-30.
+
+## D032 · 2026-12-30 · Accepted — T046 keeps existing visual tokens
+
+- **Context:** Kerstin already passed an R1/R2 UI/UX audit with AA/AAA tokens,
+  authored focus, reflow, reduced-motion and forced-colors rules.
+- **Decision:** Preserve the existing token system and make only high-confidence
+  fixes on newly added auth/history/legal surfaces. No framework, font or
+  visual redesign is introduced in T046.
+- **Consequences:** The audit stays surgical and measured. Remaining subjective
+  product styling is deferred unless it creates an accessibility failure.
+- **Status:** Accepted.
+- **Date:** 2026-12-30.

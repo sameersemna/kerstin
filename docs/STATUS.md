@@ -42,6 +42,7 @@ T007 early STT (fixed seed 17, `--runs 2`, Kokoro-kerstin, 20 warm turns): witho
 - License audit (T043): Piper Thorsten is the public default; Kokoro Thorsten and Piper Thorsten are the only production voices. Kokoro Kerstin, Victoria and Coqui XTTS are outside the public catalog. `make licenses` passes; package/vendor metadata is recorded in `docs/LICENSES.md`.
 - Security hardening (T044): WebSocket text frames are capped at 64 KiB, binary audio frames at 10 MiB, malformed/non-object JSON gets a JSON error, and login username/token fields are strictly typed and length-bounded. Full suite/lint pass.
 - Observability (T045): `/health` includes process-local uptime/active-session/counter snapshots, HTTP responses include request ID/process time, and middleware logs no query text or transcript content. No external exporter or telemetry is added.
+- UI accessibility (T046): main, history, login, privacy, Impressum and AI-disclosure pages pass a 320 px Lighthouse accessibility score of 100. Main 320 px reflow has zero horizontal overflow; touch targets for links/inputs were raised to 44 px.
 
 ## Not yet verified
 - `LocalSTT` (faster-whisper): CTranslate2 PyPI wheels for aarch64 may be CPU-only; CUDA may need a source build. Not on the default path.

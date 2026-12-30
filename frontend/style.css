@@ -88,11 +88,12 @@ select { max-width: 100%; }
   text-decoration: underline;
   text-underline-offset: 3px;
   font-size: .9rem;
+  min-height: 44px;
 }
 .history-link {
   display: inline-flex;
   align-items: center;
-  min-height: 39px;
+  min-height: 44px;
   padding: 8px 12px;
   border: 1px solid var(--border-strong);
   border-radius: 8px;
@@ -215,6 +216,11 @@ aside { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .score-grammar-count { color: var(--muted); font-size: .78rem; padding-top: 2px; border-top: 0; }
 .score-message { margin: 0; color: var(--muted); }
 footer { padding: 10px max(16px, calc((100% - var(--content-max)) / 2)); color: var(--muted); font-size: .8rem; border-top: 1px solid var(--border); }
+footer nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
 
 .auth-page {
   min-height: 100vh;
@@ -237,11 +243,13 @@ footer { padding: 10px max(16px, calc((100% - var(--content-max)) / 2)); color: 
   width: 100%;
   font: inherit;
   padding: 9px 10px;
+  min-height: 44px;
   border-radius: 8px;
   border: 1px solid var(--border-strong);
   background: var(--panel);
   color: var(--ink);
 }
+.auth-card button { min-height: 44px; }
 .auth-status { min-height: 1.5em; margin: 4px 0 0; color: var(--warn); font-size: .85rem; }
 .legal-page {
   min-height: 100vh;
@@ -258,7 +266,12 @@ footer { padding: 10px max(16px, calc((100% - var(--content-max)) / 2)); color: 
 }
 .legal-card h1 { margin: 8px 0; }
 .legal-card p { margin: 8px 0; }
-.legal-back { display: inline-block; color: var(--accent); }
+.legal-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent);
+}
 .legal-footer {
   display: flex;
   flex-wrap: wrap;
@@ -290,7 +303,7 @@ footer { padding: 10px max(16px, calc((100% - var(--content-max)) / 2)); color: 
   flex: none;
   display: inline-flex;
   align-items: center;
-  min-height: 39px;
+  min-height: 44px;
   padding: 8px 12px;
   border: 1px solid var(--border-strong);
   border-radius: 8px;
