@@ -2,6 +2,31 @@
 
 TTS public/configured default: **Piper Thorsten** (D029).
 
+## T043 upstream recheck — 2026-12-30
+
+Public sources checked:
+
+| Component | Result |
+|---|---|
+| Ollama runtime | MIT (`ollama/ollama`) |
+| OpenAI Whisper | MIT (`openai/whisper`) |
+| Piper engine | MIT upstream repo (`rhasspy/piper`) |
+| Piper package `piper-tts` | GPL-3.0-or-later in installed metadata |
+| Piper voices / Thorsten | Thorsten dataset and Piper voice repository; retain CC0/voice-card verification per release |
+| Hexgrad Kokoro base | HuggingFace tags include Apache-2.0 |
+| Thorsten Voice Kokoro | HuggingFace tags include Apache-2.0 |
+| espeak-ng | GPL-3.0 |
+| ONNX Runtime | MIT |
+| Silero VAD | MIT |
+
+Items still requiring upstream/release verification:
+
+- exact Gemma 4 model license card,
+- exact Qwen3 14B model license field,
+- Piper voice card provenance/redistribution terms,
+- Kokoro training/source lineage for synthetic voice variants,
+- GPL source/notice obligations for bundled Piper/espeak-ng.
+
 Kerstin may become a public, paid service. T043 verified the public
 default/catalog on 2026-12-30; upstream model/voice cards should still be
 rechecked before a new public build. This table is not legal advice.

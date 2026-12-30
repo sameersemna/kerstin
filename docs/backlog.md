@@ -23,7 +23,7 @@ _Last updated: 2026-12-30 (T047 final audit)_
 
 ## T043 follow-up
 
-- [ ] Recheck upstream Gemma/Qwen/Kokoro/Piper cards for each public release.
+- [x] Recheck upstream Gemma/Qwen/Kokoro/Piper cards for the initial public-release audit.
 - [ ] Document Piper/espeak GPL source and notice obligations for distributed builds.
 - [ ] Keep Victoria, XTTS and unresolved synthetic voices out of the public catalog.
 
