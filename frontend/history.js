@@ -148,11 +148,23 @@
     const openButton = document.createElement("button");
     openButton.type = "button";
     openButton.textContent = "Ansehen";
+    const markdownLink = document.createElement("a");
+    markdownLink.className = "history-export";
+    markdownLink.href =
+      `/api/history/${encodeURIComponent(session.id)}/export?format=markdown`;
+    markdownLink.textContent = "Markdown";
+    markdownLink.download = `kerstin-session-${session.id}.md`;
+    const jsonLink = document.createElement("a");
+    jsonLink.className = "history-export";
+    jsonLink.href =
+      `/api/history/${encodeURIComponent(session.id)}/export?format=json`;
+    jsonLink.textContent = "JSON";
+    jsonLink.download = `kerstin-session-${session.id}.json`;
     const deleteButton = document.createElement("button");
     deleteButton.type = "button";
     deleteButton.textContent = "Löschen";
 
-    actions.append(openButton, deleteButton);
+    actions.append(openButton, markdownLink, jsonLink, deleteButton);
     head.append(title, meta, actions);
 
     const detail = document.createElement("div");

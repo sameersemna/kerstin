@@ -341,6 +341,17 @@ footer nav a {
 .history-card-head h3 { margin: 0; font-size: 1rem; overflow-wrap: anywhere; }
 .history-meta { grid-column: 1; margin: 0; color: var(--muted); font-size: .8rem; }
 .history-card-actions { grid-column: 2; grid-row: 1 / span 2; display: flex; gap: 6px; }
+.history-export {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  color: var(--accent);
+  text-decoration: none;
+  font-size: .82rem;
+}
 .history-detail { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
 .history-messages { display: flex; flex-direction: column; gap: 8px; }
 .history-message {

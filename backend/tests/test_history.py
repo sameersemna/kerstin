@@ -6,7 +6,7 @@ import asyncio
 import sqlite3
 from pathlib import Path
 
-from kerstin.history import HistoryStore
+from kerstin.history import HistoryStore, format_history_markdown
 
 MESSAGES = [
     {"role": "assistant", "text": "Hallo!"},
@@ -167,3 +167,25 @@ def test_schema_has_no_audio_or_hint_columns(tmp_path: Path):
         assert "text" in message_columns
     finally:
         conn.close()
+
+
+def test_format_history_markdown():
+    markdown = format_history_markdown(
+        {
+            "title": "Freies Gespräch",
+            "created_at": "2026-12-30T12:00:00+00:00",
+            "scenario": "freies_gespraech",
+            "exam": None,
+            "messages": [
+                {"position": 1, "role": "user", "text": "Ich wohne in Berlin."},
+                {"position": 0, "role": "assistant", "text": "Hallo!"},
+            ],
+            "feedback": "### Feedback\n- Gut.",
+        }
+    )
+
+    assert "# Freies Gespräch" in markdown
+    assert "**Kerstin:** Hallo!" in markdown
+    assert "**Du:** Ich wohne in Berlin." in markdown
+    assert "## Feedback" in markdown
+    assert "### Feedback" in markdown

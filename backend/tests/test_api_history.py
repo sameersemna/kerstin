@@ -98,6 +98,48 @@ def test_history_list_detail_delete_and_clear(monkeypatch, tmp_path):
     assert client.get("/api/history").json()["sessions"] == []
 
 
+def test_history_markdown_and_json_export(monkeypatch, tmp_path):
+    client, history = make_client(monkeypatch, tmp_path)
+    assert history is not None
+    session_id = asyncio.run(
+        history.record(
+            "freies_gespraech",
+            "Freies Gespräch",
+            None,
+            "de",
+            "### Feedback\n- Gut.",
+            MESSAGES,
+        )
+    )
+
+    markdown = client.get(
+        f"/api/history/{session_id}/export",
+        params={"format": "markdown"},
+    )
+    assert markdown.status_code == 200
+    assert markdown.headers["content-type"].startswith("text/markdown")
+    assert "attachment;" in markdown.headers["content-disposition"]
+    assert "# Freies Gespräch" in markdown.text
+    assert "**Du:** Ich wohne in Berlin." in markdown.text
+
+    json_export = client.get(
+        f"/api/history/{session_id}/export",
+        params={"format": "json"},
+    )
+    assert json_export.status_code == 200
+    assert json_export.headers["content-type"].startswith("application/json")
+    assert json_export.json()["id"] == session_id
+
+    invalid = client.get(
+        f"/api/history/{session_id}/export",
+        params={"format": "txt"},
+    )
+    assert invalid.status_code == 400
+
+    missing = client.get("/api/history/999/export")
+    assert missing.status_code == 404
+
+
 def test_disabled_history(monkeypatch, tmp_path):
     client, history = make_client(monkeypatch, tmp_path, enabled=False)
     assert history is None

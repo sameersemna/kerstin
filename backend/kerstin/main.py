@@ -26,14 +26,19 @@ from fastapi import (
     WebSocket,
     WebSocketDisconnect,
 )
-from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
+from fastapi.responses import (
+    FileResponse,
+    JSONResponse,
+    PlainTextResponse,
+    RedirectResponse,
+)
 from fastapi.staticfiles import StaticFiles
 
 from . import __version__
 from .auth import AuthManager, LimitGuard, LoginRequest
 from .config import settings
 from .exam import load_presets, make_plan
-from .history import HistoryStore
+from .history import HistoryStore, format_history_markdown
 from .llm import OllamaLLM
 from .mistakes import MistakeLog, pick_focus
 from .observability import Observability
@@ -436,6 +441,38 @@ async def history_detail(
     if session is None:
         raise HTTPException(status_code=404, detail="session not found")
     return JSONResponse(session)
+
+
+@app.get("/api/history/{session_id}/export")
+async def history_export(
+    session_id: int,
+    export_format: str = Query("markdown", alias="format"),
+    _principal: str = Depends(require_http_auth),
+) -> Response:
+    assert deps is not None
+    if deps.history is None:
+        raise HTTPException(status_code=404, detail="session history disabled")
+    session = await deps.history.get_session(session_id)
+    if session is None:
+        raise HTTPException(status_code=404, detail="session not found")
+    export_format = export_format.lower()
+    if export_format not in ("markdown", "json"):
+        raise HTTPException(status_code=400, detail="unsupported export format")
+    extension = "md" if export_format == "markdown" else "json"
+    filename = f"kerstin-session-{session_id}.{extension}"
+    headers = {"Content-Disposition": f'attachment; filename="{filename}"'}
+    if export_format == "markdown":
+        return PlainTextResponse(
+            format_history_markdown(session),
+            media_type="text/markdown",
+            headers=headers,
+        )
+    content = json.dumps(session, ensure_ascii=False, indent=2)
+    return Response(
+        content=content,
+        media_type="application/json",
+        headers=headers,
+    )
 
 
 @app.delete("/api/history")

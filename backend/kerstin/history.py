@@ -17,6 +17,33 @@ def _iso(value: datetime) -> str:
     return value.isoformat()
 
 
+def format_history_markdown(session: dict[str, Any]) -> str:
+    title = str(session.get("title") or "Gespräch")
+    created_at = str(session.get("created_at") or "")
+    exam = str(session.get("exam") or "")
+    lines = [
+        f"# {title}",
+        "",
+        f"- Datum: {created_at}",
+        f"- Szenario: {session.get('scenario') or ''}",
+    ]
+    if exam:
+        lines.append(f"- Prüfung: {exam}")
+    lines.extend(["", "## Transcript", ""])
+    messages = session.get("messages") or []
+    for message in sorted(
+        (item for item in messages if isinstance(item, dict)),
+        key=lambda item: item.get("position", 0),
+    ):
+        role = "Du" if message.get("role") == "user" else "Kerstin"
+        text = str(message.get("text") or "")
+        if text:
+            lines.append(f"**{role}:** {text}")
+            lines.append("")
+    lines.extend(["## Feedback", "", str(session.get("feedback") or "")])
+    return "\n".join(lines).rstrip() + "\n"
+
+
 class HistoryStore:
     def __init__(self, path: Path, max_days: int = 180) -> None:
         self.path = Path(path)

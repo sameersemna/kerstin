@@ -59,6 +59,7 @@ Both sides start at 0 after `session`. Each utterance binary from the client inc
 - `DELETE /api/mistakes` → `{"cleared": true}`; returns 404 when the log is disabled.
 - `GET /api/history?limit=50&offset=0` → `{"enabled": bool, "sessions": [...]}`. List rows contain `id`, `created_at`, `scenario`, `title`, `exam`, `feedback_lang` and `message_count`. Missing data does not create the database.
 - `GET /api/history/{session_id}` → session metadata, feedback Markdown and ordered text messages; returns 404 for missing sessions or disabled history.
+- `GET /api/history/{session_id}/export?format=markdown|json` → downloadable text/JSON export; no audio is included; invalid format returns 400 and missing/disabled history returns 404.
 - `DELETE /api/history/{session_id}` → `{"deleted": true}`; returns 404 for missing sessions or disabled history.
 - `DELETE /api/history` → `{"cleared": true}`; returns 404 for disabled history.
 - `GET /history.html` → dedicated local history page. It shows only opted-in text and feedback and uses per-session plus clear-all deletion.
