@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kerstin — Mobil</title>
+</head>
+<body>
+  <header>
+    <h1>Kerstin <span>B2</span></h1>
+    <details>
+      <summary>Sitzung: Freies Gespräch · WG-Alltag</summary>
+      <label>Modus<select><option>Freies Gespräch</option></select></label>
+      <label>Szenario<select><option>WG-Alltag</option></select></label>
+      <label>Stimme · Mikrofon · Erklärungen<select><option>Piper · Kopfhörer · Deutsch</option></select></label>
+    </details>
+  </header>
+  <main>
+    <section aria-label="Gesprächsverlauf">
+      <article>Du: Ich wohne seit zwei Jahren in einer WG in Berlin.</article>
+      <article>Kerstin: Das klingt interessant. Wie teilt ihr euch die Aufgaben in der Wohnung?</article>
+    </section>
+    <details>
+      <summary>Hinweis &amp; Einstellungen</summary>
+      <input placeholder="Wort nachschlagen …">
+      <label><input type="checkbox"> Verlauf lokal speichern</label>
+    </details>
+  </main>
+  <div role="status" aria-live="polite">hört zu …</div>
+  <nav aria-label="Gesprächsaktionen">
+    <button type="button">Gespräch starten</button>
+    <button type="button">Beenden &amp; Feedback</button>
+    <button type="button">Unterbrechen</button>
+  </nav>
+</body>
+</html>

@@ -23,27 +23,36 @@
   <header>
     <h1>Kerstin <span class="sub">Deutsch sprechen · B2</span></h1>
     <div class="controls">
-      <select id="mode" aria-label="Modus">
-        <option value="">Freies Gespräch</option>
-      </select>
-      <select id="voice" aria-label="Stimme"></select>
-      <span id="voiceStatus" class="voice-status" hidden></span>
-      <select id="scenario" aria-label="Szenario"></select>
-      <select id="micMode" aria-label="Mikrofon-Modus">
-        <option value="speakers">Lautsprecher (Mikro pausiert, während Kerstin spricht)</option>
-        <option value="headphones">Kopfhörer (einfach dazwischenreden)</option>
-      </select>
-      <select id="feedbackLang" aria-label="Sprache der Erklärungen">
-        <option value="en">Erklärungen: Englisch</option>
-        <option value="de">Erklärungen: Deutsch</option>
-      </select>
-      <button id="startBtn" class="primary">Gespräch starten</button>
-      <button id="endBtn" disabled>Beenden &amp; Feedback</button>
-      <button id="interruptBtn" disabled>Unterbrechen</button>
-      <button id="themeToggle" class="theme-toggle" type="button" aria-pressed="false" title="Design umschalten (Hell/Dunkel)">Design: Hell</button>
-      <a id="historyLink" class="history-link" href="/history.html">Gespeicherter Verlauf</a>
-      <a class="history-link" href="/dashboard.html">Lokale Metriken</a>
-      <button id="logoutBtn" type="button" hidden>Abmelden</button>
+      <details class="sessionSetup" open>
+        <summary>Sitzungseinstellungen</summary>
+        <div class="setupFields">
+          <select id="mode" aria-label="Modus">
+            <option value="">Freies Gespräch</option>
+          </select>
+          <select id="voice" aria-label="Stimme"></select>
+          <span id="voiceStatus" class="voice-status" hidden></span>
+          <select id="scenario" aria-label="Szenario"></select>
+          <select id="micMode" aria-label="Mikrofon-Modus">
+            <option value="speakers">Lautsprecher (Mikro pausiert, während Kerstin spricht)</option>
+            <option value="headphones">Kopfhörer (einfach dazwischenreden)</option>
+          </select>
+          <select id="feedbackLang" aria-label="Sprache der Erklärungen">
+            <option value="en">Erklärungen: Englisch</option>
+            <option value="de">Erklärungen: Deutsch</option>
+          </select>
+        </div>
+      </details>
+      <div class="sessionActions">
+        <button id="startBtn" class="primary">Gespräch starten</button>
+        <button id="endBtn" disabled>Beenden &amp; Feedback</button>
+        <button id="interruptBtn" disabled>Unterbrechen</button>
+      </div>
+      <div class="secondaryActions">
+        <button id="themeToggle" class="theme-toggle" type="button" aria-pressed="false" title="Design umschalten (Hell/Dunkel)">Design: Hell</button>
+        <a id="historyLink" class="history-link" href="/history.html">Gespeicherter Verlauf</a>
+        <a class="history-link" href="/dashboard.html">Lokale Metriken</a>
+        <button id="logoutBtn" type="button" hidden>Abmelden</button>
+      </div>
     </div>
   </header>
 
@@ -123,6 +132,19 @@
     <span>Läuft lokal. Mikrofon braucht HTTPS oder <code>localhost</code> – siehe README (HTTPS im LAN).</span>
   </footer>
 
+  <script>
+    (function () {
+      const setup = document.querySelector(".sessionSetup");
+      if (!setup) return;
+      const updateSetupForViewport = () => {
+        setup.open = !window.matchMedia("(max-width: 800px)").matches;
+      };
+      updateSetupForViewport();
+      if (typeof window.matchMedia("(max-width: 800px)").addEventListener === "function") {
+        window.matchMedia("(max-width: 800px)").addEventListener("change", updateSetupForViewport);
+      }
+    })();
+  </script>
   <script src="mic_gate.js"></script>
   <script src="exam_ui.js"></script>
   <script src="voice_ui.js"></script>

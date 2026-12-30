@@ -1,0 +1,114 @@
+{
+  "features": {
+    "main-conversation": {
+      "stitchProjectId": "3253855799073165922",
+      "stitchScreenId": "node_16359620552150287259",
+      "localFiles": [
+        "frontend/index.html",
+        "frontend/app.js",
+        "frontend/style.css"
+      ],
+      "syncStatus": "synced",
+      "lastSyncedAt": "2026-12-30T19:28:00+01:00",
+      "notes": "Main idle/active/speaking/mobile layouts use existing CSS tokens and behavior; Stitch Tailwind/CDN code was not applied."
+    },
+    "exam": {
+      "stitchProjectId": "3253855799073165922",
+      "stitchScreenId": "node_16118230980866935644",
+      "localFiles": [
+        "frontend/index.html",
+        "frontend/app.js",
+        "frontend/exam_ui.js",
+        "frontend/style.css"
+      ],
+      "syncStatus": "pending-followup",
+      "lastSyncedAt": "2026-12-30T19:28:00+01:00",
+      "notes": "Exam design is preserved for a later layout pass; existing exam state machine remains unchanged."
+    },
+    "feedback": {
+      "stitchProjectId": "3253855799073165922",
+      "stitchScreenId": "node_13588455310139102840",
+      "localFiles": [
+        "frontend/index.html",
+        "frontend/app.js",
+        "frontend/markdown.js",
+        "frontend/style.css"
+      ],
+      "syncStatus": "pending-followup",
+      "lastSyncedAt": "2026-12-30T19:28:00+01:00",
+      "notes": "Feedback/estimate layout remains for a later token-matched visual pass."
+    },
+    "history": {
+      "stitchProjectId": "3253855799073165922",
+      "stitchScreenId": "node_17580430170447076432",
+      "localFiles": [
+        "frontend/history.html",
+        "frontend/history.js",
+        "frontend/history_ui.js",
+        "frontend/style.css"
+      ],
+      "syncStatus": "pending-followup",
+      "lastSyncedAt": "2026-12-30T19:28:00+01:00",
+      "notes": "Existing local card/search/export/delete/load-more behavior is preserved; no layout-breaking behavior changed."
+    },
+    "login": {
+      "stitchProjectId": "3253855799073165922",
+      "stitchScreenId": "node_8302814349269836075",
+      "localFiles": [
+        "frontend/login.html",
+        "frontend/login.js",
+        "frontend/theme.js",
+        "frontend/style.css"
+      ],
+      "syncStatus": "synced",
+      "lastSyncedAt": "2026-12-30T19:28:00+01:00",
+      "notes": "Centered card and theme control mapped to local CSS and existing login handler."
+    },
+    "metrics": {
+      "stitchProjectId": "3253855799073165922",
+      "stitchScreenId": "node_8812780851380722978",
+      "localFiles": [
+        "frontend/dashboard.html",
+        "frontend/dashboard.js",
+        "frontend/dashboard_ui.js",
+        "frontend/style.css"
+      ],
+      "syncStatus": "synced",
+      "lastSyncedAt": "2026-12-30T19:28:00+01:00",
+      "notes": "Status-strip layout added; /health refresh and counter rendering remain unchanged."
+    },
+    "privacy": {
+      "stitchProjectId": "3253855799073165922",
+      "stitchScreenId": "node_13992630665560775218",
+      "localFiles": [
+        "frontend/privacy.html",
+        "frontend/style.css"
+      ],
+      "syncStatus": "pending-followup",
+      "lastSyncedAt": "2026-12-30T19:28:00+01:00",
+      "notes": "Legal copy and placeholders were not changed; a later layout-only pass can improve section hierarchy."
+    },
+    "impressum": {
+      "stitchProjectId": "3253855799073165922",
+      "stitchScreenId": "node_15118120875334416940",
+      "localFiles": [
+        "frontend/impressum.html",
+        "frontend/style.css"
+      ],
+      "syncStatus": "pending-followup",
+      "lastSyncedAt": "2026-12-30T19:28:00+01:00",
+      "notes": "Operator placeholders remain untouched pending legal/operator evidence."
+    },
+    "ai-disclosure": {
+      "stitchProjectId": "3253855799073165922",
+      "stitchScreenId": "node_3099216567315466889",
+      "localFiles": [
+        "frontend/ai-disclosure.html",
+        "frontend/style.css"
+      ],
+      "syncStatus": "pending-followup",
+      "lastSyncedAt": "2026-12-30T19:28:00+01:00",
+      "notes": "Disclosure content remains unchanged; layout-only design pass remains optional."
+    }
+  }
+}

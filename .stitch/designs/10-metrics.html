@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lokale Metriken</title>
+</head>
+<body>
+  <header>
+    <h1>Lokale Metriken</h1>
+    <p>Aktualisiert alle 5 Sekunden</p>
+  </header>
+  <main>
+    <section aria-label="Statusübersicht">
+      <div><span>Laufzeit</span><strong>—</strong></div>
+      <div><span>Aktive Sitzungen</span><strong>—</strong></div>
+      <div><span>Status</span><strong>Lokal verbunden</strong></div>
+    </section>
+    <table>
+      <thead><tr><th>Zähler</th><th>Beschreibung</th><th>Wert</th></tr></thead>
+      <tbody>
+        <tr><td>sessions_started_total</td><td>Gestartete Gesprächssitzungen</td><td>—</td></tr>
+        <tr><td>stt_requests_total</td><td>Spracherkennungs-Anfragen</td><td>—</td></tr>
+        <tr><td>llm_turns_total</td><td>Verarbeitete Gesprächsbeiträge</td><td>—</td></tr>
+        <tr><td>tts_interruptions_total</td><td>Unterbrochene Sprachausgaben</td><td>—</td></tr>
+        <tr><td>gpu_thermal_pauses_total</td><td>Thermische Pausen</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>

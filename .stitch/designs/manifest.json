@@ -1,0 +1,19 @@
+{
+  "projectId": "3253855799073165922",
+  "pulledAt": "2026-12-30T18:56:20+01:00",
+  "screens": [
+    {"feature":"main-idle","screenId":"node_16359620552150287259","file":"01-main-idle.html","device":"desktop","status":"fetched"},
+    {"feature":"main-active","screenId":"node_8703942123260068961","file":"02-main-active.html","device":"desktop","status":"fetched"},
+    {"feature":"main-speaking","screenId":"node_6029576817767388509","file":"03-main-speaking.html","device":"desktop","status":"fetched"},
+    {"feature":"exam","screenId":"node_16118230980866935644","file":"04-exam.html","device":"desktop","status":"fetched"},
+    {"feature":"feedback","screenId":"node_13588455310139102840","file":"05-feedback.html","device":"desktop","status":"fetched"},
+    {"feature":"main-mobile","screenId":"node_9038094692064244885","file":"06-main-mobile.html","device":"mobile","status":"fetched"},
+    {"feature":"history-desktop","screenId":"node_17580430170447076432","file":"07-history-desktop.html","device":"desktop","status":"fetched"},
+    {"feature":"history-mobile","screenId":"node_6806615465481028338","file":"08-history-mobile.html","device":"mobile","status":"fetched"},
+    {"feature":"login","screenId":"node_8302814349269836075","file":"09-login.html","device":"desktop","status":"fetched"},
+    {"feature":"metrics","screenId":"node_8812780851380722978","file":"10-metrics.html","device":"desktop","status":"fetched"},
+    {"feature":"privacy","screenId":"node_13992630665560775218","file":"11-privacy.html","device":"desktop","status":"fetched"},
+    {"feature":"impressum","screenId":"node_15118120875334416940","file":"12-impressum.html","device":"desktop","status":"fetched"},
+    {"feature":"ai-disclosure","screenId":"node_3099216567315466889","file":"13-ai-disclosure.html","device":"desktop","status":"fetched"}
+  ]
+}
