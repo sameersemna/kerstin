@@ -55,7 +55,7 @@ _Last updated: 2026-12-30 (T050 second final audit)_
 - [x] Add full-text transcript search only after the opt-in database is stable.
 - [x] Add export/download per session after privacy and deletion semantics are
   independently reviewed.
-- [ ] Add user/session ownership before exposing history beyond the trusted LAN.
+- [x] Add user/session ownership before exposing history beyond the trusted LAN.
 
 ## Research-driven improvements
 

@@ -228,6 +228,47 @@ def test_cursor_is_deterministic():
     )
 
 
+def test_history_isolated_by_owner(tmp_path: Path):
+    store = HistoryStore(tmp_path / "history.sqlite3")
+    alice_id = asyncio.run(
+        store.record(
+            "freies_gespraech",
+            "Alice Sitzung",
+            None,
+            "de",
+            "Feedback",
+            MESSAGES,
+            owner="alice",
+        )
+    )
+    bob_id = asyncio.run(
+        store.record(
+            "freies_gespraech",
+            "Bob Sitzung",
+            None,
+            "de",
+            "Feedback",
+            MESSAGES,
+            owner="bob",
+        )
+    )
+
+    alice_list = asyncio.run(store.list_sessions(owner="alice"))
+    bob_list = asyncio.run(store.list_sessions(owner="bob"))
+    assert [item["title"] for item in alice_list["sessions"]] == ["Alice Sitzung"]
+    assert [item["title"] for item in bob_list["sessions"]] == ["Bob Sitzung"]
+    assert asyncio.run(store.get_session(bob_id, owner="alice")) is None
+    assert asyncio.run(store.get_session(alice_id, owner="alice")) is not None
+    assert asyncio.run(store.delete_session(bob_id, owner="alice")) is False
+
+    asyncio.run(store.clear(owner="alice"))
+    assert asyncio.run(store.list_sessions(owner="alice")) == {
+        "sessions": [],
+        "next_cursor": None,
+    }
+    assert len(asyncio.run(store.list_sessions(owner="bob"))["sessions"]) == 1
+
+
 def test_search_sessions_by_title_feedback_and_messages(tmp_path: Path):
     store = HistoryStore(tmp_path / "history.sqlite3")
     asyncio.run(

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- T023 ownership: history sessions and operations are scoped by authenticated principal.
+
 - T023 cursor: added stable history list/search cursor pagination and “Mehr laden”.
 
 - T050 second final audit: complete 20-cycle executable acceptance matrix and

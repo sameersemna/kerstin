@@ -127,6 +127,7 @@ class FakeMistakeLog:
 class FakeHistoryLog:
     def __init__(self, error=None):
         self.calls = []
+        self.owner_calls = []
         self.error = error
 
     async def record(
@@ -137,7 +138,9 @@ class FakeHistoryLog:
         lang,
         feedback,
         messages,
+        owner="local",
     ):
+        self.owner_calls.append(owner)
         self.calls.append(
             {
                 "scenario": scenario,
@@ -827,6 +830,19 @@ async def test_feedback_without_learner_lines_does_not_save_mistakes():
         {"type": "feedback", "markdown": "_Noch keine Äußerungen._"}
     ]
     assert not any(m["type"] == "mistakes_saved" for m in js)
+
+
+async def test_feedback_history_uses_session_owner():
+    llm = FakeLLM(["Hallo."], chat_text="### Feedback\n- Gut.")
+    history = FakeHistoryLog()
+    s, js, _ = make_session(llm, history=history)
+    s.owner = "alice"
+    s.history.append({"role": "user", "content": "Ich war im Kino."})
+
+    await s.feedback(save_history=True)
+
+    assert history.owner_calls == ["alice"]
+    assert any(m["type"] == "history_saved" for m in js)
 
 
 async def test_feedback_saves_history_when_opted_in():

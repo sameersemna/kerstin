@@ -59,6 +59,7 @@ Both sides start at 0 after `session`. Each utterance binary from the client inc
 - `GET /api/mistakes` → `{"enabled": bool, "sessions": n, "categories": [{"key","label","count"}]}`. The summary covers the last 90 days; a missing database reads as zeros and is not created.
 - `DELETE /api/mistakes` → `{"cleared": true}`; returns 404 when the log is disabled.
 - `GET /api/history?limit=50&cursor=<opaque>` → `{"enabled": bool, "sessions": [...], "next_cursor": <opaque|null>}`. List rows contain `id`, `created_at`, `scenario`, `title`, `exam`, `feedback_lang` and `message_count`. `offset` remains accepted for compatibility. Missing data does not create the database.
+- History list/detail/search/export/delete operations are scoped to the authenticated principal. Auth-disabled mode uses owner `local`.
 - `GET /api/history/search?q=<text>&limit=50&cursor=<opaque>` → `{"enabled": bool, "query": text, "sessions": [...], "next_cursor": <opaque|null>}`. Searches title, scenario, exam, feedback and stored transcript text with substring matching. `offset` remains accepted for compatibility.
 - `GET /api/history/{session_id}` → session metadata, feedback Markdown and ordered text messages; returns 404 for missing sessions or disabled history.
 - `GET /api/history/{session_id}/export?format=markdown|json` → downloadable text/JSON export; no audio is included; invalid format returns 400 and missing/disabled history returns 404.

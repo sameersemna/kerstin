@@ -143,6 +143,7 @@ class Session:
     send_json: SendJson
     send_bytes: SendBytes
     scenario_key: str
+    owner: str = "local"
     focus: list[str] = field(default_factory=list)
     exam: ExamPlan | None = None
     part_index: int = 0
@@ -474,6 +475,7 @@ class Session:
                     lang=lang,
                     feedback=markdown,
                     messages=messages,
+                    owner=self.owner,
                 )
             except Exception as exc:  # noqa: BLE001 — feedback already sent
                 log.warning("history save failed (%s)", type(exc).__name__)

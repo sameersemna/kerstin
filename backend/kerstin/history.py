@@ -79,6 +79,7 @@ class HistoryStore:
         lang: str,
         feedback: str,
         messages: list[dict[str, Any]],
+        owner: str = "local",
     ) -> int:
         return await asyncio.to_thread(
             self._record,
@@ -88,6 +89,7 @@ class HistoryStore:
             lang,
             feedback,
             messages,
+            owner,
         )
 
     async def list_sessions(
@@ -95,16 +97,22 @@ class HistoryStore:
         limit: int = 50,
         offset: int = 0,
         cursor: str | None = None,
+        owner: str = "local",
     ) -> dict[str, Any]:
         return await asyncio.to_thread(
             self._list_sessions,
             limit,
             offset,
             cursor,
+            owner,
         )
 
-    async def get_session(self, session_id: int) -> dict[str, Any] | None:
-        return await asyncio.to_thread(self._get_session, session_id)
+    async def get_session(
+        self,
+        session_id: int,
+        owner: str = "local",
+    ) -> dict[str, Any] | None:
+        return await asyncio.to_thread(self._get_session, session_id, owner)
 
     async def search_sessions(
         self,
@@ -112,6 +120,7 @@ class HistoryStore:
         limit: int = 50,
         offset: int = 0,
         cursor: str | None = None,
+        owner: str = "local",
     ) -> dict[str, Any]:
         return await asyncio.to_thread(
             self._search_sessions,
@@ -119,13 +128,18 @@ class HistoryStore:
             limit,
             offset,
             cursor,
+            owner,
         )
 
-    async def delete_session(self, session_id: int) -> bool:
-        return await asyncio.to_thread(self._delete_session, session_id)
+    async def delete_session(
+        self,
+        session_id: int,
+        owner: str = "local",
+    ) -> bool:
+        return await asyncio.to_thread(self._delete_session, session_id, owner)
 
-    async def clear(self) -> None:
-        await asyncio.to_thread(self._clear)
+    async def clear(self, owner: str = "local") -> None:
+        await asyncio.to_thread(self._clear, owner)
 
     @staticmethod
     def _ensure_schema(conn: sqlite3.Connection) -> None:
@@ -134,6 +148,7 @@ class HistoryStore:
             CREATE TABLE IF NOT EXISTS sessions (
                 id INTEGER PRIMARY KEY,
                 created_at TEXT NOT NULL,
+                owner TEXT NOT NULL DEFAULT 'local',
                 scenario TEXT NOT NULL,
                 title TEXT NOT NULL,
                 exam TEXT,
@@ -142,6 +157,15 @@ class HistoryStore:
             )
             """
         )
+        session_columns = {
+            row[1]
+            for row in conn.execute("PRAGMA table_info(sessions)").fetchall()
+        }
+        if "owner" not in session_columns:
+            conn.execute(
+                "ALTER TABLE sessions "
+                "ADD COLUMN owner TEXT NOT NULL DEFAULT 'local'"
+            )
         conn.execute(
             """
             CREATE TABLE IF NOT EXISTS messages (
@@ -198,6 +222,7 @@ class HistoryStore:
         lang: str,
         feedback: str,
         messages: list[dict[str, Any]],
+        owner: str = "local",
     ) -> int:
         cleaned: list[tuple[str, str]] = []
         for message in messages:
@@ -218,10 +243,10 @@ class HistoryStore:
                 cursor = conn.execute(
                     """
                     INSERT INTO sessions
-                        (created_at, scenario, title, exam, feedback_lang, feedback)
-                    VALUES (?, ?, ?, ?, ?, ?)
+                        (created_at, owner, scenario, title, exam, feedback_lang, feedback)
+                    VALUES (?, ?, ?, ?, ?, ?, ?)
                     """,
-                    (_iso(now), scenario, title, exam, lang, feedback),
+                    (_iso(now), owner, scenario, title, exam, lang, feedback),
                 )
                 session_id = cursor.lastrowid
                 conn.executemany(
@@ -250,6 +275,7 @@ class HistoryStore:
         limit: int,
         offset: int,
         cursor: str | None = None,
+        owner: str = "local",
     ) -> dict[str, Any]:
         conn = self._open_read()
         if conn is None:
@@ -273,13 +299,14 @@ class HistoryStore:
                            COUNT(m.id) AS message_count
                     FROM sessions AS s
                     LEFT JOIN messages AS m ON m.session_id = s.id
-                    WHERE s.created_at < ?
-                       OR (s.created_at = ? AND s.id < ?)
+                    WHERE s.owner = ?
+                      AND (s.created_at < ?
+                        OR (s.created_at = ? AND s.id < ?))
                     GROUP BY s.id
                     ORDER BY s.created_at DESC, s.id DESC
                     LIMIT ?
                     """,
-                    (created_at, created_at, session_id, limit + 1),
+                    (owner, created_at, created_at, session_id, limit + 1),
                 ).fetchall()
             else:
                 rows = conn.execute(
@@ -293,11 +320,12 @@ class HistoryStore:
                            COUNT(m.id) AS message_count
                     FROM sessions AS s
                     LEFT JOIN messages AS m ON m.session_id = s.id
+                    WHERE s.owner = ?
                     GROUP BY s.id
                     ORDER BY s.created_at DESC, s.id DESC
                     LIMIT ? OFFSET ?
                     """,
-                    (limit + 1, offset),
+                    (owner, limit + 1, offset),
                 ).fetchall()
         finally:
             conn.close()
@@ -332,6 +360,7 @@ class HistoryStore:
         limit: int,
         offset: int,
         cursor: str | None = None,
+        owner: str = "local",
     ) -> dict[str, Any]:
         query = query.strip()
         conn = self._open_read()
@@ -372,6 +401,7 @@ class HistoryStore:
                     WHERE (
                         """ + search_where + """
                     )
+                    AND s.owner = ?
                     AND (s.created_at < ? OR (s.created_at = ? AND s.id < ?))
                     GROUP BY s.id
                     ORDER BY s.created_at DESC, s.id DESC
@@ -383,6 +413,7 @@ class HistoryStore:
                         query,
                         query,
                         query,
+                        owner,
                         created_at,
                         created_at,
                         session_id,
@@ -404,6 +435,7 @@ class HistoryStore:
                     WHERE (
                         """ + search_where + """
                     )
+                    AND s.owner = ?
                     GROUP BY s.id
                     ORDER BY s.created_at DESC, s.id DESC
                     LIMIT ? OFFSET ?
@@ -414,6 +446,7 @@ class HistoryStore:
                         query,
                         query,
                         query,
+                        owner,
                         limit + 1,
                         offset,
                     ),
@@ -445,7 +478,11 @@ class HistoryStore:
             "next_cursor": next_cursor,
         }
 
-    def _get_session(self, session_id: int) -> dict[str, Any] | None:
+    def _get_session(
+        self,
+        session_id: int,
+        owner: str = "local",
+    ) -> dict[str, Any] | None:
         conn = self._open_read()
         if conn is None:
             return None
@@ -463,9 +500,9 @@ class HistoryStore:
                        feedback_lang,
                        feedback
                 FROM sessions
-                WHERE id = ?
+                WHERE id = ? AND owner = ?
                 """,
-                (session_id,),
+                (session_id, owner),
             ).fetchone()
             if row is None:
                 return None
@@ -498,7 +535,11 @@ class HistoryStore:
             ],
         }
 
-    def _delete_session(self, session_id: int) -> bool:
+    def _delete_session(
+        self,
+        session_id: int,
+        owner: str = "local",
+    ) -> bool:
         if not self.path.exists():
             return False
         conn = sqlite3.connect(self.path)
@@ -510,8 +551,8 @@ class HistoryStore:
                 return False
             with conn:
                 cursor = conn.execute(
-                    "DELETE FROM sessions WHERE id = ?",
-                    (session_id,),
+                    "DELETE FROM sessions WHERE id = ? AND owner = ?",
+                    (session_id, owner),
                 )
                 deleted = cursor.rowcount > 0
             if deleted:
@@ -520,7 +561,7 @@ class HistoryStore:
         finally:
             conn.close()
 
-    def _clear(self) -> None:
+    def _clear(self, owner: str = "local") -> None:
         if not self.path.exists():
             return
         conn = sqlite3.connect(self.path)
@@ -531,7 +572,10 @@ class HistoryStore:
             if "sessions" not in tables:
                 return
             with conn:
-                conn.execute("DELETE FROM sessions")
+                conn.execute(
+                    "DELETE FROM sessions WHERE owner = ?",
+                    (owner,),
+                )
             conn.execute("VACUUM")
         finally:
             conn.close()

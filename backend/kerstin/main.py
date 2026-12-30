@@ -448,6 +448,7 @@ async def history_list(
             limit=limit,
             offset=offset,
             cursor=cursor,
+            owner=_principal,
         )
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
@@ -471,6 +472,7 @@ async def history_search(
             limit=limit,
             offset=offset,
             cursor=cursor,
+            owner=_principal,
         )
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
@@ -485,7 +487,7 @@ async def history_detail(
     assert deps is not None
     if deps.history is None:
         raise HTTPException(status_code=404, detail="session history disabled")
-    session = await deps.history.get_session(session_id)
+    session = await deps.history.get_session(session_id, owner=_principal)
     if session is None:
         raise HTTPException(status_code=404, detail="session not found")
     return JSONResponse(session)
@@ -500,7 +502,7 @@ async def history_export(
     assert deps is not None
     if deps.history is None:
         raise HTTPException(status_code=404, detail="session history disabled")
-    session = await deps.history.get_session(session_id)
+    session = await deps.history.get_session(session_id, owner=_principal)
     if session is None:
         raise HTTPException(status_code=404, detail="session not found")
     export_format = export_format.lower()
@@ -530,7 +532,7 @@ async def clear_history(
     assert deps is not None
     if deps.history is None:
         raise HTTPException(status_code=404, detail="session history disabled")
-    await deps.history.clear()
+    await deps.history.clear(owner=_principal)
     return JSONResponse({"cleared": True})
 
 
@@ -542,7 +544,10 @@ async def delete_history_session(
     assert deps is not None
     if deps.history is None:
         raise HTTPException(status_code=404, detail="session history disabled")
-    deleted = await deps.history.delete_session(session_id)
+    deleted = await deps.history.delete_session(
+        session_id,
+        owner=_principal,
+    )
     if not deleted:
         raise HTTPException(status_code=404, detail="session not found")
     return JSONResponse({"deleted": True})
@@ -677,6 +682,7 @@ async def ws_endpoint(ws: WebSocket) -> None:
                     send_json=send_json,
                     send_bytes=send_bytes,
                     scenario_key=data.get("scenario") or settings.default_scenario,
+                    owner=limit_user,
                     focus=focus,
                     exam=plan,
                     voice_id=selected_voice.id,
