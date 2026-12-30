@@ -39,9 +39,9 @@ in-memory per-user concurrency and HTTP limits.
 
 ## Voice and Kokoro sidecar
 
-Kerstin opens with `kokoro-kerstin` by default. The header voice selector offers
-`kokoro-kerstin`, `kokoro-thorsten` and `piper-thorsten`; the choice is stored in
-the browser. Kokoro voices need the sidecar (`make kokoro-setup && make
+Kerstin opens with `piper-thorsten` by default. The header voice selector offers
+`kokoro-thorsten` and `piper-thorsten`; the choice is stored in the browser.
+Kokoro voices need the sidecar (`make kokoro-setup && make
 kokoro-voices`, then `make kokoro-run` or the TTS service). If the sidecar is
 down or a request fails, Piper speaks the reply and the UI shows
 „Stimme nicht erreichbar – Piper springt ein“. `KERSTIN_TTS_VOICE_DEFAULT`
@@ -108,7 +108,7 @@ All settings are `KERSTIN_*` environment variables (see `.env.example`, defined 
 | `KERSTIN_OLLAMA_MODEL` | `gemma4:26b` | ~17 GB while loaded; best German in T015 (5 % vs 18 % error rate) and fastest first audio. Lighter alternative: `qwen3:14b` (D015) |
 | `KERSTIN_STT_BACKEND` | `http` | `http` = your running Whisper server (OpenAI-compatible); `local` = faster-whisper in-process |
 | `KERSTIN_TTS_BACKEND` | `auto` | Kokoro + Piper fallback; `piper` or `none` are explicit |
-| `KERSTIN_TTS_VOICE_DEFAULT` | `kokoro-kerstin` | catalog id; `piper-*` when `KERSTIN_TTS_BACKEND=piper` |
+| `KERSTIN_TTS_VOICE_DEFAULT` | `piper-thorsten` | public catalog id; `piper-*` when `KERSTIN_TTS_BACKEND=piper` |
 | `KERSTIN_OLLAMA_KEEP_ALIVE` | `10m` | frees the shared GPU when idle |
 
 ## Project docs

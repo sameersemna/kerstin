@@ -1252,7 +1252,7 @@ async def test_session_reports_selected_and_unknown_voice():
     s, js, _ = make_session(FakeLLM(["Hallo."]))
     s.voice_id = "not-a-voice"
     await s.start()
-    assert js[0]["voice"]["id"] == "kokoro-kerstin"
+    assert js[0]["voice"]["id"] == "piper-thorsten"
 
 
 # ---------- early STT (T007) ----------

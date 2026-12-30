@@ -1,4 +1,4 @@
-.PHONY: setup voice vendor certs run test test-js lint check smoke bench persona-eval feedback-eval hint-eval exam-eval score-eval service-install service-uninstall service-status logs logs-tts kokoro-setup kokoro-voices kokoro-run cloud-config cloud-cost
+.PHONY: setup voice vendor certs run test test-js lint check smoke bench persona-eval feedback-eval hint-eval exam-eval score-eval service-install service-uninstall service-status logs logs-tts kokoro-setup kokoro-voices kokoro-run cloud-config cloud-cost licenses
 
 VENV ?= .venv
 PY := $(VENV)/bin/python
@@ -55,6 +55,9 @@ cloud-config:     ## validate the vendor-neutral Docker Compose cloud scaffold
 
 cloud-cost:       ## estimate cloud GPU cost (CLOUD_COST_ARGS="--gpu-hourly-usd 2.0")
 	$(PY) scripts/cloud_cost.py $(CLOUD_COST_ARGS)
+
+licenses:         ## audit public voice/default and Python/vendor license metadata
+	$(PY) scripts/license_audit.py
 
 smoke:            ## run the headless end-to-end test (server must be running)
 	$(PY) scripts/smoke_test.py

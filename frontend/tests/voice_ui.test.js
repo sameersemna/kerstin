@@ -4,14 +4,12 @@ const assert = require("node:assert/strict");
 const { voiceOptions, resolveSelection, fallbackText } = require("../voice_ui.js");
 
 const voices = [
-  { id: "kokoro-kerstin", label: "Kerstin (Kokoro)", available: true },
   { id: "kokoro-thorsten", label: "Thorsten (Kokoro)", available: false },
   { id: "piper-thorsten", label: "Thorsten (Piper)", available: true },
 ];
 
 test("voiceOptions marks unavailable entries and selection", () => {
   assert.deepEqual(voiceOptions(voices, "piper-thorsten"), [
-    { value: "kokoro-kerstin", label: "Kerstin (Kokoro)", disabled: false, selected: false },
     {
       value: "kokoro-thorsten",
       label: "Thorsten (Kokoro) (nicht verfügbar)",
@@ -23,9 +21,9 @@ test("voiceOptions marks unavailable entries and selection", () => {
 });
 
 test("resolveSelection prefers stored then default then first", () => {
-  assert.equal(resolveSelection(voices, "piper-thorsten", "kokoro-kerstin"), "piper-thorsten");
-  assert.equal(resolveSelection(voices, "gone", "kokoro-kerstin"), "kokoro-kerstin");
-  assert.equal(resolveSelection(voices, "gone", "gone"), "kokoro-kerstin");
+  assert.equal(resolveSelection(voices, "piper-thorsten", "piper-thorsten"), "piper-thorsten");
+  assert.equal(resolveSelection(voices, "gone", "piper-thorsten"), "piper-thorsten");
+  assert.equal(resolveSelection(voices, "gone", "gone"), "kokoro-thorsten");
   assert.equal(resolveSelection([], "x", "y"), "");
 });
 

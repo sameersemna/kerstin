@@ -85,7 +85,7 @@ class Settings(BaseSettings):
     # "auto": Kokoro sidecar + Piper fallback; "http": alias of auto;
     # "piper": Piper only; "none": text only.
     tts_backend: Literal["auto", "http", "piper", "none"] = "auto"
-    tts_voice_default: str = "kokoro-kerstin"
+    tts_voice_default: str = "piper-thorsten"
     piper_voice_path: Path = PROJECT_DIR / "voices" / "de_DE-thorsten-medium.onnx"
     piper_length_scale: float = 1.0  # >1.0 = slower speech
     tts_first_clause_min_words: int = 4  # speak the first clause early (0 = off)

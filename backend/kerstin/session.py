@@ -81,7 +81,7 @@ class Deps:
     http_client: httpx.AsyncClient | None = None
     tts_backend: str = "legacy"
     tts_url: str = "http://127.0.0.1:8880"
-    tts_default_voice: str = "kokoro-kerstin"
+    tts_default_voice: str = "piper-thorsten"
 
 
 @dataclass

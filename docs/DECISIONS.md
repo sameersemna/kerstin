@@ -82,7 +82,7 @@ After an exam, `exam_score` gives an estimate for four independent criteria (Auf
 - **Restarts:** `Restart=on-failure`, at most 3 starts per 5 min, so a crash loop can't keep reloading models onto the shared GPU.
 - **Logs:** journald only. No log files of our own, no logrotate. Rotation is journald's system-wide size limit. The journal is persistent, so the T013 rule is binding: no learner or Kerstin text in INFO/WARNING logs (checked in T031 with the smoke sentence).
 
-## D024 · 2026-11-06 · Accepted — Default voice Kokoro-Kerstin on the GPU, selectable in the UI, Piper as fallback
+## D024 · 2026-11-06 · Superseded by D029 — Default voice Kokoro-Kerstin on the GPU, selectable in the UI, Piper as fallback
 - **Choice (Sameer, after the T012 A/B):** Kerstin speaks with `kokoro-kerstin`, a female voice matching the persona. Kokoro on the CPU was too slow (≈1.6 s per sentence), so the sidecar runs with `KOKORO_DEVICE=cuda`.
 - **Cost:** ≈1.3–1.6 GB VRAM while loaded, short bursts per sentence. Measured 56–60 °C peak with LLM + TTS. The sidecar releases the GPU when idle, mirroring Ollama `keep_alive` (T018).
 - **Selectable:** the learner picks a voice in the UI. Choices are `kokoro-kerstin`, `kokoro-thorsten` and `piper-thorsten`; Victoria is not offered (synthetic provenance, LICENSES).
@@ -126,5 +126,21 @@ After an exam, `exam_score` gives an estimate for four independent criteria (Auf
   live cloud provisioning, DNS/TLS, DNS certificates and model benchmark data
   remain external. Cloud deployment must preserve auth, no-audio default,
   data-volume deletion and shared/GPU thermal constraints.
+- **Status:** Accepted.
+- **Date:** 2026-12-30.
+
+## D029 · 2026-12-30 · Accepted — Piper Thorsten is the public TTS default
+
+- **Context:** T043 found unresolved synthetic provenance in the Kokoro
+  Kerstin voice lineage. Kokoro Kerstin was the local default, but it is not
+  the safest public-shipping choice until the source TTS is clearly commercial.
+- **Decision:** Use `piper-thorsten` as the public/configured default and remove
+  `kokoro-kerstin` from the production voice catalog. Keep Kokoro Thorsten as an
+  optional cleared alternative and retain Piper fallback behavior. Document
+  Piper/espeak GPL obligations separately for hosted/bundled distribution.
+- **Consequences:** The default voice changes from a female synthetic voice to
+  a male CC0 Piper voice; model latency can continue to be measured against
+  that choice. The unresolved synthetic voice is not offered to users through
+  the normal catalog.
 - **Status:** Accepted.
 - **Date:** 2026-12-30.

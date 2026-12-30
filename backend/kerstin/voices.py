@@ -14,7 +14,6 @@ class VoiceInfo:
 
 
 VOICES = (
-    VoiceInfo("kokoro-kerstin", "Kerstin (Kokoro)", "kokoro", "kerstin"),
     VoiceInfo("kokoro-thorsten", "Thorsten (Kokoro)", "kokoro", "thorsten"),
     VoiceInfo("piper-thorsten", "Thorsten (Piper)", "piper", ""),
 )

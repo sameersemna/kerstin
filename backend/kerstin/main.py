@@ -268,7 +268,7 @@ async def health() -> JSONResponse:
         gpu_temp_c = thermal.temp_c
     kokoro = await _sidecar_health()
     backend = getattr(deps, "tts_backend", "legacy")
-    default_voice = getattr(deps, "tts_default_voice", "kokoro-kerstin")
+    default_voice = getattr(deps, "tts_default_voice", "piper-thorsten")
     return JSONResponse(
         {
             "version": __version__,
@@ -313,7 +313,7 @@ async def voices(
 ) -> JSONResponse:
     assert deps is not None
     backend = getattr(deps, "tts_backend", "legacy")
-    default_voice = getattr(deps, "tts_default_voice", "kokoro-kerstin")
+    default_voice = getattr(deps, "tts_default_voice", "piper-thorsten")
     catalog = catalog_for_backend(backend)
     kokoro = await _sidecar_health()
     available_kokoro = set(kokoro.get("voices", [])) if kokoro is not None else set()

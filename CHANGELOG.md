@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- T043 license: made Piper Thorsten the public default, removed unresolved
+  Kokoro Kerstin/Kokoro Victoria voices from the catalog and added a license audit CLI.
 - T042 cloud: added vendor-neutral Docker/NVIDIA Compose scaffold, cost CLI
   and cloud deployment/cost documentation.
 - T041 privacy: added privacy, Impressum and AI-disclosure documents plus

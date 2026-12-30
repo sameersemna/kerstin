@@ -14,7 +14,7 @@ _Last updated: 2026-12-30 (T023 session history)_
 
 - HTTPS on the LAN (T032): Uvicorn TLS with a local CA (`make certs`). Verified with curl and a `wss://` smoke test from the GB10; Sameer's check from the Mac is still pending. Names in the cert: `promaxgb10-6116.fritz.box` (recommended), `.local`, `192.168.178.55`, `localhost`.
 - systemd user service (T031): `make service-install` installs `kerstin.service`, restarts on failure with a 3-start/5-minute limit, logs to journald; `make service-status`, `make logs`, `make service-uninstall`.
-- Voice selection (T018): `kokoro-kerstin` default, three selectable voices, per-session TTS, Piper fallback, sidecar allowlist and idle GPU release; no Victoria in the default catalog.
+- Voice selection (T018/T043): `piper-thorsten` public default, `kokoro-thorsten` optional sidecar voice, per-session TTS, Piper fallback, sidecar allowlist and idle GPU release; unresolved Kokoro Kerstin/Victoria voices are not in the production catalog.
 - mDNS caveat: avahi advertises the Docker bridge (`172.30.0.1`) for `promaxgb10-6116.local`, so prefer the `.fritz.box` name or the IP.
 
 ## Latency baseline (T002, `make bench`, 20 warm turns, qwen3:14b)
@@ -39,6 +39,7 @@ T007 early STT (fixed seed 17, `--runs 2`, Kokoro-kerstin, 20 warm turns): witho
 - Authentication (T040): opt-in configured access-token allowlist, signed HttpOnly/SameSite session cookies, login/logout/me APIs, protected HTTP and WebSocket routes, and in-memory per-user/global concurrency plus HTTP minute limits. Auth is disabled by default. `make test` → 330 Python + 55 JS passed; `make lint` passed. Live smoke verified public `/health`, 303 unauthenticated root, 401 protected scenarios, login, authenticated scenarios and logout.
 - Privacy/AI disclosure (T041): privacy, Impressum and AI-disclosure documents plus public static pages and visible footer notices. The no-audio-default and opt-in history claims match the implementation. Operator identity and qualified legal review remain external publication gates.
 - Cloud deployment (T042): vendor-neutral Docker/Docker-Compose scaffold, NVIDIA GPU reservation, app/Ollama healthchecks, persistent volumes and dependency-free cost CLI. `make cloud-config` validates Compose and `make cloud-cost` emits a vendor-neutral estimate. No live provider, credentials or spend is required for this stage.
+- License audit (T043): Piper Thorsten is the public default; Kokoro Thorsten and Piper Thorsten are the only production voices. Kokoro Kerstin, Victoria and Coqui XTTS are outside the public catalog. `make licenses` passes; package/vendor metadata is recorded in `docs/LICENSES.md`.
 
 ## Not yet verified
 - `LocalSTT` (faster-whisper): CTranslate2 PyPI wheels for aarch64 may be CPU-only; CUDA may need a source build. Not on the default path.

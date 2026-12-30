@@ -1,6 +1,10 @@
 # Component licenses
 
-Kerstin may become a public, paid service. Every shipped component must allow commercial use. **Verify each entry against the upstream license before going public (T043)** — this table is a starting point, not legal advice.
+TTS public/configured default: **Piper Thorsten** (D029).
+
+Kerstin may become a public, paid service. T043 verified the public
+default/catalog on 2026-12-30; upstream model/voice cards should still be
+rechecked before a new public build. This table is not legal advice.
 
 | Component | Role | License (as understood) | Commercial OK? | Notes |
 |---|---|---|---|---|
@@ -21,9 +25,9 @@ Kerstin may become a public, paid service. Every shipped component must allow co
 | espeak-ng | G2P runtime | GPL-3.0 | ⚠️ | same situation as Piper; system library, no bundling decided |
 | torch | TTS runtime | BSD-3-Clause | ✅ | CUDA wheel 2.9.1+cu130 in `.venv-kokoro` only |
 | Kokoro German Thorsten (`Thorsten-Voice/Kokoro`) | TTS voice | Apache-2.0; Thorsten-Voice dataset CC0 | ✅ | weights and dataset card saved under `voices/kokoro/thorsten/` |
-| Kokoro German Kerstin (`cryptomilk/kokoro-german-kerstin`) | TTS voice | Apache-2.0; Kerstin 1.0 dataset CC0-1.0 (real recordings) | ⚠️ verify | used as voicepack on stock `hexgrad/Kokoro-82M` weights. Its card names `kikiri-german-base-51speakers-synthetic` as base, which was "trained entirely on synthetic (TTS-generated) audio" from an **unnamed** TTS. Confirm that source TTS allows commercial use before going public (T043) |
-| Kokoro German Victoria (`kikiri-tts/kikiri-german-victoria`) | TTS voice | Apache-2.0 on weights; speaker is "synthetic", base trained on TTS-generated audio from an **unnamed** TTS | ❌ not for the default path | same provenance gap as the excluded Martin voice (T012). Evaluation only unless kikiri-tts names a commercially usable source TTS |
-| Coqui XTTS v2 | TTS | Coqui Public Model License | ❌ | non-commercial — do not use in default path |
+| Kokoro German Kerstin (`cryptomilk/kokoro-german-kerstin`) | legacy/evaluation voice | Apache-2.0; Kerstin 1.0 dataset CC0-1.0; synthetic base provenance unresolved | ❌ not in public catalog | removed from the public voice catalog by D029; no commercial claim until upstream source provenance is resolved |
+| Kokoro German Victoria (`kikiri-tts/kikiri-german-victoria`) | evaluation voice | Apache-2.0 on weights; synthetic base provenance unresolved | ❌ not in public catalog | not offered through the production catalog |
+| Coqui XTTS v2 | legacy/evaluation TTS | Coqui Public Model License | ❌ not shipped | non-commercial — do not use in the default or public path |
 | @ricky0123/vad-web | browser VAD | ISC | ✅ | |
 | Silero VAD model | VAD | MIT | ✅ | |
 | onnxruntime-web | browser runtime | MIT | ✅ | |

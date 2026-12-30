@@ -20,7 +20,7 @@ def client_with_deps(monkeypatch, backend="auto"):
         llm=FakeLLM(),
         thermal=None,
         tts_backend=backend,
-        tts_default_voice="kokoro-kerstin",
+        tts_default_voice="piper-thorsten",
         http_client=object(),
     )
     monkeypatch.setattr(main_module, "deps", deps)
@@ -33,14 +33,13 @@ def test_voices_sidecar_up_and_down(monkeypatch):
     monkeypatch.setattr(
         main_module,
         "_voice_health_cache",
-        (time.monotonic(), {"ok": True, "gpu_resident": True, "voices": ["kerstin", "thorsten"]}),
+        (time.monotonic(), {"ok": True, "gpu_resident": True, "voices": ["thorsten"]}),
     )
     response = client.get("/api/voices")
     assert response.status_code == 200
     data = response.json()
-    assert data["default"] == "kokoro-kerstin"
+    assert data["default"] == "piper-thorsten"
     assert [voice["id"] for voice in data["voices"]] == [
-        "kokoro-kerstin",
         "kokoro-thorsten",
         "piper-thorsten",
     ]
@@ -49,7 +48,7 @@ def test_voices_sidecar_up_and_down(monkeypatch):
     monkeypatch.setattr(main_module, "_voice_health_cache", (time.monotonic(), None))
     response = client.get("/api/voices")
     data = response.json()
-    assert [voice["available"] for voice in data["voices"]] == [False, False, True]
+    assert [voice["available"] for voice in data["voices"]] == [False, True]
 
 
 def test_voices_piper_mode_filters_catalog(monkeypatch):
@@ -67,11 +66,11 @@ def test_health_reports_tts_sidecar(monkeypatch):
     monkeypatch.setattr(
         main_module,
         "_voice_health_cache",
-        (time.monotonic(), {"ok": True, "gpu_resident": False, "voices": ["kerstin"]}),
+        (time.monotonic(), {"ok": True, "gpu_resident": False, "voices": ["thorsten"]}),
     )
     response = client.get("/health")
     assert response.status_code == 200
     assert response.json()["tts"] == {
-        "default": "kokoro-kerstin",
+        "default": "piper-thorsten",
         "kokoro": {"ok": True, "gpu_resident": False},
     }

@@ -43,4 +43,4 @@ The lead (Claude Code) ticks items and writes task files. IDs are stable — ref
 - [x] T040 Auth + per-user limits; multi-session concurrency test.
 - [x] T041 GDPR: privacy policy, Impressum, AI disclosure (EU AI Act Art. 50), no audio retention.
 - [x] T042 Cloud GPU deployment path + cost per conversation minute.
-- [ ] T043 License audit of every shipped component (`docs/LICENSES.md` → all green).
+- [x] T043 License audit of every shipped component (`docs/LICENSES.md` → all green).

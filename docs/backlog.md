@@ -1,6 +1,6 @@
 # Improvement backlog
 
-_Last updated: 2026-12-30 (T040 cycle 1)_
+_Last updated: 2026-12-30 (T043 cycle 6)_
 
 ## T040 follow-up
 
@@ -19,8 +19,12 @@ _Last updated: 2026-12-30 (T040 cycle 1)_
 - [ ] Run a live single-node cloud deployment with provider credentials.
 - [ ] Benchmark real GPU/STT/LLM/TTS cost and latency.
 - [ ] Add a provider-specific DNS/TLS/secrets checklist after provider choice.
-- [ ] Add WebSocket 1008/1013 and HTTP 401/429 tests.
-- [ ] Verify login/logout and history/mistake route protection.
+
+## T043 follow-up
+
+- [ ] Recheck upstream Gemma/Qwen/Kokoro/Piper cards for each public release.
+- [ ] Document Piper/espeak GPL source and notice obligations for distributed builds.
+- [ ] Keep Victoria, XTTS and unresolved synthetic voices out of the public catalog.
 
 ## T023 follow-up
 
