@@ -112,6 +112,35 @@ def test_delete_one_and_clear(tmp_path: Path):
         conn.close()
 
 
+def test_read_prunes_expired_session_without_new_record(tmp_path: Path):
+    store = HistoryStore(tmp_path / "history.sqlite3", max_days=30)
+    session_id = asyncio.run(
+        store.record(
+            "freies_gespraech",
+            "Alte Sitzung",
+            None,
+            "de",
+            "Feedback",
+            MESSAGES,
+            owner="alice",
+        )
+    )
+    conn = sqlite3.connect(store.path)
+    try:
+        conn.execute(
+            "UPDATE sessions SET created_at = ? WHERE id = ?",
+            ("2000-01-01T00:00:00+00:00", session_id),
+        )
+        conn.commit()
+    finally:
+        conn.close()
+
+    listed = asyncio.run(store.list_sessions(owner="alice"))
+    assert listed["sessions"] == []
+    assert asyncio.run(store.get_session(session_id, owner="alice")) is None
+    assert asyncio.run(store.prune_expired()) == 0
+
+
 def test_prunes_sessions_older_than_max_days(tmp_path: Path):
     store = HistoryStore(tmp_path / "history.sqlite3", max_days=30)
     session_id = asyncio.run(

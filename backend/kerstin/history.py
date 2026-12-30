@@ -141,6 +141,9 @@ class HistoryStore:
     async def clear(self, owner: str = "local") -> None:
         await asyncio.to_thread(self._clear, owner)
 
+    async def prune_expired(self) -> int:
+        return await asyncio.to_thread(self._prune_expired)
+
     @staticmethod
     def _ensure_schema(conn: sqlite3.Connection) -> None:
         conn.execute(
@@ -277,6 +280,7 @@ class HistoryStore:
         cursor: str | None = None,
         owner: str = "local",
     ) -> dict[str, Any]:
+        self._prune_expired()
         conn = self._open_read()
         if conn is None:
             return {"sessions": [], "next_cursor": None}
@@ -363,6 +367,7 @@ class HistoryStore:
         owner: str = "local",
     ) -> dict[str, Any]:
         query = query.strip()
+        self._prune_expired()
         conn = self._open_read()
         if conn is None or not query:
             if conn is not None:
@@ -483,6 +488,7 @@ class HistoryStore:
         session_id: int,
         owner: str = "local",
     ) -> dict[str, Any] | None:
+        self._prune_expired()
         conn = self._open_read()
         if conn is None:
             return None
@@ -558,6 +564,29 @@ class HistoryStore:
             if deleted:
                 conn.execute("VACUUM")
             return deleted
+        finally:
+            conn.close()
+
+    def _prune_expired(self) -> int:
+        if not self.path.exists():
+            return 0
+        cutoff = _iso(_utc_now() - timedelta(days=self.max_days))
+        conn = sqlite3.connect(self.path)
+        try:
+            conn.execute("PRAGMA foreign_keys = ON")
+            conn.execute("PRAGMA secure_delete = ON")
+            tables = self._tables(conn)
+            if "sessions" not in tables:
+                return 0
+            with conn:
+                cursor = conn.execute(
+                    "DELETE FROM sessions WHERE created_at < ?",
+                    (cutoff,),
+                )
+                pruned = cursor.rowcount
+            if pruned:
+                conn.execute("VACUUM")
+            return int(pruned)
         finally:
             conn.close()
 

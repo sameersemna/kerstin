@@ -60,7 +60,7 @@ _Last updated: 2026-12-30 (T050 second final audit)_
 ## Research-driven improvements
 
 - [ ] Verify that history pruning remains bounded for long-running installations.
-- [ ] Test `secure_delete` and `VACUUM` behavior on the GB10 SQLite file.
+- [x] Test `secure_delete` and `VACUUM` behavior on the GB10 SQLite file.
 - [ ] Add browser accessibility automation for the history page.
 - [ ] Measure history list/detail latency separately from the voice pipeline.
 

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- T023 retention: added read-time 180-day pruning and owner-safe VACUUM clear/delete checks.
+
 - T023 ownership: history sessions and operations are scoped by authenticated principal.
 
 - T023 cursor: added stable history list/search cursor pagination and “Mehr laden”.
