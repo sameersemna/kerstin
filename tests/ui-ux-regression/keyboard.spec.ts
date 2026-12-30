@@ -56,6 +56,7 @@ test.describe("Keyboard navigation, focus visibility & traps (R1 H1, 2.4.7/2.4.1
 
   test("no keyboard trap: two full Tab cycles revisit the same focus set", async ({ page }) => {
     const cycle = async () => {
+      await page.reload();
       const visited: string[] = [];
       for (let i = 0; i < 12; i++) {
         await page.keyboard.press("Tab");

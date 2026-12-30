@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- T046 automation follow-up: expanded Playwright/axe coverage to 320 px secondary routes and added `make ui-ux`.
+
 - T049 CSP/HSTS: added CSP, frame/referrer/permissions headers and HTTPS HSTS.
 
 - T023 retention: added read-time 180-day pruning and owner-safe VACUUM clear/delete checks.

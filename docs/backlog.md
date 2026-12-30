@@ -41,6 +41,7 @@ _Last updated: 2026-12-30 (T050 second final audit)_
 
 - [ ] Run real assistive-technology and live microphone/GPU state checks.
 - [x] Re-run Lighthouse after future UI changes via `make ui-a11y`.
+- [x] Add Playwright/axe 320 px coverage for critical secondary routes via `make ui-ux`.
 
 ## T049 follow-up
 

@@ -19,6 +19,8 @@ ollama pull gemma4:26b
 make check          # Ollama, STT, voice, GPU temperature
 make run            # http://127.0.0.1:8770
 make test           # unit tests, no GPU needed
+make ui-a11y        # Lighthouse 320 px accessibility matrix
+make ui-ux          # Playwright + axe UI/UX regression suite
 ```
 
 ## Session history (T023)

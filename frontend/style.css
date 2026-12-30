@@ -5,6 +5,7 @@
   --muted: #57524b;        /* AAA: 7.04:1 vs bg, 7.74:1 vs panel */
   --who-fg: #524d47;       /* message author label: 7.10:1 vs both bubbles */
   --accent: #1f5f8b;
+  --link: #174d70;
   --on-accent: #ffffff;   /* label on accent-filled buttons: 6.84:1 */
   --focus: #1f5f8b;       /* focus ring ≥ 3:1 on bg and panel */
   --me: #e3eef6;
@@ -26,6 +27,7 @@
   --muted: #b1a99d;       /* AAA: 7.78:1 vs bg, 7.09:1 vs panel */
   --who-fg: #cdc4b6;      /* 7.47/8.39:1 vs both bubbles */
   --accent: #6fb0dc;
+  --link: #86bee5;
   --on-accent: #171614;   /* dark label on the light-blue accent: 7.68:1 */
   --focus: #7fc0f0;
   --me: #1f3442;
@@ -46,6 +48,7 @@
     --muted: #b1a99d;
     --who-fg: #cdc4b6;
     --accent: #6fb0dc;
+    --link: #86bee5;
     --on-accent: #171614;
     --focus: #7fc0f0;
     --me: #1f3442;
@@ -84,7 +87,7 @@ select { max-width: 100%; }
 .controls > select { flex: 0 1 auto; max-width: 26em; min-width: 11em; }
 .controls > button { flex: 0 1 auto; }
 .history-link, .history-back, .history-open {
-  color: var(--accent);
+  color: var(--link);
   text-decoration: underline;
   text-underline-offset: 3px;
   font-size: .9rem;
@@ -220,6 +223,7 @@ footer nav a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
+  color: var(--link);
 }
 
 .auth-page {
@@ -270,7 +274,7 @@ footer nav a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  color: var(--accent);
+  color: var(--link);
 }
 .legal-footer {
   display: flex;
@@ -284,7 +288,7 @@ footer nav a {
   border-top: 1px solid var(--border);
 }
 .legal-footer nav { display: flex; gap: 12px; }
-.legal-footer a { color: var(--accent); }
+.legal-footer a { color: var(--link); }
 .auth-legal-footer { width: 100%; align-self: end; }
 
 .history-page { min-height: 100vh; }
