@@ -44,3 +44,8 @@ The lead (Claude Code) ticks items and writes task files. IDs are stable — ref
 - [x] T041 GDPR: privacy policy, Impressum, AI disclosure (EU AI Act Art. 50), no audio retention.
 - [x] T042 Cloud GPU deployment path + cost per conversation minute.
 - [x] T043 License audit of every shipped component (`docs/LICENSES.md` → all green).
+- [x] T044 Live reverse-proxy policy smoke and frame/auth input hardening.
+- [x] T045 Local process-observability counters and dashboard.
+- [x] T046 320 px Lighthouse and Playwright/axe UI automation.
+- [x] T049 CSP/HSTS and sensitive-route no-store hardening.
+- [x] T050 Third executable final audit; external release gates remain open.

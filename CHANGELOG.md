@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- T050 final closeout: roadmap/status/backlog consistency and cycle-30 completion record.
+
 - T050 release gates: added an evidence checklist for operator/legal, live cloud, manual performance, CSP/HSTS, GPL and metrics decisions.
 
 - T050 third final audit: complete executable acceptance matrix and external-gate record.
