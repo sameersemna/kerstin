@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- T023 search: added protected history substring search and UI search/clear controls.
 - T023 export: added Markdown/JSON session-history download links and API.
 - T044 reverse-proxy: added local Nginx health/413/WebSocket-upgrade smoke test.
 - T047 final audit: recorded the 10-cycle acceptance matrix and external-only

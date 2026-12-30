@@ -7,6 +7,9 @@
   const listEl = $("historyList");
   const clearBtn = $("clearHistory");
   const logoutBtn = $("historyLogout");
+  const searchForm = $("historySearchForm");
+  const searchInput = $("historySearch");
+  const searchClear = $("historySearchClear");
   let clearArmed = false;
   let clearTimer = null;
   const deleteTimers = new Map();
@@ -180,9 +183,12 @@
     return card;
   }
 
-  async function loadHistory() {
+  async function loadHistory(query = "") {
     try {
-      const response = await fetch("/api/history?limit=100&offset=0");
+      const url = query
+        ? `/api/history/search?q=${encodeURIComponent(query)}&limit=100&offset=0`
+        : "/api/history?limit=100&offset=0";
+      const response = await fetch(url);
       if (!response.ok) throw new Error("history list failed");
       const data = await response.json();
       if (!data.enabled) {
@@ -196,8 +202,12 @@
       clearBtn.disabled = sessions.length === 0;
       statusEl.textContent =
         sessions.length === 0
-          ? "Noch keine gespeicherten Gespräche."
-          : `${sessions.length} gespeicherte Gespräch${sessions.length === 1 ? "" : "e"}.`;
+          ? (query
+              ? "Keine Treffer."
+              : "Noch keine gespeicherten Gespräche.")
+          : (query
+              ? `${sessions.length} Treffer.`
+              : `${sessions.length} gespeicherte Gespräch${sessions.length === 1 ? "" : "e"}.`);
       listEl.replaceChildren(...sessions.map(renderSession));
       resetClearPrompt();
     } catch {
@@ -222,6 +232,17 @@
       return false;
     }
   }
+
+  searchForm.onsubmit = (event) => {
+    event.preventDefault();
+    const query = searchInput.value.trim();
+    if (query) loadHistory(query);
+  };
+
+  searchClear.onclick = () => {
+    searchInput.value = "";
+    loadHistory();
+  };
 
   logoutBtn.onclick = async () => {
     try {

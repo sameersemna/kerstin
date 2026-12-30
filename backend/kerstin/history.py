@@ -78,6 +78,19 @@ class HistoryStore:
     async def get_session(self, session_id: int) -> dict[str, Any] | None:
         return await asyncio.to_thread(self._get_session, session_id)
 
+    async def search_sessions(
+        self,
+        query: str,
+        limit: int = 50,
+        offset: int = 0,
+    ) -> dict[str, list[dict[str, Any]]]:
+        return await asyncio.to_thread(
+            self._search_sessions,
+            query,
+            limit,
+            offset,
+        )
+
     async def delete_session(self, session_id: int) -> bool:
         return await asyncio.to_thread(self._delete_session, session_id)
 
@@ -232,6 +245,68 @@ class HistoryStore:
                 LIMIT ? OFFSET ?
                 """,
                 (limit, offset),
+            ).fetchall()
+        finally:
+            conn.close()
+        return {
+            "sessions": [
+                {
+                    "id": int(row["id"]),
+                    "created_at": row["created_at"],
+                    "scenario": row["scenario"],
+                    "title": row["title"],
+                    "exam": row["exam"],
+                    "feedback_lang": row["feedback_lang"],
+                    "message_count": int(row["message_count"]),
+                }
+                for row in rows
+            ]
+        }
+
+    def _search_sessions(
+        self,
+        query: str,
+        limit: int,
+        offset: int,
+    ) -> dict[str, list[dict[str, Any]]]:
+        query = query.strip()
+        conn = self._open_read()
+        if conn is None or not query:
+            if conn is not None:
+                conn.close()
+            return {"sessions": []}
+        try:
+            tables = self._tables(conn)
+            if "sessions" not in tables or "messages" not in tables:
+                return {"sessions": []}
+            limit = max(1, min(limit, 100))
+            offset = max(0, offset)
+            rows = conn.execute(
+                """
+                SELECT s.id,
+                       s.created_at,
+                       s.scenario,
+                       s.title,
+                       s.exam,
+                       s.feedback_lang,
+                       COUNT(m.id) AS message_count
+                FROM sessions AS s
+                LEFT JOIN messages AS m ON m.session_id = s.id
+                WHERE instr(lower(COALESCE(s.title, '')), lower(?)) > 0
+                   OR instr(lower(COALESCE(s.scenario, '')), lower(?)) > 0
+                   OR instr(lower(COALESCE(s.exam, '')), lower(?)) > 0
+                   OR instr(lower(COALESCE(s.feedback, '')), lower(?)) > 0
+                   OR EXISTS (
+                        SELECT 1
+                        FROM messages AS sm
+                        WHERE sm.session_id = s.id
+                          AND instr(lower(COALESCE(sm.text, '')), lower(?)) > 0
+                   )
+                GROUP BY s.id
+                ORDER BY s.created_at DESC, s.id DESC
+                LIMIT ? OFFSET ?
+                """,
+                (query, query, query, query, query, limit, offset),
             ).fetchall()
         finally:
             conn.close()

@@ -169,6 +169,28 @@ def test_schema_has_no_audio_or_hint_columns(tmp_path: Path):
         conn.close()
 
 
+def test_search_sessions_by_title_feedback_and_messages(tmp_path: Path):
+    store = HistoryStore(tmp_path / "history.sqlite3")
+    asyncio.run(
+        store.record(
+            "freies_gespraech",
+            "Berlin Alltag",
+            None,
+            "de",
+            "### Feedback\n- Gute Wortwahl.",
+            [
+                {"role": "user", "text": "Ich wohne seit Jahren in Berlin."},
+                {"role": "assistant", "text": "Erzähl mir davon."},
+            ],
+        )
+    )
+
+    assert len(asyncio.run(store.search_sessions("berlin"))["sessions"]) == 1
+    assert len(asyncio.run(store.search_sessions("wortwahl"))["sessions"]) == 1
+    assert len(asyncio.run(store.search_sessions("erzähl"))["sessions"]) == 1
+    assert asyncio.run(store.search_sessions("nicht vorhanden")) == {"sessions": []}
+
+
 def test_format_history_markdown():
     markdown = format_history_markdown(
         {

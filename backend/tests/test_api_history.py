@@ -140,6 +140,33 @@ def test_history_markdown_and_json_export(monkeypatch, tmp_path):
     assert missing.status_code == 404
 
 
+def test_history_search(monkeypatch, tmp_path):
+    client, history = make_client(monkeypatch, tmp_path)
+    assert history is not None
+    asyncio.run(
+        history.record(
+            "freies_gespraech",
+            "Berlin Alltag",
+            None,
+            "de",
+            "### Feedback\n- Gut.",
+            MESSAGES,
+        )
+    )
+
+    found = client.get("/api/history/search", params={"q": "Berlin"})
+    assert found.status_code == 200
+    assert found.json()["query"] == "Berlin"
+    assert len(found.json()["sessions"]) == 1
+
+    missing = client.get("/api/history/search", params={"q": "xyz"})
+    assert missing.status_code == 200
+    assert missing.json()["sessions"] == []
+
+    blank = client.get("/api/history/search", params={"q": ""})
+    assert blank.status_code == 422
+
+
 def test_disabled_history(monkeypatch, tmp_path):
     client, history = make_client(monkeypatch, tmp_path, enabled=False)
     assert history is None

@@ -429,6 +429,24 @@ async def history_list(
     return JSONResponse({"enabled": True, **data})
 
 
+@app.get("/api/history/search")
+async def history_search(
+    q: str = Query(..., min_length=1, max_length=200),
+    limit: int = Query(50, ge=1, le=100),
+    offset: int = Query(0, ge=0),
+    _principal: str = Depends(require_http_auth),
+) -> JSONResponse:
+    assert deps is not None
+    if deps.history is None:
+        return JSONResponse({"enabled": False, "sessions": []})
+    data = await deps.history.search_sessions(
+        q.strip(),
+        limit=limit,
+        offset=offset,
+    )
+    return JSONResponse({"enabled": True, "query": q.strip(), **data})
+
+
 @app.get("/api/history/{session_id}")
 async def history_detail(
     session_id: int,
