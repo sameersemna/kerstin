@@ -161,3 +161,42 @@ def test_second_concurrent_websocket_closes_1013(monkeypatch):
                 raise AssertionError("second websocket should be rejected")
         except WebSocketDisconnect as exc:
             assert exc.code == 1013
+
+
+def test_login_rejects_oversized_or_non_string_fields(monkeypatch):
+    client = make_client(monkeypatch, enabled=True)
+
+    oversized = client.post(
+        "/api/auth/login",
+        json={"username": "x" * 129, "token": "replace-me-with-a-long-token"},
+    )
+    assert oversized.status_code == 422
+
+    non_string = client.post(
+        "/api/auth/login",
+        json={"username": 123, "token": "replace-me-with-a-long-token"},
+    )
+    assert non_string.status_code == 422
+
+    oversized_token = client.post(
+        "/api/auth/login",
+        json={"username": "learner", "token": "x" * 4097},
+    )
+    assert oversized_token.status_code == 422
+
+
+def test_websocket_rejects_malformed_and_oversized_messages(monkeypatch):
+    client = make_client(monkeypatch, enabled=False)
+
+    with client.websocket_connect("/ws") as websocket:
+        websocket.send_text("{")
+        assert websocket.receive_json()["message"] == "invalid JSON message"
+
+        websocket.send_text("[]")
+        assert websocket.receive_json()["message"] == "invalid JSON message"
+
+        websocket.send_text(" " * (main_module.MAX_WS_TEXT_BYTES + 1))
+        assert websocket.receive_json()["message"] == "WebSocket message too large"
+
+        websocket.send_bytes(b"\0" * (main_module.MAX_AUDIO_BYTES + 1))
+        assert websocket.receive_json()["message"] == "audio frame too large"

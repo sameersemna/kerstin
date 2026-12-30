@@ -53,6 +53,8 @@ auth_manager: AuthManager | None = None
 limit_guard: LimitGuard | None = None
 _voice_health_cache: tuple[float, dict | None] = (0.0, None)
 VOICE_HEALTH_TTL_S = 10.0
+MAX_WS_TEXT_BYTES = 64 * 1024
+MAX_AUDIO_BYTES = 10 * 1024 * 1024
 
 FRONTEND_VENDOR_FILES = (
     "vad-web/bundle.min.js",
@@ -471,10 +473,15 @@ async def ws_endpoint(ws: WebSocket) -> None:
             if msg.get("type") == "websocket.disconnect":
                 break
             if msg.get("bytes") is not None:
+                frame = msg["bytes"]
+                if len(frame) > MAX_AUDIO_BYTES:
+                    await send_json(
+                        {"type": "error", "message": "audio frame too large"}
+                    )
+                    continue
                 if session is None:
                     await send_json({"type": "error", "message": "send 'start' first"})
                     continue
-                frame = msg["bytes"]
                 if frame.startswith(DRAFT_MAGIC):
                     if len(frame) < 8:
                         log.debug("ignoring malformed early-STT draft frame")
@@ -485,7 +492,29 @@ async def ws_endpoint(ws: WebSocket) -> None:
                     await session.handle_audio(frame)
                 continue
 
-            data = json.loads(msg.get("text") or "{}")
+            text = msg.get("text")
+            if text is None:
+                await send_json(
+                    {"type": "error", "message": "invalid WebSocket message"}
+                )
+                continue
+            if len(text.encode("utf-8")) > MAX_WS_TEXT_BYTES:
+                await send_json(
+                    {"type": "error", "message": "WebSocket message too large"}
+                )
+                continue
+            try:
+                data = json.loads(text)
+            except json.JSONDecodeError:
+                await send_json(
+                    {"type": "error", "message": "invalid JSON message"}
+                )
+                continue
+            if not isinstance(data, dict):
+                await send_json(
+                    {"type": "error", "message": "invalid JSON message"}
+                )
+                continue
             kind = data.get("type")
             if kind == "start":
                 if session:

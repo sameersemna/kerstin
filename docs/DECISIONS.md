@@ -144,3 +144,16 @@ After an exam, `exam_score` gives an estimate for four independent criteria (Auf
   the normal catalog.
 - **Status:** Accepted.
 - **Date:** 2026-12-30.
+
+## D030 · 2026-12-30 · Accepted — Bounded WebSocket input
+
+- **Context:** `/ws` accepts text and binary frames from a browser and has no
+  authentication-dependent trust for the default local mode.
+- **Decision:** Limit text JSON frames to 64 KiB and complete binary audio
+  frames to 10 MiB. Reject malformed JSON and non-object JSON without closing
+  the session. Strictly constrain login username/token lengths.
+- **Consequences:** Oversized or malformed input gets a JSON error and no GPU/STT
+  call. Very long PCM/JSON frames are not possible through the normal protocol,
+  at the cost of a fixed conservative transport limit.
+- **Status:** Accepted.
+- **Date:** 2026-12-30.

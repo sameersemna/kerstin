@@ -12,14 +12,14 @@ import secrets
 import time
 
 from fastapi import Response
-from pydantic import BaseModel
+from pydantic import BaseModel, Field, StrictStr
 
 COOKIE_PATH = "/"
 
 
 class LoginRequest(BaseModel):
-    username: str
-    token: str
+    username: StrictStr = Field(min_length=1, max_length=128)
+    token: StrictStr = Field(min_length=1, max_length=4096)
 
 
 class AuthManager:

@@ -26,6 +26,11 @@ _Last updated: 2026-12-30 (T043 cycle 6)_
 - [ ] Document Piper/espeak GPL source and notice obligations for distributed builds.
 - [ ] Keep Victoria, XTTS and unresolved synthetic voices out of the public catalog.
 
+## T044 follow-up
+
+- [x] Bound malformed/oversized WebSocket and login inputs.
+- [ ] Add a live reverse-proxy/body-size policy test.
+
 ## T023 follow-up
 
 - [x] Complete full-suite and lint verification.

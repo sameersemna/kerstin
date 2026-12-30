@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- T044 hardening: bounded 64 KiB WebSocket text and 10 MiB binary frames,
+  strict login field lengths and malformed/non-object JSON handling.
 - T043 license: made Piper Thorsten the public default, removed unresolved
   Kokoro Kerstin/Kokoro Victoria voices from the catalog and added a license audit CLI.
 - T042 cloud: added vendor-neutral Docker/NVIDIA Compose scaffold, cost CLI
