@@ -51,7 +51,7 @@ _Last updated: 2026-12-30 (T050 second final audit)_
 
 - [x] Complete full-suite and lint verification.
 - [x] Run a browser smoke test for `/history.html`.
-- [ ] Add a cursor-based history API only if 100-row list loads become large.
+- [x] Add a cursor-based history API for 100-row list/search loads.
 - [x] Add full-text transcript search only after the opt-in database is stable.
 - [x] Add export/download per session after privacy and deletion semantics are
   independently reviewed.

@@ -341,6 +341,7 @@ footer nav a {
   margin-bottom: 8px;
 }
 .history-toolbar h2 { margin: 0; font-size: 1.12rem; }
+#historyLoadMore { display:block; margin:12px auto 0; min-height:44px; }
 .history-search {
   display: grid;
   grid-template-columns: minmax(180px, 1fr) auto auto;

@@ -6,7 +6,12 @@ import asyncio
 import sqlite3
 from pathlib import Path
 
-from kerstin.history import HistoryStore, format_history_markdown
+from kerstin.history import (
+    HistoryStore,
+    decode_history_cursor,
+    encode_history_cursor,
+    format_history_markdown,
+)
 
 MESSAGES = [
     {"role": "assistant", "text": "Hallo!"},
@@ -18,7 +23,10 @@ MESSAGES = [
 def test_missing_database_reads_do_not_create_it(tmp_path: Path):
     store = HistoryStore(tmp_path / "history.sqlite3")
 
-    assert asyncio.run(store.list_sessions()) == {"sessions": []}
+    assert asyncio.run(store.list_sessions()) == {
+        "sessions": [],
+        "next_cursor": None,
+    }
     assert asyncio.run(store.get_session(1)) is None
     assert asyncio.run(store.delete_session(1)) is False
     asyncio.run(store.clear())
@@ -91,7 +99,10 @@ def test_delete_one_and_clear(tmp_path: Path):
     assert asyncio.run(store.get_session(second)) is not None
 
     asyncio.run(store.clear())
-    assert asyncio.run(store.list_sessions()) == {"sessions": []}
+    assert asyncio.run(store.list_sessions()) == {
+        "sessions": [],
+        "next_cursor": None,
+    }
 
     conn = sqlite3.connect(store.path)
     try:
@@ -169,6 +180,54 @@ def test_schema_has_no_audio_or_hint_columns(tmp_path: Path):
         conn.close()
 
 
+def test_cursor_pagination(tmp_path: Path):
+    store = HistoryStore(tmp_path / "history.sqlite3")
+    for title in ("Erste Sitzung", "Zweite Sitzung", "Dritte Sitzung"):
+        asyncio.run(
+            store.record(
+                "freies_gespraech",
+                title,
+                None,
+                "de",
+                "Feedback",
+                MESSAGES,
+            )
+        )
+
+    first = asyncio.run(store.list_sessions(limit=2))
+    assert len(first["sessions"]) == 2
+    assert first["next_cursor"] is not None
+    created_at = first["sessions"][-1]["created_at"]
+    session_id = first["sessions"][-1]["id"]
+    assert decode_history_cursor(first["next_cursor"]) == (
+        created_at,
+        session_id,
+    )
+
+    second = asyncio.run(
+        store.list_sessions(limit=2, cursor=first["next_cursor"])
+    )
+    assert len(second["sessions"]) == 1
+    assert second["next_cursor"] is None
+
+
+def test_invalid_cursor_is_rejected():
+    try:
+        decode_history_cursor("not-a-cursor")
+    except ValueError as exc:
+        assert "invalid history cursor" in str(exc)
+    else:
+        raise AssertionError("invalid cursor was accepted")
+
+
+def test_cursor_is_deterministic():
+    cursor = encode_history_cursor("2026-12-30T12:00:00+00:00", 42)
+    assert decode_history_cursor(cursor) == (
+        "2026-12-30T12:00:00+00:00",
+        42,
+    )
+
+
 def test_search_sessions_by_title_feedback_and_messages(tmp_path: Path):
     store = HistoryStore(tmp_path / "history.sqlite3")
     asyncio.run(
@@ -188,7 +247,10 @@ def test_search_sessions_by_title_feedback_and_messages(tmp_path: Path):
     assert len(asyncio.run(store.search_sessions("berlin"))["sessions"]) == 1
     assert len(asyncio.run(store.search_sessions("wortwahl"))["sessions"]) == 1
     assert len(asyncio.run(store.search_sessions("erzähl"))["sessions"]) == 1
-    assert asyncio.run(store.search_sessions("nicht vorhanden")) == {"sessions": []}
+    assert asyncio.run(store.search_sessions("nicht vorhanden")) == {
+        "sessions": [],
+        "next_cursor": None,
+    }
 
 
 def test_format_history_markdown():

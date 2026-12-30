@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import asyncio
+import base64
+import binascii
 import sqlite3
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -15,6 +17,26 @@ def _utc_now() -> datetime:
 
 def _iso(value: datetime) -> str:
     return value.isoformat()
+
+
+def encode_history_cursor(created_at: str, session_id: int) -> str:
+    raw = f"{created_at}|{session_id}".encode()
+    return base64.urlsafe_b64encode(raw).rstrip(b"=").decode("ascii")
+
+
+def decode_history_cursor(cursor: str) -> tuple[str, int]:
+    try:
+        padding = "=" * (-len(cursor) % 4)
+        raw = base64.urlsafe_b64decode(
+            (cursor + padding).encode("ascii")
+        ).decode("utf-8")
+        created_at, session_id = raw.rsplit("|", 1)
+        session_id_value = int(session_id)
+        if not created_at or session_id_value < 1:
+            raise ValueError
+        return created_at, session_id_value
+    except (binascii.Error, UnicodeDecodeError, ValueError) as exc:
+        raise ValueError("invalid history cursor") from exc
 
 
 def format_history_markdown(session: dict[str, Any]) -> str:
@@ -72,8 +94,14 @@ class HistoryStore:
         self,
         limit: int = 50,
         offset: int = 0,
-    ) -> dict[str, list[dict[str, Any]]]:
-        return await asyncio.to_thread(self._list_sessions, limit, offset)
+        cursor: str | None = None,
+    ) -> dict[str, Any]:
+        return await asyncio.to_thread(
+            self._list_sessions,
+            limit,
+            offset,
+            cursor,
+        )
 
     async def get_session(self, session_id: int) -> dict[str, Any] | None:
         return await asyncio.to_thread(self._get_session, session_id)
@@ -83,12 +111,14 @@ class HistoryStore:
         query: str,
         limit: int = 50,
         offset: int = 0,
-    ) -> dict[str, list[dict[str, Any]]]:
+        cursor: str | None = None,
+    ) -> dict[str, Any]:
         return await asyncio.to_thread(
             self._search_sessions,
             query,
             limit,
             offset,
+            cursor,
         )
 
     async def delete_session(self, session_id: int) -> bool:
@@ -219,35 +249,67 @@ class HistoryStore:
         self,
         limit: int,
         offset: int,
-    ) -> dict[str, list[dict[str, Any]]]:
+        cursor: str | None = None,
+    ) -> dict[str, Any]:
         conn = self._open_read()
         if conn is None:
-            return {"sessions": []}
+            return {"sessions": [], "next_cursor": None}
         try:
             tables = self._tables(conn)
             if "sessions" not in tables or "messages" not in tables:
-                return {"sessions": []}
+                return {"sessions": [], "next_cursor": None}
             limit = max(1, min(limit, 100))
             offset = max(0, offset)
-            rows = conn.execute(
-                """
-                SELECT s.id,
-                       s.created_at,
-                       s.scenario,
-                       s.title,
-                       s.exam,
-                       s.feedback_lang,
-                       COUNT(m.id) AS message_count
-                FROM sessions AS s
-                LEFT JOIN messages AS m ON m.session_id = s.id
-                GROUP BY s.id
-                ORDER BY s.created_at DESC, s.id DESC
-                LIMIT ? OFFSET ?
-                """,
-                (limit, offset),
-            ).fetchall()
+            if cursor:
+                created_at, session_id = decode_history_cursor(cursor)
+                rows = conn.execute(
+                    """
+                    SELECT s.id,
+                           s.created_at,
+                           s.scenario,
+                           s.title,
+                           s.exam,
+                           s.feedback_lang,
+                           COUNT(m.id) AS message_count
+                    FROM sessions AS s
+                    LEFT JOIN messages AS m ON m.session_id = s.id
+                    WHERE s.created_at < ?
+                       OR (s.created_at = ? AND s.id < ?)
+                    GROUP BY s.id
+                    ORDER BY s.created_at DESC, s.id DESC
+                    LIMIT ?
+                    """,
+                    (created_at, created_at, session_id, limit + 1),
+                ).fetchall()
+            else:
+                rows = conn.execute(
+                    """
+                    SELECT s.id,
+                           s.created_at,
+                           s.scenario,
+                           s.title,
+                           s.exam,
+                           s.feedback_lang,
+                           COUNT(m.id) AS message_count
+                    FROM sessions AS s
+                    LEFT JOIN messages AS m ON m.session_id = s.id
+                    GROUP BY s.id
+                    ORDER BY s.created_at DESC, s.id DESC
+                    LIMIT ? OFFSET ?
+                    """,
+                    (limit + 1, offset),
+                ).fetchall()
         finally:
             conn.close()
+        has_more = len(rows) > limit
+        page = rows[:limit]
+        next_cursor = None
+        if has_more:
+            last = page[-1]
+            next_cursor = encode_history_cursor(
+                str(last["created_at"]),
+                int(last["id"]),
+            )
         return {
             "sessions": [
                 {
@@ -259,8 +321,9 @@ class HistoryStore:
                     "feedback_lang": row["feedback_lang"],
                     "message_count": int(row["message_count"]),
                 }
-                for row in rows
-            ]
+                for row in page
+            ],
+            "next_cursor": next_cursor,
         }
 
     def _search_sessions(
@@ -268,48 +331,104 @@ class HistoryStore:
         query: str,
         limit: int,
         offset: int,
-    ) -> dict[str, list[dict[str, Any]]]:
+        cursor: str | None = None,
+    ) -> dict[str, Any]:
         query = query.strip()
         conn = self._open_read()
         if conn is None or not query:
             if conn is not None:
                 conn.close()
-            return {"sessions": []}
+            return {"sessions": [], "next_cursor": None}
         try:
             tables = self._tables(conn)
             if "sessions" not in tables or "messages" not in tables:
-                return {"sessions": []}
+                return {"sessions": [], "next_cursor": None}
             limit = max(1, min(limit, 100))
             offset = max(0, offset)
-            rows = conn.execute(
-                """
-                SELECT s.id,
-                       s.created_at,
-                       s.scenario,
-                       s.title,
-                       s.exam,
-                       s.feedback_lang,
-                       COUNT(m.id) AS message_count
-                FROM sessions AS s
-                LEFT JOIN messages AS m ON m.session_id = s.id
-                WHERE instr(lower(COALESCE(s.title, '')), lower(?)) > 0
-                   OR instr(lower(COALESCE(s.scenario, '')), lower(?)) > 0
-                   OR instr(lower(COALESCE(s.exam, '')), lower(?)) > 0
-                   OR instr(lower(COALESCE(s.feedback, '')), lower(?)) > 0
-                   OR EXISTS (
-                        SELECT 1
-                        FROM messages AS sm
-                        WHERE sm.session_id = s.id
-                          AND instr(lower(COALESCE(sm.text, '')), lower(?)) > 0
-                   )
-                GROUP BY s.id
-                ORDER BY s.created_at DESC, s.id DESC
-                LIMIT ? OFFSET ?
-                """,
-                (query, query, query, query, query, limit, offset),
-            ).fetchall()
+            search_where = (
+                "instr(lower(COALESCE(s.title, '')), lower(?)) > 0 "
+                "OR instr(lower(COALESCE(s.scenario, '')), lower(?)) > 0 "
+                "OR instr(lower(COALESCE(s.exam, '')), lower(?)) > 0 "
+                "OR instr(lower(COALESCE(s.feedback, '')), lower(?)) > 0 "
+                "OR EXISTS ("
+                "SELECT 1 FROM messages AS sm "
+                "WHERE sm.session_id = s.id "
+                "AND instr(lower(COALESCE(sm.text, '')), lower(?)) > 0"
+                ")"
+            )
+            if cursor:
+                created_at, session_id = decode_history_cursor(cursor)
+                rows = conn.execute(
+                    """
+                    SELECT s.id,
+                           s.created_at,
+                           s.scenario,
+                           s.title,
+                           s.exam,
+                           s.feedback_lang,
+                           COUNT(m.id) AS message_count
+                    FROM sessions AS s
+                    LEFT JOIN messages AS m ON m.session_id = s.id
+                    WHERE (
+                        """ + search_where + """
+                    )
+                    AND (s.created_at < ? OR (s.created_at = ? AND s.id < ?))
+                    GROUP BY s.id
+                    ORDER BY s.created_at DESC, s.id DESC
+                    LIMIT ?
+                    """,
+                    (
+                        query,
+                        query,
+                        query,
+                        query,
+                        query,
+                        created_at,
+                        created_at,
+                        session_id,
+                        limit + 1,
+                    ),
+                ).fetchall()
+            else:
+                rows = conn.execute(
+                    """
+                    SELECT s.id,
+                           s.created_at,
+                           s.scenario,
+                           s.title,
+                           s.exam,
+                           s.feedback_lang,
+                           COUNT(m.id) AS message_count
+                    FROM sessions AS s
+                    LEFT JOIN messages AS m ON m.session_id = s.id
+                    WHERE (
+                        """ + search_where + """
+                    )
+                    GROUP BY s.id
+                    ORDER BY s.created_at DESC, s.id DESC
+                    LIMIT ? OFFSET ?
+                    """,
+                    (
+                        query,
+                        query,
+                        query,
+                        query,
+                        query,
+                        limit + 1,
+                        offset,
+                    ),
+                ).fetchall()
         finally:
             conn.close()
+        has_more = len(rows) > limit
+        page = rows[:limit]
+        next_cursor = None
+        if has_more:
+            last = page[-1]
+            next_cursor = encode_history_cursor(
+                str(last["created_at"]),
+                int(last["id"]),
+            )
         return {
             "sessions": [
                 {
@@ -321,8 +440,9 @@ class HistoryStore:
                     "feedback_lang": row["feedback_lang"],
                     "message_count": int(row["message_count"]),
                 }
-                for row in rows
-            ]
+                for row in page
+            ],
+            "next_cursor": next_cursor,
         }
 
     def _get_session(self, session_id: int) -> dict[str, Any] | None:

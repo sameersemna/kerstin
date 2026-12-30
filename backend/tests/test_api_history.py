@@ -48,7 +48,11 @@ def test_empty_history_does_not_create_database(monkeypatch, tmp_path):
     response = client.get("/api/history")
 
     assert response.status_code == 200
-    assert response.json() == {"enabled": True, "sessions": []}
+    assert response.json() == {
+        "enabled": True,
+        "sessions": [],
+        "next_cursor": None,
+    }
     assert not history.path.exists()
 
 
@@ -165,6 +169,42 @@ def test_history_search(monkeypatch, tmp_path):
 
     blank = client.get("/api/history/search", params={"q": ""})
     assert blank.status_code == 422
+
+
+def test_history_cursor_pagination(monkeypatch, tmp_path):
+    client, history = make_client(monkeypatch, tmp_path)
+    assert history is not None
+    for title in ("Erste", "Zweite", "Dritte"):
+        asyncio.run(
+            history.record(
+                "freies_gespraech",
+                title,
+                None,
+                "de",
+                "Feedback",
+                MESSAGES,
+            )
+        )
+
+    first = client.get("/api/history", params={"limit": 2})
+    assert first.status_code == 200
+    first_data = first.json()
+    assert len(first_data["sessions"]) == 2
+    assert first_data["next_cursor"] is not None
+
+    second = client.get(
+        "/api/history",
+        params={"limit": 2, "cursor": first_data["next_cursor"]},
+    )
+    assert second.status_code == 200
+    assert len(second.json()["sessions"]) == 1
+    assert second.json()["next_cursor"] is None
+
+    invalid = client.get(
+        "/api/history",
+        params={"limit": 2, "cursor": "not-a-cursor"},
+    )
+    assert invalid.status_code == 400
 
 
 def test_disabled_history(monkeypatch, tmp_path):

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- T023 cursor: added stable history list/search cursor pagination and “Mehr laden”.
+
 - T050 second final audit: complete 20-cycle executable acceptance matrix and
   external-only gate summary.
 - T049 hardening: added security headers, no-store sensitive routes and

@@ -437,12 +437,20 @@ async def clear_mistakes(
 async def history_list(
     limit: int = Query(50, ge=1, le=100),
     offset: int = Query(0, ge=0),
+    cursor: str | None = Query(None, max_length=512),
     _principal: str = Depends(require_http_auth),
 ) -> JSONResponse:
     assert deps is not None
     if deps.history is None:
         return JSONResponse({"enabled": False, "sessions": []})
-    data = await deps.history.list_sessions(limit=limit, offset=offset)
+    try:
+        data = await deps.history.list_sessions(
+            limit=limit,
+            offset=offset,
+            cursor=cursor,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
     return JSONResponse({"enabled": True, **data})
 
 
@@ -451,16 +459,21 @@ async def history_search(
     q: str = Query(..., min_length=1, max_length=200),
     limit: int = Query(50, ge=1, le=100),
     offset: int = Query(0, ge=0),
+    cursor: str | None = Query(None, max_length=512),
     _principal: str = Depends(require_http_auth),
 ) -> JSONResponse:
     assert deps is not None
     if deps.history is None:
         return JSONResponse({"enabled": False, "sessions": []})
-    data = await deps.history.search_sessions(
-        q.strip(),
-        limit=limit,
-        offset=offset,
-    )
+    try:
+        data = await deps.history.search_sessions(
+            q.strip(),
+            limit=limit,
+            offset=offset,
+            cursor=cursor,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
     return JSONResponse({"enabled": True, "query": q.strip(), **data})
 
 

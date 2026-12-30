@@ -7,11 +7,14 @@
   const listEl = $("historyList");
   const clearBtn = $("clearHistory");
   const logoutBtn = $("historyLogout");
+  const loadMoreBtn = $("historyLoadMore");
   const searchForm = $("historySearchForm");
   const searchInput = $("historySearch");
   const searchClear = $("historySearchClear");
   let clearArmed = false;
   let clearTimer = null;
+  let nextCursor = null;
+  let activeQuery = "";
   const deleteTimers = new Map();
 
   function resetClearPrompt() {
@@ -183,11 +186,14 @@
     return card;
   }
 
-  async function loadHistory(query = "") {
+  async function loadHistory(query = "", cursor = null, append = false) {
     try {
+      const cursorParam = cursor
+        ? `&cursor=${encodeURIComponent(cursor)}`
+        : "";
       const url = query
-        ? `/api/history/search?q=${encodeURIComponent(query)}&limit=100&offset=0`
-        : "/api/history?limit=100&offset=0";
+        ? `/api/history/search?q=${encodeURIComponent(query)}&limit=100${cursorParam}`
+        : `/api/history?limit=100${cursorParam}`;
       const response = await fetch(url);
       if (!response.ok) throw new Error("history list failed");
       const data = await response.json();
@@ -195,10 +201,13 @@
         statusEl.textContent =
           "Verlauf ist deaktiviert. Aktivieren in der Hauptansicht.";
         clearBtn.disabled = true;
+        loadMoreBtn.hidden = true;
         listEl.replaceChildren();
         return;
       }
       const sessions = Array.isArray(data.sessions) ? data.sessions : [];
+      activeQuery = query;
+      nextCursor = data.next_cursor || null;
       clearBtn.disabled = sessions.length === 0;
       statusEl.textContent =
         sessions.length === 0
@@ -208,11 +217,15 @@
           : (query
               ? `${sessions.length} Treffer.`
               : `${sessions.length} gespeicherte Gespräch${sessions.length === 1 ? "" : "e"}.`);
-      listEl.replaceChildren(...sessions.map(renderSession));
+      const nodes = sessions.map(renderSession);
+      if (append) listEl.append(...nodes);
+      else listEl.replaceChildren(...nodes);
+      loadMoreBtn.hidden = !nextCursor;
       resetClearPrompt();
     } catch {
       statusEl.textContent = "Verlauf konnte nicht geladen werden.";
       clearBtn.disabled = true;
+      loadMoreBtn.hidden = true;
       listEl.replaceChildren();
     }
   }
@@ -236,12 +249,20 @@
   searchForm.onsubmit = (event) => {
     event.preventDefault();
     const query = searchInput.value.trim();
+    nextCursor = null;
     if (query) loadHistory(query);
+    else loadHistory();
   };
 
   searchClear.onclick = () => {
     searchInput.value = "";
+    nextCursor = null;
+    activeQuery = "";
     loadHistory();
+  };
+
+  loadMoreBtn.onclick = () => {
+    if (nextCursor) loadHistory(activeQuery, nextCursor, true);
   };
 
   logoutBtn.onclick = async () => {
