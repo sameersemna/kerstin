@@ -109,6 +109,19 @@ make cloud-cost CLOUD_COST_ARGS="--json"
 Cloud prices change; always use a provider quote or calculator for the provider,
 region, GPU SKU, storage, bandwidth and discounts. The CLI is an estimate only.
 
+## Local benchmark evidence
+
+Run the existing live latency bench against a server:
+
+```bash
+make bench BENCH_ARGS="--runs 2 --warmup 1 --json-out /tmp/latency.json"
+make benchmark-report BENCHMARK_REPORT_ARGS="/tmp/latency.json"
+make benchmark-report BENCHMARK_REPORT_ARGS="/tmp/latency.json --json"
+```
+
+The JSON file contains raw rows and GPU temperatures. The report command
+prints p50/p90/max values without starting a model or cloud job.
+
 ## Provider selection checklist
 
 - NVIDIA container runtime availability,

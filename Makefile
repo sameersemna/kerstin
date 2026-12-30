@@ -1,4 +1,4 @@
-.PHONY: setup voice vendor certs run test test-js lint check smoke bench persona-eval feedback-eval hint-eval exam-eval score-eval service-install service-uninstall service-status logs logs-tts kokoro-setup kokoro-voices kokoro-run cloud-config cloud-cost licenses proxy-smoke
+.PHONY: setup voice vendor certs run test test-js lint check smoke bench persona-eval feedback-eval hint-eval exam-eval score-eval service-install service-uninstall service-status logs logs-tts kokoro-setup kokoro-voices kokoro-run cloud-config cloud-cost licenses proxy-smoke benchmark-report
 
 VENV ?= .venv
 PY := $(VENV)/bin/python
@@ -11,6 +11,7 @@ EXAM_ARGS ?=
 SCORE_ARGS ?=
 SERVICE_ARGS ?=
 CLOUD_COST_ARGS ?=
+BENCHMARK_REPORT_ARGS ?=
 KOKORO_DEVICE ?= cpu
 KOKORO_THREADS ?= 4
 
@@ -67,6 +68,9 @@ smoke:            ## run the headless end-to-end test (server must be running)
 
 bench:            ## latency baseline (server must be running)
 	$(PY) scripts/latency_bench.py $(BENCH_ARGS)
+
+benchmark-report: ## summarize latency_bench --json-out JSON
+	$(PY) scripts/benchmark_report.py $(BENCHMARK_REPORT_ARGS)
 
 persona-eval:     ## scripted text-only persona eval (30 turns; needs Ollama)
 	$(PY) scripts/persona_eval.py $(EVAL_ARGS)

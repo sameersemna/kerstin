@@ -17,7 +17,8 @@ _Last updated: 2026-12-30 (T047 final audit)_
 ## T042 follow-up
 
 - [ ] Run a live single-node cloud deployment with provider credentials.
-- [ ] Benchmark real GPU/STT/LLM/TTS cost and latency.
+- [x] Add a local benchmark JSON/report follow-up.
+- [ ] Benchmark real GPU/STT/LLM/TTS cost and latency live.
 - [ ] Add a provider-specific DNS/TLS/secrets checklist after provider choice.
 
 ## T043 follow-up

@@ -13,6 +13,7 @@ import json
 import struct
 import sys
 import time
+from pathlib import Path
 
 import httpx
 import numpy as np
@@ -293,6 +294,19 @@ async def run(args: argparse.Namespace) -> None:
     print_estimate(measured, args.vad_tail_ms)
     print_turns(measured)
     print(f"\n(f) GPU: start {gpu_start} °C, end {gpu_end} °C")
+    if args.json_out:
+        payload = {
+            "rows": measured,
+            "gpu_start_c": gpu_start,
+            "gpu_end_c": gpu_end,
+            "early_stt": args.early_stt,
+            "vad_tail_ms": args.vad_tail_ms,
+        }
+        Path(args.json_out).write_text(
+            json.dumps(payload, ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
+        print(f"\n(g) JSON: {args.json_out}")
 
 
 def main() -> int:
@@ -313,6 +327,11 @@ def main() -> int:
         "--early-stt",
         action="store_true",
         help="send a draft 192 ms into the pause, then commit + final at the tail end",
+    )
+    parser.add_argument(
+        "--json-out",
+        default=None,
+        help="write raw measured rows and GPU temperatures to this JSON file",
     )
     args = parser.parse_args()
 
