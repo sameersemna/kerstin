@@ -7,10 +7,10 @@ proxy layers. HSTS is HTTPS-only.
 
 ## Acceptance criteria
 
-- [ ] App middleware sets security headers.
-- [ ] Sensitive routes set `Cache-Control: no-store`.
-- [ ] Nginx sample mirrors security headers.
-- [ ] Tests pass.
+- [x] App middleware sets security headers.
+- [x] Sensitive routes set `Cache-Control: no-store`.
+- [x] Nginx sample mirrors security headers.
+- [x] Tests pass.
 
 ## Worker report
 
