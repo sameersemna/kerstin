@@ -37,5 +37,10 @@ def test_http_middleware_adds_request_id_and_process_time(monkeypatch):
     assert response.status_code == 401 or response.status_code == 200
     assert response.headers["X-Request-ID"] == "test-request-id"
     assert "X-Process-Time" in response.headers
+    assert response.headers["X-Content-Type-Options"] == "nosniff"
+    assert response.headers["X-Frame-Options"] == "DENY"
+    assert response.headers["Referrer-Policy"] == "no-referrer"
+    assert "microphone=(self)" in response.headers["Permissions-Policy"]
+    assert response.headers["Cache-Control"] == "no-store"
     snapshot = observability.snapshot()
     assert snapshot["counters"]["http_requests"] >= 1

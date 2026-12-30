@@ -241,6 +241,23 @@ async def observability_middleware(request: Request, call_next):
     observability.record_http(request.method, response.status_code)
     response.headers["X-Request-ID"] = request_id
     response.headers["X-Process-Time"] = f"{elapsed_ms / 1000:.3f}"
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["Referrer-Policy"] = "no-referrer"
+    response.headers["Permissions-Policy"] = (
+        "camera=(), geolocation=(), payment=(), microphone=(self)"
+    )
+    if request.url.scheme == "https":
+        response.headers["Strict-Transport-Security"] = (
+            "max-age=31536000"
+        )
+    if (
+        request.url.path.startswith("/api/auth/")
+        or request.url.path.startswith("/api/history")
+        or request.url.path.startswith("/api/mistakes")
+        or request.url.path.startswith("/dashboard.html")
+    ):
+        response.headers["Cache-Control"] = "no-store"
     log.info(
         "http request_id=%s method=%s path=%s status=%d ms=%d",
         request_id,

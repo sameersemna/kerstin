@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- T049 hardening: added security headers, no-store sensitive routes and
+  focused observability/auth tests.
 - T046 automation: added `make ui-a11y` 320 px Lighthouse matrix for seven pages.
 - T046 automation: added 320 px Lighthouse smoke matrix for seven local UI pages.
 - T045 dashboard: added a local no-telemetry observability page.

@@ -42,6 +42,11 @@ _Last updated: 2026-12-30 (T047 final audit)_
 - [ ] Run real assistive-technology and live microphone/GPU state checks.
 - [x] Re-run Lighthouse after future UI changes via `make ui-a11y`.
 
+## T049 follow-up
+
+- [x] Add security headers and no-store sensitive-route policy.
+- [ ] Add CSP and HSTS policy review in the public reverse proxy.
+
 ## T023 follow-up
 
 - [x] Complete full-suite and lint verification.

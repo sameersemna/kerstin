@@ -182,3 +182,16 @@ After an exam, `exam_score` gives an estimate for four independent criteria (Auf
   product styling is deferred unless it creates an accessibility failure.
 - **Status:** Accepted.
 - **Date:** 2026-12-30.
+
+## D033 · 2026-12-30 · Accepted — Security headers and no-store sensitive routes
+
+- **Context:** Kerstin serves auth, history, mistake and dashboard routes on
+  browser and WebSocket transports. Responses need basic framing/content/referrer
+  protection and cache policy.
+- **Decision:** Add nosniff, frame deny, referrer no-referrer, permissions policy
+  and HTTPS HSTS headers. Sensitive auth/history/mistake/dashboard responses use
+  `Cache-Control: no-store`.
+- **Consequences:** Browsers receive defensive defaults without a CSP or runtime
+  dependency. Public reverse proxies should add CSP/TLS policy independently.
+- **Status:** Accepted.
+- **Date:** 2026-12-30.

@@ -49,6 +49,8 @@ T007 early STT (fixed seed 17, `--runs 2`, Kokoro-kerstin, 20 warm turns): witho
 - Local observability dashboard (T045 follow-up): `/dashboard.html` refreshes `/health.observability` every 5 seconds with uptime, active sessions and sorted counters.
 - UI accessibility (T046): main, history, login, privacy, Impressum and AI-disclosure pages pass a 320 px Lighthouse accessibility score of 100. Main 320 px reflow has zero horizontal overflow; touch targets for links/inputs were raised to 44 px.
 - UI automation (T046 follow-up): `make ui-a11y` audits seven critical pages at 320 px and requires accessibility 100.
+- Hardening polish (T049): security headers, HSTS for HTTPS, no-store sensitive routes and focused observability/auth tests pass.
+- UI automation (T046 follow-up): `make ui-a11y` audits seven critical pages at 320 px and requires accessibility 100.
 - UI automation (T046 follow-up): `make ui-a11y` audits seven critical pages at 320 px and requires accessibility 100; the temporary server uses no GPU work.
 - Final audit (T047): acceptance matrix complete. 337 Python tests + 55 JavaScript tests pass, lint/licenses/cloud config/cost pass, and `make check` reports Ollama/STT/Piper/vendor/TLS/GPU green. External operator, live-cloud, live-voice and assistive-technology checks remain.
 
