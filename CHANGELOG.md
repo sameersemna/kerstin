@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- T043 license recheck: confirmed Gemma 4, Qwen3, Kokoro/Thorsten upstream cards and documented Piper/espeak GPL distribution obligations.
+
 - T042 benchmark polish: expanded JSON/text summaries with derived stages and end-of-speech estimates.
 
 - T046 automation follow-up: expanded Playwright/axe coverage to 320 px secondary routes and added `make ui-ux`.

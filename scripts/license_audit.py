@@ -34,6 +34,11 @@ VENDOR_LICENSES = (
     "frontend/vendor/onnxruntime-web/LICENSE",
 )
 
+DISTRIBUTION_GATES = (
+    "piper-tts: GPL-3.0-or-later; distributed builds need exact source, license text and notice handling.",
+    "espeak-ng: GPL-3.0; distributed builds need exact source, license text and notice handling.",
+)
+
 
 def package_metadata() -> list[dict[str, str]]:
     result = []
@@ -132,6 +137,7 @@ def licenses_audit() -> dict[str, Any]:
         "python_packages": package_metadata(),
         "voice_audit": voice,
         "vendor_licenses": vendor,
+        "distribution_gates": list(DISTRIBUTION_GATES),
         "issues": issues,
         "clear": not issues,
     }
@@ -167,6 +173,9 @@ def main(argv: list[str] | None = None) -> int:
             )
         for vendor in result["vendor_licenses"]:
             print(f"{vendor['path']}: {vendor['status']}")
+        print("Distribution review:")
+        for gate in result["distribution_gates"]:
+            print(f"- {gate}")
         if result["issues"]:
             print("Unresolved:")
             for issue in result["issues"]:
