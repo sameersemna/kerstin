@@ -19,6 +19,7 @@ _Last updated: 2026-12-30 (T050 second final audit)_
 - [ ] Run a live single-node cloud deployment with provider credentials.
 - [x] Add a local benchmark JSON/report follow-up.
 - [ ] Benchmark real GPU/STT/LLM/TTS cost and latency live.
+- [ ] A paired live-local benchmark remains external until real GPU evidence is available.
 - [ ] Add a provider-specific DNS/TLS/secrets checklist after provider choice.
 
 ## T043 follow-up

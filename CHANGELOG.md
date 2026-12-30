@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- T042 benchmark polish: expanded JSON/text summaries with derived stages and end-of-speech estimates.
+
 - T046 automation follow-up: expanded Playwright/axe coverage to 320 px secondary routes and added `make ui-ux`.
 
 - T049 CSP/HSTS: added CSP, frame/referrer/permissions headers and HTTPS HSTS.

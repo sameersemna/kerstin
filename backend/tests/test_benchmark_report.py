@@ -42,3 +42,23 @@ def test_benchmark_report_json(tmp_path: Path):
     assert report["turns"] == 2
     assert report["metrics"]["stt_ms"]["p50"] == 150
     assert report["metrics"]["first_audio_ms"]["p90"] == 670
+    assert report["derived"]["llm_to_first_token_ms"]["p50"] == 50
+    assert report["derived"]["first_sentence_wait_ms"]["p50"] == 200
+    assert report["estimated_end_of_speech_ms"]["p50"] == 1318
+    assert report["estimated_end_of_speech_ms"]["p90"] == 1438
+
+
+def test_benchmark_report_rejects_empty_rows(tmp_path: Path):
+    input_path = tmp_path / "empty.json"
+    input_path.write_text(json.dumps({"rows": []}), encoding="utf-8")
+
+    result = subprocess.run(
+        [sys.executable, str(SCRIPT), str(input_path), "--json"],
+        cwd=PROJECT_DIR,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+
+    assert result.returncode == 2
+    assert "at least one benchmark row" in result.stderr
