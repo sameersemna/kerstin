@@ -1,6 +1,13 @@
 # Improvement backlog
 
-_Last updated: 2026-12-30 (T023 cycle 2)_
+_Last updated: 2026-12-30 (T040 cycle 1)_
+
+## T040 follow-up
+
+- [x] Implement T040 in-memory limit behavior.
+- [x] Complete T040 login/logout and protected-route integration.
+- [ ] Add WebSocket 1008/1013 and HTTP 401/429 tests.
+- [ ] Verify login/logout and history/mistake route protection.
 
 ## T023 follow-up
 

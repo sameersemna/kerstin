@@ -11,6 +11,7 @@ const useFocusEl = $("useFocus"), focusTodayEl = $("focusToday");
 const mistakeSummaryEl = $("mistakeSummary"), clearMistakesBtn = $("clearMistakes");
 const historyBoxEl = $("historyBox"), saveHistoryEl = $("saveHistory"), historyStatusEl = $("historyStatus");
 const modeEl = $("mode"), scenarioEl = $("scenario"), startBtn = $("startBtn"), endBtn = $("endBtn");
+const logoutBtnEl = $("logoutBtn");
 const voiceEl = $("voice"), voiceStatusEl = $("voiceStatus");
 const examPanelEl = $("examPanel"), examTitleEl = $("examTitle"), examNoteEl = $("examNote");
 const examPartEl = $("examPart"), examUiTextEl = $("examUiText"), examCardEl = $("examCard");
@@ -534,6 +535,29 @@ async function loadHistoryStatus() {
   }
 }
 
+async function checkAuth() {
+  try {
+    const response = await fetch("/api/auth/me");
+    if (!response.ok) {
+      location.assign("/login.html");
+      return;
+    }
+    const data = await response.json();
+    logoutBtnEl.hidden = !(data.enabled && data.authenticated);
+  } catch {
+    location.assign("/login.html");
+  }
+}
+
+async function logout() {
+  try {
+    await fetch("/api/auth/logout", { method: "POST" });
+  } catch {}
+  location.assign("/login.html");
+}
+
+logoutBtnEl.onclick = logout;
+
 // ---------- audio playback ----------
 function maybePlaybackIdle() {
   if (playing || playQueue.length || pendingDecodes > 0) return;
@@ -994,3 +1018,4 @@ loadScenarios();
 loadMistakes();
 loadHistoryStatus();
 loadExams();
+checkAuth();

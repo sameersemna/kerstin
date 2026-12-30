@@ -6,6 +6,7 @@ See .env.example for the full list with comments.
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 from typing import Literal
 
@@ -27,6 +28,19 @@ class Settings(BaseSettings):
     host: str = "127.0.0.1"  # bind to localhost; use 0.0.0.0 + TLS for LAN access
     port: int = 8770
     log_level: str = "info"
+
+    # --- Authentication (opt-in; public-release control) ---
+    auth_enabled: bool = False
+    auth_users_json: str = "{}"
+    auth_session_secret: str = ""
+    auth_session_ttl_s: int = 28800
+    auth_cookie_name: str = "kerstin_session"
+    auth_cookie_secure: bool | None = None
+
+    # --- Per-user limits (in-memory) ---
+    max_concurrent_sessions_per_user: int = 1
+    max_concurrent_sessions_global: int = 1
+    http_requests_per_minute: int = 60
 
     # --- TLS (optional; created by `make certs`) ---
     tls_certfile: Path | None = None
@@ -142,6 +156,39 @@ class Settings(BaseSettings):
             raise ValueError(
                 "KERSTIN_THERMAL_RESUME_C must be lower than KERSTIN_THERMAL_HOT_C"
             )
+        return self
+
+    @model_validator(mode="after")
+    def _validate_auth_and_limits(self) -> Settings:
+        if self.max_concurrent_sessions_per_user < 1:
+            raise ValueError("KERSTIN_MAX_CONCURRENT_SESSIONS_PER_USER must be at least 1")
+        if self.max_concurrent_sessions_global < 1:
+            raise ValueError("KERSTIN_MAX_CONCURRENT_SESSIONS_GLOBAL must be at least 1")
+        if self.http_requests_per_minute < 1:
+            raise ValueError("KERSTIN_HTTP_REQUESTS_PER_MINUTE must be at least 1")
+        if self.auth_session_ttl_s < 60:
+            raise ValueError("KERSTIN_AUTH_SESSION_TTL_S must be at least 60")
+        if not self.auth_enabled:
+            return self
+        if len(self.auth_session_secret) < 32:
+            raise ValueError(
+                "KERSTIN_AUTH_SESSION_SECRET must be at least 32 characters"
+            )
+        try:
+            users = json.loads(self.auth_users_json)
+        except json.JSONDecodeError as exc:
+            raise ValueError("KERSTIN_AUTH_USERS_JSON must be valid JSON") from exc
+        if not isinstance(users, dict) or not users:
+            raise ValueError(
+                "KERSTIN_AUTH_USERS_JSON must contain at least one user"
+            )
+        for username, token in users.items():
+            if not isinstance(username, str) or not username:
+                raise ValueError("KERSTIN_AUTH_USERS_JSON usernames must be non-empty")
+            if not isinstance(token, str) or len(token) < 16:
+                raise ValueError(
+                    "KERSTIN_AUTH_USERS_JSON tokens must be at least 16 characters"
+                )
         return self
 
     @property

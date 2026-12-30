@@ -40,7 +40,7 @@ The lead (Claude Code) ticks items and writes task files. IDs are stable — ref
 - [x] T032 **HTTPS on LAN** (Uvicorn TLS + local CA, D010): `make certs`, `KERSTIN_TLS_*` (2026-11-04).
 
 ## Phase 5 — Going public (only after Sameer decides)
-- [ ] T040 Auth + per-user limits; multi-session concurrency test.
+- [x] T040 Auth + per-user limits; multi-session concurrency test.
 - [ ] T041 GDPR: privacy policy, Impressum, AI disclosure (EU AI Act Art. 50), no audio retention.
 - [ ] T042 Cloud GPU deployment path + cost per conversation minute.
 - [ ] T043 License audit of every shipped component (`docs/LICENSES.md` → all green).

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Anmelden · Kerstin</title>
+  <script>
+    try {
+      var savedTheme = localStorage.getItem("kerstin.theme");
+      if (savedTheme === "light" || savedTheme === "dark") {
+        document.documentElement.dataset.theme = savedTheme;
+      }
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="auth-page">
+  <main class="auth-card">
+    <h1>Kerstin anmelden</h1>
+    <p class="auth-note">Der Zugangstoken wird nur zur Anmeldung verwendet und nicht im Browser gespeichert.</p>
+    <form id="loginForm">
+      <label for="username">Benutzername</label>
+      <input id="username" name="username" autocomplete="username" required />
+      <label for="token">Zugangstoken</label>
+      <input id="token" name="token" type="password" autocomplete="current-password" required />
+      <button id="loginButton" class="primary" type="submit">Anmelden</button>
+      <p id="loginStatus" class="auth-status" role="status" aria-live="polite"></p>
+    </form>
+  </main>
+  <script src="theme.js"></script>
+  <script src="login.js"></script>
+</body>
+</html>

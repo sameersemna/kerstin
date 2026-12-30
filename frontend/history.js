@@ -6,6 +6,7 @@
   const statusEl = $("historyStatus");
   const listEl = $("historyList");
   const clearBtn = $("clearHistory");
+  const logoutBtn = $("historyLogout");
   let clearArmed = false;
   let clearTimer = null;
   const deleteTimers = new Map();
@@ -194,5 +195,30 @@
     }
   }
 
-  loadHistory();
+  async function checkAuth() {
+    try {
+      const response = await fetch("/api/auth/me");
+      if (!response.ok) {
+        location.assign("/login.html");
+        return false;
+      }
+      const data = await response.json();
+      logoutBtn.hidden = !(data.enabled && data.authenticated);
+      return true;
+    } catch {
+      location.assign("/login.html");
+      return false;
+    }
+  }
+
+  logoutBtn.onclick = async () => {
+    try {
+      await fetch("/api/auth/logout", { method: "POST" });
+    } catch {}
+    location.assign("/login.html");
+  };
+
+  checkAuth().then((authenticated) => {
+    if (authenticated) loadHistory();
+  });
 })();

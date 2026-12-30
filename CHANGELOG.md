@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- T040 limits: added in-memory per-user/global WebSocket concurrency and
+  one-minute HTTP request limits with 1013/429 responses.
+- T040 auth (cycle 2): added signed HttpOnly session cookies, login/logout/me
+  routes, login UI and protected HTTP/WebSocket entry paths.
+- T040 design: added the authentication/per-user-limit task and D026 for
+  configured access tokens plus signed HttpOnly session cookies.
 - T023 implementation: added opt-in text-only session history, REST
   list/detail/delete APIs, a dedicated history page and 180-day retention.
 - T023 design: added the opt-in, text-only local session-history task and

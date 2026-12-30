@@ -30,6 +30,13 @@ keeps hints outside history, prunes entries after 180 days, and offers
 per-session plus clear-all deletion. Anyone who can reach the server can
 currently access local history until authentication is added with T040.
 
+## Authentication (T040)
+
+Local use remains unchanged while authentication is disabled. Public/LAN
+deployment can opt into configured username/access-token credentials with a
+signed HttpOnly session cookie, protected HTTP/WebSocket routes, and
+in-memory per-user concurrency and HTTP limits.
+
 ## Voice and Kokoro sidecar
 
 Kerstin opens with `kokoro-kerstin` by default. The header voice selector offers

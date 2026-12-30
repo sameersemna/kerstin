@@ -15,11 +15,21 @@ import time
 from contextlib import asynccontextmanager
 
 import httpx
-from fastapi import FastAPI, HTTPException, Query, Response, WebSocket, WebSocketDisconnect
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi import (
+    Depends,
+    FastAPI,
+    HTTPException,
+    Query,
+    Request,
+    Response,
+    WebSocket,
+    WebSocketDisconnect,
+)
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
 from . import __version__
+from .auth import AuthManager, LimitGuard, LoginRequest
 from .config import settings
 from .exam import load_presets, make_plan
 from .history import HistoryStore
@@ -39,6 +49,8 @@ logging.basicConfig(
 log = logging.getLogger("kerstin")
 
 deps: Deps | None = None
+auth_manager: AuthManager | None = None
+limit_guard: LimitGuard | None = None
 _voice_health_cache: tuple[float, dict | None] = (0.0, None)
 VOICE_HEALTH_TTL_S = 10.0
 
@@ -95,10 +107,47 @@ async def _sidecar_health() -> dict | None:
     return status
 
 
+async def require_http_auth(request: Request) -> str:
+    if auth_manager is None or not auth_manager.enabled:
+        return "local"
+    cookie = request.cookies.get(auth_manager.cookie_name)
+    username = auth_manager.verify_session_cookie(cookie)
+    if username is None:
+        raise HTTPException(status_code=401, detail="authentication required")
+    if limit_guard is not None:
+        allowed = await limit_guard.http_allowed(username)
+        if not allowed:
+            raise HTTPException(
+                status_code=429,
+                detail="rate limit exceeded",
+                headers={"Retry-After": str(limit_guard.retry_after_seconds())},
+            )
+    return username
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    global deps, _voice_health_cache
+    global deps, auth_manager, limit_guard, _voice_health_cache
     _voice_health_cache = (0.0, None)
+    cookie_secure = (
+        settings.auth_cookie_secure
+        if settings.auth_cookie_secure is not None
+        else settings.tls_enabled
+    )
+    auth_manager = AuthManager(
+        enabled=settings.auth_enabled,
+        users_json=settings.auth_users_json,
+        session_secret=settings.auth_session_secret,
+        session_ttl_s=settings.auth_session_ttl_s,
+        cookie_name=settings.auth_cookie_name,
+        cookie_secure=cookie_secure,
+    )
+    limit_guard = LimitGuard(
+        enabled=settings.auth_enabled,
+        max_sessions_per_user=settings.max_concurrent_sessions_per_user,
+        max_sessions_global=settings.max_concurrent_sessions_global,
+        http_requests_per_minute=settings.http_requests_per_minute,
+    )
     piper = PiperTTS(settings) if settings.piper_voice_path.exists() else None
     if settings.tts_backend != "none" and piper is None:
         raise RuntimeError(
@@ -164,6 +213,49 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title="Kerstin", version=__version__, lifespan=lifespan)
 
 
+@app.post("/api/auth/login")
+async def auth_login(payload: LoginRequest) -> JSONResponse:
+    if auth_manager is None or not auth_manager.enabled:
+        return JSONResponse(
+            {"authenticated": False, "enabled": False},
+            status_code=400,
+        )
+    if not auth_manager.authenticate(payload.username, payload.token):
+        raise HTTPException(status_code=401, detail="invalid credentials")
+    response = JSONResponse(
+        {"authenticated": True, "enabled": True, "username": payload.username}
+    )
+    auth_manager.set_login_cookie(response, payload.username)
+    return response
+
+
+@app.post("/api/auth/logout")
+async def auth_logout() -> JSONResponse:
+    if auth_manager is None or not auth_manager.enabled:
+        return JSONResponse({"authenticated": False, "enabled": False})
+    response = JSONResponse({"authenticated": False, "enabled": True})
+    auth_manager.clear_login_cookie(response)
+    return response
+
+
+@app.get("/api/auth/me")
+async def auth_me(request: Request) -> JSONResponse:
+    if auth_manager is None or not auth_manager.enabled:
+        return JSONResponse(
+            {"enabled": False, "authenticated": True, "username": "local"}
+        )
+    cookie = request.cookies.get(auth_manager.cookie_name)
+    username = auth_manager.verify_session_cookie(cookie)
+    if username is None:
+        return JSONResponse(
+            {"enabled": True, "authenticated": False},
+            status_code=401,
+        )
+    return JSONResponse(
+        {"enabled": True, "authenticated": True, "username": username}
+    )
+
+
 @app.get("/health")
 async def health() -> JSONResponse:
     assert deps is not None
@@ -206,7 +298,9 @@ async def health() -> JSONResponse:
 
 
 @app.get("/api/scenarios")
-async def scenarios() -> JSONResponse:
+async def scenarios(
+    _principal: str = Depends(require_http_auth),
+) -> JSONResponse:
     assert deps is not None
     return JSONResponse(
         [{"key": s.key, "title": s.title} for s in deps.prompts.scenarios().values()]
@@ -214,7 +308,9 @@ async def scenarios() -> JSONResponse:
 
 
 @app.get("/api/voices")
-async def voices() -> JSONResponse:
+async def voices(
+    _principal: str = Depends(require_http_auth),
+) -> JSONResponse:
     assert deps is not None
     backend = getattr(deps, "tts_backend", "legacy")
     default_voice = getattr(deps, "tts_default_voice", "kokoro-kerstin")
@@ -239,7 +335,9 @@ async def voices() -> JSONResponse:
 
 
 @app.get("/api/exams")
-async def exams() -> JSONResponse:
+async def exams(
+    _principal: str = Depends(require_http_auth),
+) -> JSONResponse:
     try:
         presets = load_presets(settings.prompts_dir)["presets"]
     except Exception as exc:  # noqa: BLE001 — the API must never 500
@@ -254,7 +352,9 @@ async def exams() -> JSONResponse:
 
 
 @app.get("/api/mistakes")
-async def mistakes_summary() -> JSONResponse:
+async def mistakes_summary(
+    _principal: str = Depends(require_http_auth),
+) -> JSONResponse:
     assert deps is not None
     if deps.mistakes is None:
         return JSONResponse({"enabled": False, "sessions": 0, "categories": []})
@@ -263,7 +363,9 @@ async def mistakes_summary() -> JSONResponse:
 
 
 @app.delete("/api/mistakes")
-async def clear_mistakes() -> JSONResponse:
+async def clear_mistakes(
+    _principal: str = Depends(require_http_auth),
+) -> JSONResponse:
     assert deps is not None
     if deps.mistakes is None:
         raise HTTPException(status_code=404, detail="mistake log disabled")
@@ -275,6 +377,7 @@ async def clear_mistakes() -> JSONResponse:
 async def history_list(
     limit: int = Query(50, ge=1, le=100),
     offset: int = Query(0, ge=0),
+    _principal: str = Depends(require_http_auth),
 ) -> JSONResponse:
     assert deps is not None
     if deps.history is None:
@@ -284,7 +387,10 @@ async def history_list(
 
 
 @app.get("/api/history/{session_id}")
-async def history_detail(session_id: int) -> JSONResponse:
+async def history_detail(
+    session_id: int,
+    _principal: str = Depends(require_http_auth),
+) -> JSONResponse:
     assert deps is not None
     if deps.history is None:
         raise HTTPException(status_code=404, detail="session history disabled")
@@ -295,7 +401,9 @@ async def history_detail(session_id: int) -> JSONResponse:
 
 
 @app.delete("/api/history")
-async def clear_history() -> JSONResponse:
+async def clear_history(
+    _principal: str = Depends(require_http_auth),
+) -> JSONResponse:
     assert deps is not None
     if deps.history is None:
         raise HTTPException(status_code=404, detail="session history disabled")
@@ -304,7 +412,10 @@ async def clear_history() -> JSONResponse:
 
 
 @app.delete("/api/history/{session_id}")
-async def delete_history_session(session_id: int) -> JSONResponse:
+async def delete_history_session(
+    session_id: int,
+    _principal: str = Depends(require_http_auth),
+) -> JSONResponse:
     assert deps is not None
     if deps.history is None:
         raise HTTPException(status_code=404, detail="session history disabled")
@@ -331,6 +442,20 @@ async def ca_cert() -> Response:
 async def ws_endpoint(ws: WebSocket) -> None:
     """Protocol: see docs/PROTOCOL.md."""
     assert deps is not None
+    limit_user = "local"
+    if auth_manager is not None and auth_manager.enabled:
+        cookie = ws.cookies.get(auth_manager.cookie_name)
+        limit_user = auth_manager.verify_session_cookie(cookie)
+        if limit_user is None:
+            await ws.close(code=1008)
+            return
+    slot_acquired = False
+    if limit_guard is not None:
+        reason = await limit_guard.acquire_session(limit_user)
+        if reason is not None:
+            await ws.close(code=1013)
+            return
+        slot_acquired = True
     await ws.accept()
     session: Session | None = None
 
@@ -436,17 +561,37 @@ async def ws_endpoint(ws: WebSocket) -> None:
     finally:
         if session:
             await session.close()
+        if slot_acquired and limit_guard is not None:
+            await limit_guard.release_session(limit_user)
 
 
 # Static frontend (mounted last so /ws, /health, /api win)
 @app.get("/")
-async def index() -> FileResponse:
+async def index(request: Request) -> Response:
+    if auth_manager is not None and auth_manager.enabled:
+        cookie = request.cookies.get(auth_manager.cookie_name)
+        if auth_manager.verify_session_cookie(cookie) is None:
+            return RedirectResponse("/login.html", status_code=303)
     return FileResponse(settings.frontend_dir / "index.html")
 
 
 @app.get("/history.html")
-async def history_page() -> FileResponse:
+async def history_page(request: Request) -> Response:
+    if auth_manager is not None and auth_manager.enabled:
+        cookie = request.cookies.get(auth_manager.cookie_name)
+        if auth_manager.verify_session_cookie(cookie) is None:
+            return RedirectResponse("/login.html", status_code=303)
     return FileResponse(settings.frontend_dir / "history.html")
+
+
+@app.get("/index.html")
+async def index_alias(request: Request) -> Response:
+    return await index(request)
+
+
+@app.get("/login.html")
+async def login_page() -> FileResponse:
+    return FileResponse(settings.frontend_dir / "login.html")
 
 
 app.mount("/", StaticFiles(directory=settings.frontend_dir), name="frontend")

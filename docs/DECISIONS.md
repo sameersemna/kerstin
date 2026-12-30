@@ -96,3 +96,11 @@ After an exam, `exam_score` gives an estimate for four independent criteria (Auf
 - **Consequences:** The history feature creates a second opt-in database under `data/history.sqlite3`, but the history database is absent until the learner opts in and ends a real conversation. Anyone who can reach the server can still read or delete local history until T040 adds auth. The implementation adds SQLite I/O, REST detail/list/delete routes and a dedicated history page, but no live-turn latency or shared-GPU work.
 - **Status:** Accepted.
 - **Date:** 2026-12-30.
+
+## D026 · 2026-12-30 · Accepted — T040 uses local access tokens and signed session cookies
+
+- **Context:** Kerstin is moving toward public access, but it is a small single-process application with no existing account database or identity provider. D010 says authentication belongs in T040.
+- **Decision:** Keep authentication disabled by default. When enabled, use a configured username-to-access-token allowlist, constant-time token verification, HMAC-SHA256 signed HttpOnly session cookies and an in-memory per-user limit guard. Do not add JWT/OAuth/password/SSO dependencies in T040.
+- **Consequences:** The operator configures access tokens and a session secret in environment variables. Login and logout use POST; browser access tokens are never persisted in `localStorage`. Session and quota state reset on process restart. T040 protects WebSockets and user data APIs but leaves `/health` public. Persistent users, MFA, role authorization and OIDC remain out of scope.
+- **Status:** Accepted.
+- **Date:** 2026-12-30.
