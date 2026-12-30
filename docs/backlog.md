@@ -1,6 +1,6 @@
 # Improvement backlog
 
-_Last updated: 2026-12-30 (T045 observability cycle 8)_
+_Last updated: 2026-12-30 (T047 final audit)_
 
 ## T040 follow-up
 
@@ -57,3 +57,10 @@ _Last updated: 2026-12-30 (T045 observability cycle 8)_
 - [ ] Test `secure_delete` and `VACUUM` behavior on the GB10 SQLite file.
 - [ ] Add browser accessibility automation for the history page.
 - [ ] Measure history list/detail latency separately from the voice pipeline.
+
+## Final-audit external gates
+
+- [ ] Replace operator/legal placeholders and complete qualified review.
+- [ ] Run live provider deployment and real GPU/STT/LLM/TTS cost benchmark.
+- [ ] Run real microphone/GPU latency and assistive-technology checks.
+- [ ] Run live reverse-proxy/body-size and remote-metrics decisions.

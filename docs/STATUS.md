@@ -1,6 +1,6 @@
 # Status
 
-_Last updated: 2026-12-30 (T023 session history)_
+_Last updated: 2026-12-30 (T047 final audit)_
 
 ## Works on the GB10 (T001, 2026-11-04)
 - End-to-end headless: `make smoke` passes. German utterance → whisper.cpp (`:8768`, `language=de`) → Ollama → Piper → WAV over `/ws`.
@@ -43,6 +43,7 @@ T007 early STT (fixed seed 17, `--runs 2`, Kokoro-kerstin, 20 warm turns): witho
 - Security hardening (T044): WebSocket text frames are capped at 64 KiB, binary audio frames at 10 MiB, malformed/non-object JSON gets a JSON error, and login username/token fields are strictly typed and length-bounded. Full suite/lint pass.
 - Observability (T045): `/health` includes process-local uptime/active-session/counter snapshots, HTTP responses include request ID/process time, and middleware logs no query text or transcript content. No external exporter or telemetry is added.
 - UI accessibility (T046): main, history, login, privacy, Impressum and AI-disclosure pages pass a 320 px Lighthouse accessibility score of 100. Main 320 px reflow has zero horizontal overflow; touch targets for links/inputs were raised to 44 px.
+- Final audit (T047): acceptance matrix complete. 337 Python tests + 55 JavaScript tests pass, lint/licenses/cloud config/cost pass, and `make check` reports Ollama/STT/Piper/vendor/TLS/GPU green. External operator, live-cloud, live-voice and assistive-technology checks remain.
 
 ## Not yet verified
 - `LocalSTT` (faster-whisper): CTranslate2 PyPI wheels for aarch64 may be CPU-only; CUDA may need a source build. Not on the default path.

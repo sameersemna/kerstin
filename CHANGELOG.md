@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- T047 final audit: recorded the 10-cycle acceptance matrix and external-only
+  publication/manual follow-up gates.
 - T046 UI: verified 320 px Lighthouse accessibility at 100 on main, history,
   login and legal pages; raised mobile touch targets for links/inputs.
 - T045 observability: added in-memory health counters, request IDs and
