@@ -23,7 +23,7 @@
   <header>
     <h1>Kerstin <span class="sub">Deutsch sprechen · B2</span></h1>
     <div class="controls">
-      <details class="sessionSetup" open>
+      <details class="sessionSetup">
         <summary>Sitzungseinstellungen</summary>
         <div class="setupFields">
           <select id="mode" aria-label="Modus">
@@ -42,7 +42,7 @@
           </select>
         </div>
       </details>
-      <div class="sessionActions">
+      <div class="sessionActions" role="group" aria-label="Gesprächsaktionen">
         <button id="startBtn" class="primary">Gespräch starten</button>
         <button id="endBtn" disabled>Beenden &amp; Feedback</button>
         <button id="interruptBtn" disabled>Unterbrechen</button>
@@ -58,19 +58,19 @@
 
   <main>
     <div class="conversation">
-      <section id="examPanel" class="exam-panel" aria-live="polite" hidden>
+      <section id="examPanel" class="exam-panel" role="region" aria-live="polite" aria-atomic="true" aria-label="Prüfungsmodus" hidden>
         <h2 id="examTitle"></h2>
         <p id="examNote" class="exam-note"></p>
         <p id="examPart" class="exam-part"></p>
         <p id="examUiText" class="exam-ui-text"></p>
         <div id="examCard" class="exam-card" hidden></div>
-        <p id="examClock" class="exam-clock"></p>
+        <p id="examClock" class="exam-clock" role="timer" aria-live="off"></p>
         <button id="examNextBtn" type="button" disabled></button>
-        <p id="examDoneMsg" class="exam-done" hidden>Prüfung beendet – hol dir jetzt dein Feedback.</p>
+        <p id="examDoneMsg" class="exam-done" role="status" aria-live="polite" aria-atomic="true" hidden>Prüfung beendet – hol dir jetzt dein Feedback.</p>
       </section>
       <section id="log" role="log" aria-live="polite" aria-relevant="additions"></section>
-      <div id="feedback" class="feedback" hidden></div>
-      <section id="scoreBox" class="score-box" aria-live="polite" hidden>
+      <div id="feedback" class="feedback" role="region" aria-live="polite" aria-atomic="true" aria-label="Feedback" hidden></div>
+      <section id="scoreBox" class="score-box" role="region" aria-live="polite" aria-atomic="true" aria-label="Einschätzung" hidden>
         <h2>Einschätzung</h2>
         <p id="scoreNote" class="score-note"></p>
         <p id="scoreSummary" class="score-summary" hidden></p>
@@ -84,8 +84,10 @@
       </section>
     </div>
     <aside>
-      <div id="state" class="state idle">bereit</div>
-      <div id="metrics" class="metrics">–</div>
+      <section class="status-card" aria-label="Sitzungsstatus">
+        <div id="state" class="state idle" role="status" aria-live="polite" aria-atomic="true">bereit</div>
+        <div id="metrics" class="metrics" aria-live="off">–</div>
+      </section>
       <div class="hint-box">
         <h2>Wie sagt man …?</h2>
         <div class="hint-form">
@@ -136,13 +138,7 @@
     (function () {
       const setup = document.querySelector(".sessionSetup");
       if (!setup) return;
-      const updateSetupForViewport = () => {
-        setup.open = !window.matchMedia("(max-width: 800px)").matches;
-      };
-      updateSetupForViewport();
-      if (typeof window.matchMedia("(max-width: 800px)").addEventListener === "function") {
-        window.matchMedia("(max-width: 800px)").addEventListener("change", updateSetupForViewport);
-      }
+      setup.open = false;
     })();
   </script>
   <script src="mic_gate.js"></script>

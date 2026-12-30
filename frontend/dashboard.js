@@ -7,6 +7,8 @@
   const countersEl = document.getElementById("dashboardCounters");
 
   async function refresh() {
+    const statusCard = statusEl.closest(".dashboard-status");
+    if (statusCard) statusCard.setAttribute("aria-busy", "true");
     try {
       const response = await fetch("/health");
       if (!response.ok) throw new Error("health failed");
@@ -31,6 +33,8 @@
       uptimeEl.textContent = "–";
       activeEl.textContent = "–";
       countersEl.replaceChildren();
+    } finally {
+      if (statusCard) statusCard.setAttribute("aria-busy", "false");
     }
   }
 

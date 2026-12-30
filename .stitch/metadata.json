@@ -1,17 +1,20 @@
 {
   "stitchProjectId": "3253855799073165922",
-  "variantCallCount": 13,
-  "recursiveIterations": 9,
-  "currentIteration": 9,
+  "variantCallCount": 19,
+  "recursiveIterations": 20,
+  "currentIteration": 20,
   "cycleStatus": "completed",
-  "lastRecursiveSyncAt": "2026-12-30T20:25:00+01:00",
-  "projectPreview": "designs/cycle-7-to-9-cross-screen-preview.png",
+  "lastRecursiveSyncAt": "2026-12-30T21:10:00+01:00",
+  "projectPreview": "designs/cycle-17-metrics-legal-preview.png",
   "previewHistory": [
     "designs/cycle-1-main-preview.png",
     "designs/cycle-2-metrics-legal-preview.png",
     "designs/cycle-4-exam-feedback-preview.png",
     "designs/cycle-5-history-preview.png",
-    "designs/cycle-7-to-9-cross-screen-preview.png"
+    "designs/cycle-7-to-9-cross-screen-preview.png",
+    "designs/cycle-10-login-history-preview.png",
+    "designs/cycle-14-final-cross-screen-preview.png",
+    "designs/cycle-17-metrics-legal-preview.png"
   ],
   "variantTimeouts": [
     "main-conversation"
@@ -32,7 +35,13 @@
     "metrics-legal-c2",
     "login-c7",
     "main-metrics-c8",
-    "cross-screen-c9"
+    "cross-screen-c9",
+    "login-history-c10",
+    "exam-mobile-c11",
+    "metrics-legal-c12",
+    "exam-feedback-c15",
+    "history-login-c16",
+    "metrics-legal-c17"
   ],
   "features": {
     "main-conversation": {
@@ -45,6 +54,10 @@
       ],
       "syncStatus": "synced",
       "lastSyncedAt": "2026-12-30T19:28:00+01:00",
+      "comparisonStatus": "fixed",
+      "discrepanciesFixed": ["mobile sticky header", "safe-area action spacing", "desktop setup density"],
+      "discrepanciesRemaining": [],
+      "lastComparedAt": "2026-12-30T22:03:56Z",
       "notes": "Main idle/active/speaking/mobile layouts use existing CSS tokens and behavior; Stitch Tailwind/CDN code was not applied."
     },
     "exam": {
@@ -58,6 +71,10 @@
       ],
       "syncStatus": "synced",
       "lastSyncedAt": "2026-12-30T19:28:00+01:00",
+      "comparisonStatus": "deferred",
+      "discrepanciesFixed": [],
+      "discrepanciesRemaining": ["individual screenshot unavailable", "dynamic exam state not captured"],
+      "lastComparedAt": "2026-12-30T22:03:56Z",
       "notes": "Exam design is preserved for a later layout pass; existing exam state machine remains unchanged."
     },
     "feedback": {
@@ -71,6 +88,10 @@
       ],
       "syncStatus": "synced",
       "lastSyncedAt": "2026-12-30T19:28:00+01:00",
+      "comparisonStatus": "deferred",
+      "discrepanciesFixed": ["feedback and estimate surfaces moved into the conversation column"],
+      "discrepanciesRemaining": ["individual screenshot unavailable", "dynamic feedback state not captured"],
+      "lastComparedAt": "2026-12-30T22:03:56Z",
       "notes": "Feedback/estimate layout remains for a later token-matched visual pass."
     },
     "history": {
@@ -84,6 +105,10 @@
       ],
       "syncStatus": "synced",
       "lastSyncedAt": "2026-12-30T19:28:00+01:00",
+      "comparisonStatus": "fixed",
+      "discrepanciesFixed": ["mobile sticky history header", "card and action safe separation"],
+      "discrepanciesRemaining": ["subtle desktop card density"],
+      "lastComparedAt": "2026-12-30T22:03:56Z",
       "notes": "Existing local card/search/export/delete/load-more behavior is preserved; no layout-breaking behavior changed."
     },
     "login": {
@@ -97,6 +122,10 @@
       ],
       "syncStatus": "synced",
       "lastSyncedAt": "2026-12-30T19:28:00+01:00",
+      "comparisonStatus": "matched",
+      "discrepanciesFixed": ["login theme control placement", "mobile card spacing"],
+      "discrepanciesRemaining": [],
+      "lastComparedAt": "2026-12-30T22:03:56Z",
       "notes": "Centered card and theme control mapped to local CSS and existing login handler."
     },
     "metrics": {
@@ -110,6 +139,10 @@
       ],
       "syncStatus": "synced",
       "lastSyncedAt": "2026-12-30T19:28:00+01:00",
+      "comparisonStatus": "matched",
+      "discrepanciesFixed": ["status-strip hierarchy", "refresh busy state"],
+      "discrepanciesRemaining": [],
+      "lastComparedAt": "2026-12-30T22:03:56Z",
       "notes": "Status-strip layout added; /health refresh and counter rendering remain unchanged."
     },
     "privacy": {
@@ -121,6 +154,10 @@
       ],
       "syncStatus": "synced",
       "lastSyncedAt": "2026-12-30T19:28:00+01:00",
+      "comparisonStatus": "deferred",
+      "discrepanciesFixed": [],
+      "discrepanciesRemaining": ["individual screenshot unavailable"],
+      "lastComparedAt": "2026-12-30T22:03:56Z",
       "notes": "Legal copy and placeholders were not changed; a later layout-only pass can improve section hierarchy."
     },
     "impressum": {
@@ -132,6 +169,10 @@
       ],
       "syncStatus": "synced",
       "lastSyncedAt": "2026-12-30T19:28:00+01:00",
+      "comparisonStatus": "deferred",
+      "discrepanciesFixed": [],
+      "discrepanciesRemaining": ["individual screenshot unavailable"],
+      "lastComparedAt": "2026-12-30T22:03:56Z",
       "notes": "Operator placeholders remain untouched pending legal/operator evidence."
     },
     "ai-disclosure": {
@@ -143,6 +184,10 @@
       ],
       "syncStatus": "synced",
       "lastSyncedAt": "2026-12-30T19:28:00+01:00",
+      "comparisonStatus": "deferred",
+      "discrepanciesFixed": [],
+      "discrepanciesRemaining": ["individual screenshot unavailable"],
+      "lastComparedAt": "2026-12-30T22:03:56Z",
       "notes": "Disclosure content remains unchanged; layout-only design pass remains optional."
     }
   }
