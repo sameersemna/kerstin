@@ -18,7 +18,7 @@
     <section class="dashboard-status" aria-label="Betriebsübersicht">
       <div class="dashboard-status-item">
         <h2>Status</h2>
-        <p id="dashboardStatus">Wird geladen …</p>
+        <p id="dashboardStatus" role="status" aria-live="polite">Wird geladen …</p>
       </div>
       <div class="dashboard-status-item">
         <h2>Laufzeit</h2>
@@ -32,6 +32,7 @@
     <section class="dashboard-card" aria-labelledby="counterHeading">
       <h2 id="counterHeading">Zähler</h2>
       <table class="dashboard-table">
+        <caption class="visually-hidden">Lokale Prozesszähler</caption>
         <thead><tr><th scope="col">Zähler</th><th scope="col">Wert</th></tr></thead>
         <tbody id="dashboardCounters"></tbody>
       </table>

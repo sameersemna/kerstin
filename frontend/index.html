@@ -68,7 +68,20 @@
         <button id="examNextBtn" type="button" disabled></button>
         <p id="examDoneMsg" class="exam-done" hidden>Prüfung beendet – hol dir jetzt dein Feedback.</p>
       </section>
-      <section id="log" aria-live="polite"></section>
+      <section id="log" role="log" aria-live="polite" aria-relevant="additions"></section>
+      <div id="feedback" class="feedback" hidden></div>
+      <section id="scoreBox" class="score-box" aria-live="polite" hidden>
+        <h2>Einschätzung</h2>
+        <p id="scoreNote" class="score-note"></p>
+        <p id="scoreSummary" class="score-summary" hidden></p>
+        <table id="scoreTable" class="score-table" hidden>
+          <thead>
+            <tr><th scope="col">Kriterium</th><th scope="col">Einschätzung</th><th scope="col">Begründung</th><th scope="col">Beleg</th></tr>
+          </thead>
+          <tbody id="scoreRows"></tbody>
+        </table>
+        <p id="scoreMessage" class="score-message" hidden></p>
+      </section>
     </div>
     <aside>
       <div id="state" class="state idle">bereit</div>
@@ -106,19 +119,6 @@
         <p id="historyStatus" class="history-status" aria-live="polite" hidden></p>
         <a class="history-open" href="/history.html">Gespeicherte Gespräche öffnen</a>
       </div>
-      <div id="feedback" class="feedback" hidden></div>
-      <section id="scoreBox" class="score-box" aria-live="polite" hidden>
-        <h2>Einschätzung</h2>
-        <p id="scoreNote" class="score-note"></p>
-        <p id="scoreSummary" class="score-summary" hidden></p>
-        <table id="scoreTable" class="score-table" hidden>
-          <thead>
-            <tr><th scope="col">Kriterium</th><th scope="col">Einschätzung</th><th scope="col">Begründung</th><th scope="col">Beleg</th></tr>
-          </thead>
-          <tbody id="scoreRows"></tbody>
-        </table>
-        <p id="scoreMessage" class="score-message" hidden></p>
-      </section>
     </aside>
   </main>
 

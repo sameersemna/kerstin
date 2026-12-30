@@ -8,7 +8,10 @@
 </head>
 <body class="legal-page">
   <main class="legal-card">
-    <a class="legal-back" href="/">Zurück zu Kerstin</a>
+    <div class="legal-toolbar">
+      <a class="legal-back" href="/">Zurück zu Kerstin</a>
+      <button id="themeToggle" class="theme-toggle" type="button" aria-pressed="false" title="Design umschalten (Hell/Dunkel)">Design: Hell</button>
+    </div>
     <h1>Datenschutzhinweis</h1>
     <p>Kerstin verarbeitet Mikrofon-Audio vorübergehend für die Spracherkennung und hält Gesprächstext nur in der aktiven Sitzung. Standardmäßig werden kein Audio und keine Gespräche auf die Festplatte geschrieben.</p>
     <p>Wenn du das speicherbare Gesprächsprotokoll aktivierst, werden Textnachrichten und Feedback lokal in <code>data/history.sqlite3</code> gespeichert. Standardmäßig werden Einträge nach 180 Tagen gelöscht oder können einzeln bzw. vollständig gelöscht werden.</p>
@@ -16,5 +19,6 @@
     <p><strong>KI-Hinweis:</strong> Kerstin ist ein KI-Assistent. Antworten können Fehler enthalten und sind kein medizinischer, rechtlicher oder offizieller Prüfrat.</p>
     <p>Vor einer öffentlichen Veröffentlichung müssen Betreiberangaben, Datenschutzhinweise und rechtliche Prüfungen ergänzt werden. Siehe <a href="impressum.html">Impressum</a>.</p>
   </main>
+  <script src="theme.js"></script>
 </body>
 </html>

@@ -8,7 +8,10 @@
 </head>
 <body class="legal-page">
   <main class="legal-card">
-    <a class="legal-back" href="/">Zurück zu Kerstin</a>
+    <div class="legal-toolbar">
+      <a class="legal-back" href="/">Zurück zu Kerstin</a>
+      <button id="themeToggle" class="theme-toggle" type="button" aria-pressed="false" title="Design umschalten (Hell/Dunkel)">Design: Hell</button>
+    </div>
     <h1>Impressum</h1>
     <p><strong>Vor Veröffentlichung ausfüllen:</strong></p>
     <p>Name: <code>[[BETREIBER_NAME]]</code></p>
@@ -18,5 +21,6 @@
     <p>Datenschutzkontakt: <code>[[DATENSCHUTZKONTAKT]]</code></p>
     <p>Der Platzhalter muss vor einem öffentlichen Angebot durch vollständige Angaben ersetzt werden.</p>
   </main>
+  <script src="theme.js"></script>
 </body>
 </html>

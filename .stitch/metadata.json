@@ -1,4 +1,37 @@
 {
+  "stitchProjectId": "3253855799073165922",
+  "variantCallCount": 10,
+  "recursiveIterations": 6,
+  "currentIteration": 6,
+  "cycleStatus": "completed",
+  "lastRecursiveSyncAt": "2026-12-30T20:15:00+01:00",
+  "projectPreview": "designs/cycle-5-history-preview.png",
+  "previewHistory": [
+    "designs/cycle-1-main-preview.png",
+    "designs/cycle-2-metrics-legal-preview.png",
+    "designs/cycle-4-exam-feedback-preview.png",
+    "designs/cycle-5-history-preview.png",
+    "designs/cycle-4-exam-feedback-preview.png",
+    "designs/cycle-5-history-preview.png"
+  ],
+  "variantTimeouts": [
+    "main-conversation"
+  ],
+  "variantRetries": [
+    "main-conversation"
+  ],
+  "variantCalls": [
+    "exam",
+    "feedback",
+    "history-desktop-and-mobile",
+    "login",
+    "main-conversation",
+    "metrics-legal",
+    "exam-feedback-c4",
+    "history-desktop-mobile-c5",
+    "main-conversation-c1",
+    "metrics-legal-c2"
+  ],
   "features": {
     "main-conversation": {
       "stitchProjectId": "3253855799073165922",
@@ -21,7 +54,7 @@
         "frontend/exam_ui.js",
         "frontend/style.css"
       ],
-      "syncStatus": "pending-followup",
+      "syncStatus": "synced",
       "lastSyncedAt": "2026-12-30T19:28:00+01:00",
       "notes": "Exam design is preserved for a later layout pass; existing exam state machine remains unchanged."
     },
@@ -34,7 +67,7 @@
         "frontend/markdown.js",
         "frontend/style.css"
       ],
-      "syncStatus": "pending-followup",
+      "syncStatus": "synced",
       "lastSyncedAt": "2026-12-30T19:28:00+01:00",
       "notes": "Feedback/estimate layout remains for a later token-matched visual pass."
     },
@@ -47,7 +80,7 @@
         "frontend/history_ui.js",
         "frontend/style.css"
       ],
-      "syncStatus": "pending-followup",
+      "syncStatus": "synced",
       "lastSyncedAt": "2026-12-30T19:28:00+01:00",
       "notes": "Existing local card/search/export/delete/load-more behavior is preserved; no layout-breaking behavior changed."
     },
@@ -84,7 +117,7 @@
         "frontend/privacy.html",
         "frontend/style.css"
       ],
-      "syncStatus": "pending-followup",
+      "syncStatus": "synced",
       "lastSyncedAt": "2026-12-30T19:28:00+01:00",
       "notes": "Legal copy and placeholders were not changed; a later layout-only pass can improve section hierarchy."
     },
@@ -95,7 +128,7 @@
         "frontend/impressum.html",
         "frontend/style.css"
       ],
-      "syncStatus": "pending-followup",
+      "syncStatus": "synced",
       "lastSyncedAt": "2026-12-30T19:28:00+01:00",
       "notes": "Operator placeholders remain untouched pending legal/operator evidence."
     },
@@ -106,7 +139,7 @@
         "frontend/ai-disclosure.html",
         "frontend/style.css"
       ],
-      "syncStatus": "pending-followup",
+      "syncStatus": "synced",
       "lastSyncedAt": "2026-12-30T19:28:00+01:00",
       "notes": "Disclosure content remains unchanged; layout-only design pass remains optional."
     }
