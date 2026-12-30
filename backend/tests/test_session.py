@@ -124,6 +124,35 @@ class FakeMistakeLog:
         return self.summary_data
 
 
+class FakeHistoryLog:
+    def __init__(self, error=None):
+        self.calls = []
+        self.error = error
+
+    async def record(
+        self,
+        scenario,
+        title,
+        exam,
+        lang,
+        feedback,
+        messages,
+    ):
+        self.calls.append(
+            {
+                "scenario": scenario,
+                "title": title,
+                "exam": exam,
+                "lang": lang,
+                "feedback": feedback,
+                "messages": list(messages),
+            }
+        )
+        if self.error:
+            raise self.error
+        return 42
+
+
 class CountingSTT:
     def __init__(self, text=""):
         self.text = text
@@ -181,6 +210,7 @@ def make_session(
     feedback_temperature=0.3,
     ollama_max_loaded=2,
     mistakes=None,
+    history=None,
     focus=None,
     exam=None,
 ):
@@ -208,6 +238,7 @@ def make_session(
         feedback_temperature=feedback_temperature,
         ollama_max_loaded=ollama_max_loaded,
         mistakes=mistakes,
+        history=history,
     )
     return Session(
         deps=deps,
@@ -796,6 +827,99 @@ async def test_feedback_without_learner_lines_does_not_save_mistakes():
         {"type": "feedback", "markdown": "_Noch keine Äußerungen._"}
     ]
     assert not any(m["type"] == "mistakes_saved" for m in js)
+
+
+async def test_feedback_saves_history_when_opted_in():
+    llm = FakeLLM(["Hallo."], chat_text="### Feedback\n- Gut.")
+    history = FakeHistoryLog()
+    s, js, _ = make_session(llm, history=history)
+    s.history.extend(
+        [
+            {"role": "assistant", "content": "Hallo!"},
+            {"role": "user", "content": "Ich war im Kino."},
+            {
+                "role": "user",
+                "content": MODERATION_PREFIX + "Teil 2 – Diskussion",
+            },
+            {"role": "assistant", "content": "Das klingt interessant."},
+        ]
+    )
+
+    await s.feedback(save_history=True)
+
+    assert len(history.calls) == 1
+    call = history.calls[0]
+    assert call["scenario"] == "freies_gespraech"
+    assert call["title"] == "Freies Gespräch"
+    assert call["exam"] is None
+    assert call["lang"] == "en"
+    assert call["feedback"] == "### Feedback\n- Gut."
+    assert call["messages"] == [
+        {"role": "assistant", "text": "Hallo!"},
+        {"role": "user", "text": "Ich war im Kino."},
+        {"role": "assistant", "text": "Das klingt interessant."},
+    ]
+    assert not any(
+        MODERATION_PREFIX in message["text"]
+        for message in call["messages"]
+    )
+    assert [m for m in js if m["type"] == "history_saved"] == [
+        {"type": "history_saved", "id": 42}
+    ]
+
+
+async def test_feedback_does_not_save_history_by_default():
+    llm = FakeLLM(["Hallo."], chat_text="### Feedback")
+    history = FakeHistoryLog()
+    s, js, _ = make_session(llm, history=history)
+    s.history.append({"role": "user", "content": "Ich war im Kino."})
+
+    await s.feedback()
+
+    assert history.calls == []
+    assert not any(m["type"] == "history_saved" for m in js)
+
+
+async def test_history_save_error_does_not_replace_feedback(caplog):
+    llm = FakeLLM(["Hallo."], chat_text="### Feedback\n- Gut.")
+    history = FakeHistoryLog(error=RuntimeError("secret text"))
+    s, js, _ = make_session(llm, history=history)
+    s.history.append({"role": "user", "content": "Ich war im Kino."})
+
+    with caplog.at_level(logging.WARNING, logger="kerstin.session"):
+        await s.feedback(save_history=True)
+
+    assert any(m["type"] == "feedback" for m in js)
+    assert [m for m in js if m["type"] == "history_saved"] == [
+        {"type": "history_saved", "id": None, "error": "failed"}
+    ]
+    assert "RuntimeError" in caplog.text
+    assert "secret text" not in caplog.text
+
+
+async def test_thermal_and_empty_session_do_not_save_history():
+    llm = FakeLLM(["Hallo."], chat_text="### Feedback")
+    history = FakeHistoryLog()
+
+    thermal = FakeThermalGuard(ThermalStatus("hot", 82))
+    s, js, _ = make_session(
+        llm,
+        history=history,
+        thermal=thermal,
+    )
+    s.history.append({"role": "user", "content": "Ich war im Kino."})
+    await s.feedback(save_history=True)
+    assert history.calls == []
+    assert not any(m["type"] == "history_saved" for m in js)
+
+    empty_history = FakeHistoryLog()
+    empty, empty_js, _ = make_session(
+        FakeLLM(["Hallo."], chat_text="### Feedback"),
+        history=empty_history,
+    )
+    await empty.feedback(save_history=True)
+    assert empty_history.calls == []
+    assert not any(m["type"] == "history_saved" for m in empty_js)
     assert llm.chat_calls == 0
 
 

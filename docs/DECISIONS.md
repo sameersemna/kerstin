@@ -88,3 +88,11 @@ After an exam, `exam_score` gives an estimate for four independent criteria (Auf
 - **Selectable:** the learner picks a voice in the UI. Choices are `kokoro-kerstin`, `kokoro-thorsten` and `piper-thorsten`; Victoria is not offered (synthetic provenance, LICENSES).
 - **Fallback:** if the sidecar is down or a request fails, Kerstin speaks with Piper and tells the UI. A conversation never goes silent because of TTS.
 - **License caveat:** Kerstin's voicepack has a synthetic stage-1 base in its lineage (LICENSES ⚠️). Must be verified in T043 before going public; `piper-thorsten` or `kokoro-thorsten` are the clean alternatives.
+
+## D025 · 2026-12-30 · Accepted — Opt-in text-only local session history
+
+- **Context:** Kerstin already keeps the current conversation in memory for turns and feedback. D020 does not permit learner text to be stored as a side effect of the mistake log. T023 needs a separate opt-in contract and a clear deletion/retention model.
+- **Decision:** Store full learner/Kerstin text and the final feedback only after an explicit per-browser `saveHistory` opt-in. The setting is off by default and is remembered locally. Store 180 days by default, prune expired sessions on write, and provide per-session and clear-all deletion with SQLite `VACUUM`. Never store audio, hint queries/answers, exam rubric scores or moderation markers.
+- **Consequences:** The history feature creates a second opt-in database under `data/history.sqlite3`, but the history database is absent until the learner opts in and ends a real conversation. Anyone who can reach the server can still read or delete local history until T040 adds auth. The implementation adds SQLite I/O, REST detail/list/delete routes and a dedicated history page, but no live-turn latency or shared-GPU work.
+- **Status:** Accepted.
+- **Date:** 2026-12-30.

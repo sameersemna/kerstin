@@ -9,6 +9,7 @@ const hintListEl = $("hintList"), hintInputEl = $("hintInput"), hintBtn = $("hin
 const mistakeBoxEl = $("mistakeBox"), saveMistakesEl = $("saveMistakes");
 const useFocusEl = $("useFocus"), focusTodayEl = $("focusToday");
 const mistakeSummaryEl = $("mistakeSummary"), clearMistakesBtn = $("clearMistakes");
+const historyBoxEl = $("historyBox"), saveHistoryEl = $("saveHistory"), historyStatusEl = $("historyStatus");
 const modeEl = $("mode"), scenarioEl = $("scenario"), startBtn = $("startBtn"), endBtn = $("endBtn");
 const voiceEl = $("voice"), voiceStatusEl = $("voiceStatus");
 const examPanelEl = $("examPanel"), examTitleEl = $("examTitle"), examNoteEl = $("examNote");
@@ -53,6 +54,7 @@ const FEEDBACK_LANG_KEY = "kerstin.feedbackLang";
 const SAVE_MISTAKES_KEY = "kerstin.saveMistakes";
 const USE_FOCUS_KEY = "kerstin.useFocus";
 const VOICE_KEY = "kerstin.voice";
+const SAVE_HISTORY_KEY = "kerstin.saveHistory";
 let clearMistakesArmed = false;
 let clearMistakesTimer = null;
 try {
@@ -64,6 +66,7 @@ try {
   }
   saveMistakesEl.checked = localStorage.getItem(SAVE_MISTAKES_KEY) === "1";
   useFocusEl.checked = localStorage.getItem(USE_FOCUS_KEY) === "1";
+  saveHistoryEl.checked = localStorage.getItem(SAVE_HISTORY_KEY) === "1";
 } catch {}
 let voiceList = [];
 
@@ -515,6 +518,21 @@ saveMistakesEl.onchange = () => {
 useFocusEl.onchange = () => {
   try { localStorage.setItem(USE_FOCUS_KEY, useFocusEl.checked ? "1" : "0"); } catch {}
 };
+saveHistoryEl.onchange = () => {
+  try { localStorage.setItem(SAVE_HISTORY_KEY, saveHistoryEl.checked ? "1" : "0"); } catch {}
+};
+
+async function loadHistoryStatus() {
+  try {
+    const response = await fetch("/api/history?limit=1&offset=0");
+    if (!response.ok) throw new Error("history list failed");
+    const data = await response.json();
+    historyBoxEl.hidden = !data.enabled;
+    historyStatusEl.hidden = true;
+  } catch {
+    historyBoxEl.hidden = true;
+  }
+}
 
 // ---------- audio playback ----------
 function maybePlaybackIdle() {
@@ -745,6 +763,15 @@ function handle(msg) {
     case "mistakes_saved":
       loadMistakes();
       break;
+    case "history_saved":
+      historyStatusEl.hidden = false;
+      if (msg.error) {
+        historyStatusEl.textContent = "Verlauf konnte nicht lokal gespeichert werden.";
+      } else {
+        historyStatusEl.textContent = "Gespräch lokal gespeichert.";
+      }
+      loadHistoryStatus();
+      break;
     case "error":
       if (micGate) micGate.replyFinished(msg.turn);
       setState("Fehler: " + msg.message, "speaking");
@@ -872,6 +899,7 @@ function end() {
       type: "end",
       feedback_lang: feedbackLang,
       save_mistakes: saveMistakesEl.checked,
+      save_history: saveHistoryEl.checked,
     }));
   }
   endBtn.disabled = true;
@@ -964,4 +992,5 @@ resetScore();
 loadVoices();
 loadScenarios();
 loadMistakes();
+loadHistoryStatus();
 loadExams();

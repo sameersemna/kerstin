@@ -12,7 +12,7 @@ Version 0.1. Text frames are JSON; binary frames are audio. Any change here must
 | `{"type":"commit","draft":<id>}` | The final binary that follows reuses the transcript of this draft when it is still the latest one. Sent immediately before the utterance; without it the server transcribes the final audio normally. |
 | `{"type":"interrupt"}` | Learner barged in; cancel the running turn. |
 | `{"type":"hint","query"}` | Typed word/phrase lookup; text only, outside the conversation. |
-| `{"type":"end","feedback_lang"?:"en"\|"de","save_mistakes"?}` | End the conversation and request feedback. Invalid values use the server default. `save_mistakes` is opt-in and defaults to `false`. |
+| `{"type":"end","feedback_lang"?:"en"\|"de","save_mistakes"?,"save_history"?}` | End the conversation and request feedback. Invalid values use the server default. `save_mistakes` is opt-in and defaults to `false`. `save_history` is strict: only the JSON boolean `true` opts into text-only local session history; it defaults to `false`. |
 | `{"type":"exam_next"}` | In exam mode: finish or advance the current part. Outside exam mode it returns `error`. |
 | `{"type":"ping"}` | Keepalive → `pong`. |
 
@@ -36,6 +36,7 @@ Version 0.1. Text frames are JSON; binary frames are audio. Any change here must
 | `{"type":"voice","id","label","fallback":true,"reason":"tts_unavailable"}` | Kokoro failed this turn; Piper is speaking. A later successful primary call sends `fallback:false`. |
 | `{"type":"exam_score","criteria":[{"key","label","band","band_label","reason","evidence"}],"overall_band","overall_label","error_density","grammar_errors":[...],"note"}` | Exam-only transcript estimate after `feedback`. Bands 1–4; evidence is a verbatim learner quote or `null`; `error_density` is per 100 learner words (1 decimal) and `grammar_errors` are verified verbatim snippets. Errors: `{"type":"exam_score","error"}`. |
 | `{"type":"mistakes_saved","count","error"?:"failed"}` | Optional feedback follow-up when the learner opted in. `count` is the number of category rows stored; an error does not affect the feedback. |
+| `{"type":"history_saved","id"?,"error"?:"failed"}` | Optional feedback follow-up when the learner opted in to local session history. `id` is the saved session ID; `id:null` plus `error:"failed"` means storage failed without changing the feedback. No learner text or feedback text is included. |
 | `{"type":"hint","query","markdown"}` or `{"type":"hint","query","error":"too_long"\|"thermal"\|"failed","temp_c"?}` | Hint answer or short error. No `turn`; never affects turn state, history or feedback. |
 | `{"type":"error","message","turn"?}` | Error. |
 | `{"type":"pong"}` | Reply to ping. |
@@ -50,4 +51,9 @@ Both sides start at 0 after `session`. Each utterance binary from the client inc
 - `GET /api/exams` → `[{"key","title","note"}]` from the exam presets; `[]` if the exam file cannot be loaded.
 - `GET /api/mistakes` → `{"enabled": bool, "sessions": n, "categories": [{"key","label","count"}]}`. The summary covers the last 90 days; a missing database reads as zeros and is not created.
 - `DELETE /api/mistakes` → `{"cleared": true}`; returns 404 when the log is disabled.
+- `GET /api/history?limit=50&offset=0` → `{"enabled": bool, "sessions": [...]}`. List rows contain `id`, `created_at`, `scenario`, `title`, `exam`, `feedback_lang` and `message_count`. Missing data does not create the database.
+- `GET /api/history/{session_id}` → session metadata, feedback Markdown and ordered text messages; returns 404 for missing sessions or disabled history.
+- `DELETE /api/history/{session_id}` → `{"deleted": true}`; returns 404 for missing sessions or disabled history.
+- `DELETE /api/history` → `{"cleared": true}`; returns 404 for disabled history.
+- `GET /history.html` → dedicated local history page. It shows only opted-in text and feedback and uses per-session plus clear-all deletion.
 - `GET /` → browser client.

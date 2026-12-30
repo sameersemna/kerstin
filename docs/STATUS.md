@@ -1,6 +1,6 @@
 # Status
 
-_Last updated: 2026-11-07 (T007 early STT)_
+_Last updated: 2026-12-30 (T023 session history)_
 
 ## Works on the GB10 (T001, 2026-11-04)
 - End-to-end headless: `make smoke` passes. German utterance → whisper.cpp (`:8768`, `language=de`) → Ollama → Piper → WAV over `/ws`.
@@ -35,6 +35,7 @@ T007 early STT (fixed seed 17, `--runs 2`, Kokoro-kerstin, 20 warm turns): witho
 ## Works (verified in a dev sandbox)
 - Unit tests: sentence splitter (abbreviations, ordinals, quotes) and session pipeline with fake STT/LLM/TTS, including barge-in cancel, feedback and early-STT draft/commit paths. `make test` → 303 Python + 45 JS (`node --test`: mic gate, Markdown renderer, exam UI, voice UI, early STT) passed.
 - App starts; `/health`, `/api/scenarios`, `/`, static files served; WebSocket `start` → session + opener text.
+- Session history (T023): opt-in text-only SQLite storage for transcripts and feedback, 180-day pruning, per-session and clear-all deletion, `/api/history` CRUD routes and `/history.html`. `make test` → 315 Python + 55 JS passed; `make lint` passed. A live plain-HTTP smoke returned an enabled empty history, served `/history.html`, and did not create `data/history.sqlite3` on list/detail reads. Lighthouse: Accessibility 100, Agentic Browsing 100.
 
 ## Not yet verified
 - `LocalSTT` (faster-whisper): CTranslate2 PyPI wheels for aarch64 may be CPU-only; CUDA may need a source build. Not on the default path.

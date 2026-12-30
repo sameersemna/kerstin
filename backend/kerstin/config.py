@@ -92,6 +92,11 @@ class Settings(BaseSettings):
     mistake_log_enabled: bool = True  # server allows it; the learner opts in in the UI
     mistake_log_max_days: int = 180
 
+    # --- Session history (opt-in; text and feedback, never audio) ---
+    history_log_path: Path = PROJECT_DIR / "data" / "history.sqlite3"
+    history_log_enabled: bool = True
+    history_log_max_days: int = 180
+
     # --- Frontend ---
     frontend_dir: Path = PROJECT_DIR / "frontend"
 
@@ -100,6 +105,7 @@ class Settings(BaseSettings):
         "prompts_dir",
         "frontend_dir",
         "mistake_log_path",
+        "history_log_path",
         "tls_certfile",
         "tls_keyfile",
         "tls_ca_certfile",

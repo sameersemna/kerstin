@@ -21,6 +21,15 @@ make run            # http://127.0.0.1:8770
 make test           # unit tests, no GPU needed
 ```
 
+## Session history (T023)
+
+Session history is a separate opt-in feature. When enabled before pressing
+“Beenden & Feedback”, Kerstin can store the text transcript and the final
+feedback in `data/history.sqlite3`. It is off by default, records no audio,
+keeps hints outside history, prunes entries after 180 days, and offers
+per-session plus clear-all deletion. Anyone who can reach the server can
+currently access local history until authentication is added with T040.
+
 ## Voice and Kokoro sidecar
 
 Kerstin opens with `kokoro-kerstin` by default. The header voice selector offers

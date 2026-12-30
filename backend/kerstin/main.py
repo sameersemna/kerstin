@@ -15,13 +15,14 @@ import time
 from contextlib import asynccontextmanager
 
 import httpx
-from fastapi import FastAPI, HTTPException, Response, WebSocket, WebSocketDisconnect
+from fastapi import FastAPI, HTTPException, Query, Response, WebSocket, WebSocketDisconnect
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from . import __version__
 from .config import settings
 from .exam import load_presets, make_plan
+from .history import HistoryStore
 from .llm import OllamaLLM
 from .mistakes import MistakeLog, pick_focus
 from .prompts import PromptStore
@@ -134,6 +135,11 @@ async def lifespan(app: FastAPI):
         mistakes=(
             MistakeLog(settings.mistake_log_path, settings.mistake_log_max_days)
             if settings.mistake_log_enabled
+            else None
+        ),
+        history=(
+            HistoryStore(settings.history_log_path, settings.history_log_max_days)
+            if settings.history_log_enabled
             else None
         ),
         thermal=(
@@ -265,6 +271,49 @@ async def clear_mistakes() -> JSONResponse:
     return JSONResponse({"cleared": True})
 
 
+@app.get("/api/history")
+async def history_list(
+    limit: int = Query(50, ge=1, le=100),
+    offset: int = Query(0, ge=0),
+) -> JSONResponse:
+    assert deps is not None
+    if deps.history is None:
+        return JSONResponse({"enabled": False, "sessions": []})
+    data = await deps.history.list_sessions(limit=limit, offset=offset)
+    return JSONResponse({"enabled": True, **data})
+
+
+@app.get("/api/history/{session_id}")
+async def history_detail(session_id: int) -> JSONResponse:
+    assert deps is not None
+    if deps.history is None:
+        raise HTTPException(status_code=404, detail="session history disabled")
+    session = await deps.history.get_session(session_id)
+    if session is None:
+        raise HTTPException(status_code=404, detail="session not found")
+    return JSONResponse(session)
+
+
+@app.delete("/api/history")
+async def clear_history() -> JSONResponse:
+    assert deps is not None
+    if deps.history is None:
+        raise HTTPException(status_code=404, detail="session history disabled")
+    await deps.history.clear()
+    return JSONResponse({"cleared": True})
+
+
+@app.delete("/api/history/{session_id}")
+async def delete_history_session(session_id: int) -> JSONResponse:
+    assert deps is not None
+    if deps.history is None:
+        raise HTTPException(status_code=404, detail="session history disabled")
+    deleted = await deps.history.delete_session(session_id)
+    if not deleted:
+        raise HTTPException(status_code=404, detail="session not found")
+    return JSONResponse({"deleted": True})
+
+
 @app.get("/kerstin-ca.crt")
 async def ca_cert() -> Response:
     """Serve the public local CA so clients can trust it (never a private key)."""
@@ -376,6 +425,7 @@ async def ws_endpoint(ws: WebSocket) -> None:
                 await session.feedback(
                     data.get("feedback_lang"),
                     save_mistakes=data.get("save_mistakes") is True,
+                    save_history=data.get("save_history") is True,
                 )
             elif kind == "ping":
                 await send_json({"type": "pong"})
@@ -392,6 +442,11 @@ async def ws_endpoint(ws: WebSocket) -> None:
 @app.get("/")
 async def index() -> FileResponse:
     return FileResponse(settings.frontend_dir / "index.html")
+
+
+@app.get("/history.html")
+async def history_page() -> FileResponse:
+    return FileResponse(settings.frontend_dir / "history.html")
 
 
 app.mount("/", StaticFiles(directory=settings.frontend_dir), name="frontend")

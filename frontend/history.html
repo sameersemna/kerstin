@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gespeicherter Verlauf · Kerstin</title>
+  <script>
+    try {
+      var savedTheme = localStorage.getItem("kerstin.theme");
+      if (savedTheme === "light" || savedTheme === "dark") {
+        document.documentElement.dataset.theme = savedTheme;
+      }
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="history-page">
+  <a class="skip-link" href="#historyList">Zum Verlauf springen</a>
+  <header class="history-header">
+    <div>
+      <h1>Gespeicherter Verlauf</h1>
+      <p>Nur lokal auf diesem Gerät</p>
+    </div>
+    <a class="history-back" href="/">Zurück zu Kerstin</a>
+  </header>
+
+  <main class="history-main">
+    <section aria-labelledby="historyHeading">
+      <div class="history-toolbar">
+        <h2 id="historyHeading">Gespräche</h2>
+        <button id="clearHistory" type="button" disabled>Alle löschen</button>
+      </div>
+      <p id="historyStatus" class="history-status" role="status" aria-live="polite">Wird geladen …</p>
+      <div id="historyList" class="history-list"></div>
+    </section>
+  </main>
+
+  <script src="theme.js"></script>
+  <script src="markdown.js"></script>
+  <script src="history_ui.js"></script>
+  <script src="history.js"></script>
+</body>
+</html>

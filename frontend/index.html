@@ -41,6 +41,7 @@
       <button id="endBtn" disabled>Beenden &amp; Feedback</button>
       <button id="interruptBtn" disabled>Unterbrechen</button>
       <button id="themeToggle" class="theme-toggle" type="button" aria-pressed="false" title="Design umschalten (Hell/Dunkel)">Design: Hell</button>
+      <a id="historyLink" class="history-link" href="/history.html">Gespeicherter Verlauf</a>
     </div>
   </header>
 
@@ -84,6 +85,15 @@
         <p id="focusToday" class="focus-today" hidden></p>
         <ul id="mistakeSummary"></ul>
         <button id="clearMistakes">Alle löschen</button>
+      </div>
+      <div id="historyBox" class="history-box" hidden>
+        <h2>Lokaler Verlauf</h2>
+        <label class="history-toggle">
+          <input type="checkbox" id="saveHistory" />
+          Gespräch-Verlauf nach Feedback lokal speichern
+        </label>
+        <p id="historyStatus" class="history-status" aria-live="polite" hidden></p>
+        <a class="history-open" href="/history.html">Gespeicherte Gespräche öffnen</a>
       </div>
       <div id="feedback" class="feedback" hidden></div>
       <section id="scoreBox" class="score-box" aria-live="polite" hidden>

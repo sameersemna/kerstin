@@ -23,6 +23,7 @@ from . import score as scoring
 from .audio import pcm16_duration_s, pcm16_rms_dbfs
 from .exam import MODERATION_PREFIX, ExamPart, ExamPlan, is_moderation
 from .feedback_checks import parse_errors
+from .history import HistoryStore
 from .llm import Message, OllamaLLM
 from .mistakes import CATEGORIES, MistakeLog, classify
 from .prompts import PromptStore
@@ -74,6 +75,7 @@ class Deps:
     ollama_max_loaded: int = 2
     hint_temperature: float = 0.2
     mistakes: MistakeLog | None = None
+    history: HistoryStore | None = None
     thermal: ThermalGuard | None = None
     piper: TTS | None = None
     http_client: httpx.AsyncClient | None = None
@@ -389,7 +391,12 @@ class Session:
 
         self._hint_task = asyncio.create_task(self._hint(query))
 
-    async def feedback(self, lang: str | None = None, save_mistakes: bool = False) -> None:
+    async def feedback(
+        self,
+        lang: str | None = None,
+        save_mistakes: bool = False,
+        save_history: bool = False,
+    ) -> None:
         await self.interrupt()
         if self._draft is not None:
             await self._drop_draft(self._draft, "end")
@@ -445,6 +452,37 @@ class Session:
 
         if self.exam is not None:
             await self._score_exam(lang)
+
+        if save_history and self.deps.history is not None:
+            messages = []
+            for message in self.history:
+                if is_moderation(message):
+                    continue
+                role = message.get("role")
+                content = message.get("content")
+                if role in ("user", "assistant") and isinstance(content, str) and content:
+                    messages.append({"role": role, "text": content})
+            scenario = self.deps.prompts.scenario(self.scenario_key)
+            exam_preset = self.exam.preset if self.exam is not None else None
+            try:
+                history_id = await self.deps.history.record(
+                    scenario=self.scenario_key,
+                    title=scenario.title,
+                    exam=exam_preset,
+                    lang=lang,
+                    feedback=markdown,
+                    messages=messages,
+                )
+            except Exception as exc:  # noqa: BLE001 — feedback already sent
+                log.warning("history save failed (%s)", type(exc).__name__)
+                await self.send_json(
+                    {"type": "history_saved", "id": None, "error": "failed"}
+                )
+            else:
+                log.info("history saved (id=%d messages=%d)", history_id, len(messages))
+                await self.send_json(
+                    {"type": "history_saved", "id": history_id}
+                )
 
         if save_mistakes and self.deps.mistakes is not None:
             categories = [classify(error) for error in parse_errors(markdown)]

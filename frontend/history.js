@@ -1,0 +1,198 @@
+// Local-session history page. All dynamic text uses DOM text nodes.
+(function () {
+  "use strict";
+
+  const $ = (id) => document.getElementById(id);
+  const statusEl = $("historyStatus");
+  const listEl = $("historyList");
+  const clearBtn = $("clearHistory");
+  let clearArmed = false;
+  let clearTimer = null;
+  const deleteTimers = new Map();
+
+  function resetClearPrompt() {
+    clearArmed = false;
+    if (clearTimer) clearTimeout(clearTimer);
+    clearTimer = null;
+    clearBtn.textContent = "Alle löschen";
+  }
+
+  function armButton(button, onConfirm) {
+    if (button.dataset.armed === "1") {
+      button.dataset.armed = "0";
+      button.textContent = button.dataset.defaultLabel || "Löschen";
+      const timer = deleteTimers.get(button);
+      if (timer) clearTimeout(timer);
+      deleteTimers.delete(button);
+      onConfirm();
+      return;
+    }
+    button.dataset.armed = "1";
+    button.dataset.defaultLabel = button.textContent;
+    button.textContent = "Wirklich löschen?";
+    const timer = setTimeout(() => {
+      button.dataset.armed = "0";
+      button.textContent = button.dataset.defaultLabel || "Löschen";
+      deleteTimers.delete(button);
+    }, 5000);
+    deleteTimers.set(button, timer);
+  }
+
+  async function clearHistory() {
+    try {
+      const response = await fetch("/api/history", { method: "DELETE" });
+      if (!response.ok) throw new Error("clear failed");
+      await loadHistory();
+    } catch {
+      statusEl.textContent = "Verlauf konnte nicht gelöscht werden.";
+    }
+  }
+
+  clearBtn.onclick = () => {
+    if (!clearArmed) {
+      clearArmed = true;
+      clearBtn.textContent = "Wirklich alles löschen?";
+      clearTimer = setTimeout(resetClearPrompt, 5000);
+      return;
+    }
+    resetClearPrompt();
+    clearHistory();
+  };
+
+  async function deleteSession(id) {
+    try {
+      const response = await fetch(`/api/history/${encodeURIComponent(id)}`, {
+        method: "DELETE",
+      });
+      if (!response.ok) throw new Error("delete failed");
+      await loadHistory();
+    } catch {
+      statusEl.textContent = "Gespräch konnte nicht gelöscht werden.";
+    }
+  }
+
+  async function toggleDetail(card, sessionId, openButton, detailEl) {
+    if (!detailEl.hidden) {
+      detailEl.hidden = true;
+      openButton.textContent = "Ansehen";
+      return;
+    }
+    try {
+      const response = await fetch(`/api/history/${encodeURIComponent(sessionId)}`);
+      if (!response.ok) throw new Error("detail failed");
+      const session = await response.json();
+      detailEl.replaceChildren();
+
+      const transcript = document.createElement("div");
+      transcript.className = "history-messages";
+      for (const message of window.HistoryUI.sortMessages(session.messages)) {
+        const bubble = document.createElement("div");
+        bubble.className =
+          message.role === "user"
+            ? "history-message history-message-user"
+            : "history-message history-message-her";
+        const who = document.createElement("span");
+        who.className = "history-message-who";
+        who.textContent = window.HistoryUI.roleLabel(message.role);
+        const text = document.createElement("span");
+        text.className = "history-message-text";
+        text.textContent = message.text || "";
+        bubble.append(who, text);
+        transcript.appendChild(bubble);
+      }
+      detailEl.appendChild(transcript);
+
+      const feedback = document.createElement("section");
+      feedback.className = "history-feedback";
+      const heading = document.createElement("h4");
+      heading.textContent = "Feedback";
+      feedback.appendChild(heading);
+      if (window.renderMarkdown) {
+        feedback.appendChild(window.renderMarkdown(session.feedback || ""));
+      } else {
+        const text = document.createElement("p");
+        text.textContent = session.feedback || "";
+        feedback.appendChild(text);
+      }
+      detailEl.appendChild(feedback);
+      detailEl.hidden = false;
+      openButton.textContent = "Schließen";
+    } catch {
+      detailEl.hidden = false;
+      detailEl.replaceChildren();
+      const error = document.createElement("p");
+      error.className = "history-error";
+      error.textContent = "Gespräch konnte nicht geladen werden.";
+      detailEl.appendChild(error);
+    }
+  }
+
+  function renderSession(session) {
+    const card = document.createElement("article");
+    card.className = "history-card";
+
+    const head = document.createElement("div");
+    head.className = "history-card-head";
+    const title = document.createElement("h3");
+    title.textContent = session.title || "Gespräch";
+    const meta = document.createElement("p");
+    meta.className = "history-meta";
+    const dateText = window.HistoryUI.formatSessionDate(session.created_at);
+    const examText = session.exam ? ` · Prüfung: ${session.exam}` : "";
+    meta.textContent =
+      `${dateText}${examText} · ${session.message_count} Nachrichten`;
+
+    const actions = document.createElement("div");
+    actions.className = "history-card-actions";
+    const openButton = document.createElement("button");
+    openButton.type = "button";
+    openButton.textContent = "Ansehen";
+    const deleteButton = document.createElement("button");
+    deleteButton.type = "button";
+    deleteButton.textContent = "Löschen";
+
+    actions.append(openButton, deleteButton);
+    head.append(title, meta, actions);
+
+    const detail = document.createElement("div");
+    detail.className = "history-detail";
+    detail.hidden = true;
+
+    openButton.onclick = () =>
+      toggleDetail(card, session.id, openButton, detail);
+    deleteButton.onclick = () =>
+      armButton(deleteButton, () => deleteSession(session.id));
+
+    card.append(head, detail);
+    return card;
+  }
+
+  async function loadHistory() {
+    try {
+      const response = await fetch("/api/history?limit=100&offset=0");
+      if (!response.ok) throw new Error("history list failed");
+      const data = await response.json();
+      if (!data.enabled) {
+        statusEl.textContent =
+          "Verlauf ist deaktiviert. Aktivieren in der Hauptansicht.";
+        clearBtn.disabled = true;
+        listEl.replaceChildren();
+        return;
+      }
+      const sessions = Array.isArray(data.sessions) ? data.sessions : [];
+      clearBtn.disabled = sessions.length === 0;
+      statusEl.textContent =
+        sessions.length === 0
+          ? "Noch keine gespeicherten Gespräche."
+          : `${sessions.length} gespeicherte Gespräch${sessions.length === 1 ? "" : "e"}.`;
+      listEl.replaceChildren(...sessions.map(renderSession));
+      resetClearPrompt();
+    } catch {
+      statusEl.textContent = "Verlauf konnte nicht geladen werden.";
+      clearBtn.disabled = true;
+      listEl.replaceChildren();
+    }
+  }
+
+  loadHistory();
+})();
