@@ -61,6 +61,7 @@ T007 early STT (fixed seed 17, `--runs 2`, Kokoro-kerstin, 20 warm turns): witho
 - UI automation (T046 follow-up): `make ui-a11y` audits seven critical pages at 320 px and requires accessibility 100; the temporary server uses no GPU work.
 - Final audit (T047): acceptance matrix complete. 337 Python tests + 55 JavaScript tests pass, lint/licenses/cloud config/cost pass, and `make check` reports Ollama/STT/Piper/vendor/TLS/GPU green. External operator, live-cloud, live-voice and assistive-technology checks remain.
 - Second final audit (T050): acceptance matrix complete. 342 Python tests + 57 JavaScript tests pass, lint/licenses/cloud config/cost/proxy/UI automation pass, and `make check` remains green. External operator/legal/live-cloud/live-voice/assistive checks remain.
+- Third final audit (T050 follow-up): executable matrix passes 350 Python +57 JavaScript tests, lint, licenses, cloud config/cost, proxy smoke, seven Lighthouse pages, 40 Playwright/axe tests and local environment checks. Operator/legal, live-cloud/billing, real microphone/GPU/assistive and remote-metrics decisions remain external.
 
 ## Not yet verified
 - `LocalSTT` (faster-whisper): CTranslate2 PyPI wheels for aarch64 may be CPU-only; CUDA may need a source build. Not on the default path.
