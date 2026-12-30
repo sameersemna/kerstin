@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- T050 second final audit: complete 20-cycle executable acceptance matrix and
+  external-only gate summary.
 - T049 hardening: added security headers, no-store sensitive routes and
   focused observability/auth tests.
 - T046 automation: added `make ui-a11y` 320 px Lighthouse matrix for seven pages.
