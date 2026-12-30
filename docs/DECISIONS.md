@@ -104,3 +104,11 @@ After an exam, `exam_score` gives an estimate for four independent criteria (Auf
 - **Consequences:** The operator configures access tokens and a session secret in environment variables. Login and logout use POST; browser access tokens are never persisted in `localStorage`. Session and quota state reset on process restart. T040 protects WebSockets and user data APIs but leaves `/health` public. Persistent users, MFA, role authorization and OIDC remain out of scope.
 - **Status:** Accepted.
 - **Date:** 2026-12-30.
+
+## D027 · 2026-12-30 · Accepted — T041 adds disclosure and operator placeholders
+
+- **Context:** Kerstin sends learner text to local STT/LLM/TTS services, keeps session text in memory and optionally writes text-only history/grammar categories. Public release also requires a clear disclosure that Kerstin is AI-generated and a German operator information notice.
+- **Decision:** Add privacy, Impressum and AI-disclosure documents plus visible UI notices. Keep the UI and docs accurate to implementation. Do not invent controller/operator identity or claim legal certification. Replace Impressum placeholders before any public deployment.
+- **Consequences:** The repository can explain data flows and transparency obligations, but external operator data and qualified local legal review remain required. Public deployment stays gated by T041/T043 and the T040 auth decision.
+- **Status:** Accepted with external operator-review gate.
+- **Date:** 2026-12-30.

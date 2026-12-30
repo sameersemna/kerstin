@@ -37,6 +37,7 @@ T007 early STT (fixed seed 17, `--runs 2`, Kokoro-kerstin, 20 warm turns): witho
 - App starts; `/health`, `/api/scenarios`, `/`, static files served; WebSocket `start` → session + opener text.
 - Session history (T023): opt-in text-only SQLite storage for transcripts and feedback, 180-day pruning, per-session and clear-all deletion, `/api/history` CRUD routes and `/history.html`. `make test` → 315 Python + 55 JS passed; `make lint` passed. A live plain-HTTP smoke returned an enabled empty history, served `/history.html`, and did not create `data/history.sqlite3` on list/detail reads. Lighthouse: Accessibility 100, Agentic Browsing 100.
 - Authentication (T040): opt-in configured access-token allowlist, signed HttpOnly/SameSite session cookies, login/logout/me APIs, protected HTTP and WebSocket routes, and in-memory per-user/global concurrency plus HTTP minute limits. Auth is disabled by default. `make test` → 330 Python + 55 JS passed; `make lint` passed. Live smoke verified public `/health`, 303 unauthenticated root, 401 protected scenarios, login, authenticated scenarios and logout.
+- Privacy/AI disclosure (T041): privacy, Impressum and AI-disclosure documents plus public static pages and visible footer notices. The no-audio-default and opt-in history claims match the implementation. Operator identity and qualified legal review remain external publication gates.
 
 ## Not yet verified
 - `LocalSTT` (faster-whisper): CTranslate2 PyPI wheels for aarch64 may be CPU-only; CUDA may need a source build. Not on the default path.

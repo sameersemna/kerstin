@@ -123,5 +123,8 @@ All settings are `KERSTIN_*` environment variables (see `.env.example`, defined 
 | `docs/WORKFLOW.md` | Lead ↔ worker loop, task format, review |
 | `docs/STATUS.md` | What works, what is unverified |
 | `docs/DECISIONS.md` | Decision log |
+| `docs/PRIVACY.md` | Data and retention notice |
+| `docs/IMPRESSUM.md` | German operator-information template with placeholders |
+| `docs/AI_DISCLOSURE.md` | Visible AI-system disclosure |
 | `docs/LICENSES.md` | Component licenses (matters if Kerstin goes public) |
 | `docs/tasks/` | Task specs for Kilo Code |

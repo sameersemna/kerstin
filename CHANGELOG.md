@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- T041 privacy: added privacy, Impressum and AI-disclosure documents plus
+  public static pages and visible footer notices.
 - T040 limits: added in-memory per-user/global WebSocket concurrency and
   one-minute HTTP request limits with 1013/429 responses.
 - T040 auth (cycle 2): added signed HttpOnly session cookies, login/logout/me

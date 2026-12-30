@@ -6,6 +6,13 @@ _Last updated: 2026-12-30 (T040 cycle 1)_
 
 - [x] Implement T040 in-memory limit behavior.
 - [x] Complete T040 login/logout and protected-route integration.
+
+## T041 follow-up
+
+- [ ] Replace all Impressum placeholders with the real operator identity.
+- [ ] Complete qualified German privacy/Impressum review before public launch.
+- [ ] Confirm the configured STT/LLM/TTS hosts and their retention policies.
+- [ ] Validate visible EU AI Act disclosure against the final public UI.
 - [ ] Add WebSocket 1008/1013 and HTTP 401/429 tests.
 - [ ] Verify login/logout and history/mistake route protection.
 
