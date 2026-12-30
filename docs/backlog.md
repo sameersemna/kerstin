@@ -29,7 +29,7 @@ _Last updated: 2026-12-30 (T047 final audit)_
 ## T044 follow-up
 
 - [x] Bound malformed/oversized WebSocket and login inputs.
-- [ ] Add a live reverse-proxy/body-size policy test.
+- [x] Add a live reverse-proxy/body-size policy test.
 
 ## T045 follow-up
 

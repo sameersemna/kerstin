@@ -1,4 +1,4 @@
-.PHONY: setup voice vendor certs run test test-js lint check smoke bench persona-eval feedback-eval hint-eval exam-eval score-eval service-install service-uninstall service-status logs logs-tts kokoro-setup kokoro-voices kokoro-run cloud-config cloud-cost licenses
+.PHONY: setup voice vendor certs run test test-js lint check smoke bench persona-eval feedback-eval hint-eval exam-eval score-eval service-install service-uninstall service-status logs logs-tts kokoro-setup kokoro-voices kokoro-run cloud-config cloud-cost licenses proxy-smoke
 
 VENV ?= .venv
 PY := $(VENV)/bin/python
@@ -58,6 +58,9 @@ cloud-cost:       ## estimate cloud GPU cost (CLOUD_COST_ARGS="--gpu-hourly-usd 
 
 licenses:         ## audit public voice/default and Python/vendor license metadata
 	$(PY) scripts/license_audit.py
+
+proxy-smoke:      ## live local nginx proxy health, 413 body and WebSocket upgrade smoke
+	bash scripts/check_reverse_proxy.sh
 
 smoke:            ## run the headless end-to-end test (server must be running)
 	$(PY) scripts/smoke_test.py
