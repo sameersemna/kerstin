@@ -12,11 +12,19 @@ Record an initial upstream recheck and keep unresolved/public-build items explic
 - Piper upstream engine: MIT; installed `piper-tts` package: GPL-3.0-or-later.
 - espeak-ng: GPL-3.0.
 - Kokoro base/Thorsten tags include Apache-2.0.
-- Gemma 4 and exact Qwen3 license fields need upstream card verification.
+- Gemma 4 26B A4B and 31B official cards: Apache-2.0.
+- Qwen3 14B official card: Apache-2.0.
+- Piper Thorsten voice model card: Thorsten dataset CC0.
 
 ## Acceptance criteria
 
-- [ ] `docs/LICENSES.md` records the recheck date.
-- [ ] Public default remains Piper Thorsten.
-- [ ] `make licenses` passes.
-- [ ] Remaining upstream cards are external follow-ups.
+- [x] `docs/LICENSES.md` records the recheck date and official sources.
+- [x] Public default remains Piper Thorsten.
+- [x] `make licenses` passes.
+- [x] GPL source/notice obligations are documented; qualified legal review remains external.
+
+## Worker report
+
+- **How tested:** `make licenses`; 1 focused license audit test; `make test` (342 Python +55 JS); `make lint`.
+- **New dependencies:** None.
+- **Open questions:** Qualified legal review of distributed GPL builds remains external.

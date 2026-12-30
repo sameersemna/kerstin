@@ -26,3 +26,5 @@ def test_license_audit_public_default_is_clear():
     assert audit["voice_audit"]["public_default"] == "piper-thorsten"
     assert "kokoro-kerstin" not in audit["voice_audit"]["catalog"]
     assert "kokoro-victoria" not in audit["voice_audit"]["catalog"]
+    assert any("piper-tts" in gate for gate in audit["distribution_gates"])
+    assert any("espeak-ng" in gate for gate in audit["distribution_gates"])

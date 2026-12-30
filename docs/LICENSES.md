@@ -21,15 +21,38 @@ Public sources checked:
 
 Items still requiring upstream/release verification:
 
-- exact Gemma 4 model license card,
-- exact Qwen3 14B model license field,
-- Piper voice card provenance/redistribution terms,
 - Kokoro training/source lineage for synthetic voice variants,
-- GPL source/notice obligations for bundled Piper/espeak-ng.
+- qualified legal review of GPL distribution mechanics and release packaging.
 
 Kerstin may become a public, paid service. T043 verified the public
 default/catalog on 2026-12-30; upstream model/voice cards should still be
 rechecked before a new public build. This table is not legal advice.
+
+### 2026-12-30 upstream source recheck
+
+- Gemma 4 26B A4B: Apache-2.0 at `google/gemma-4-26B-A4B-it` and `google/gemma-4-26B-A4B`.
+- Gemma 4 31B: Apache-2.0 at `google/gemma-4-31B-it`.
+- Qwen3 14B: Apache-2.0 at `https://huggingface.co/Qwen/Qwen3-14B`.
+- Kokoro-82M: Apache-2.0 at `https://huggingface.co/hexgrad/Kokoro-82M`.
+- Kokoro Thorsten: Apache-2.0 plus Thorsten-Voice CC0 dataset at `https://huggingface.co/Thorsten-Voice/Kokoro`.
+- Piper Thorsten medium: voice model card records Thorsten dataset CC0 at `https://huggingface.co/rhasspy/piper-voices/blob/main/de/de_DE/thorsten/medium/MODEL_CARD`.
+- Piper upstream: MIT at `https://github.com/rhasspy/piper/blob/master/LICENSE.md`; installed `piper-tts` metadata is GPL-3.0-or-later.
+- espeak-ng: GPL-3.0 at `https://github.com/espeak-ng/espeak-ng/blob/master/COPYING`.
+
+### GPL distribution checklist
+
+For a hosted-only deployment, receiving GPL notice/source obligations as a
+distribution obligation does not replace local runtime and package review.
+Before distributing or publishing a container/app bundle containing
+`piper-tts` or espeak-ng:
+
+- preserve each GPL license and applicable source provenance,
+- include the corresponding source offer or written offer for the exact
+  distributed binary/package version,
+- preserve upstream copyright and modification notices,
+- verify that relinked/repackaged dependencies and container layers expose the
+  correct source and license files,
+- record the chosen distribution mechanism in the public-build release checklist.
 
 | Component | Role | License (as understood) | Commercial OK? | Notes |
 |---|---|---|---|---|
@@ -38,12 +61,12 @@ rechecked before a new public build. This table is not legal advice.
 | faster-whisper / CTranslate2 | STT (optional) | MIT | ✅ | |
 | Qwen3 (Ollama) | LLM | Apache 2.0 | ✅ | default |
 | Mistral Small 3.x | LLM alt | Apache 2.0 | ✅ | |
-| Gemma 4 (`gemma4:26b`) | LLM (default, D015) | Apache 2.0 (per Ollama model card) | ✅ (verify upstream) | earlier Gemma 3 used the Gemma Terms of Use — confirm Gemma 4 is plain Apache 2.0 before going public |
-| Gemma 4 31B (`gemma4:31b`) | LLM (feedback eval only) | Apache 2.0 (per Ollama model card) | ✅ (verify upstream) | 19 GB dense; eval only, verify license upstream in T043 |
-| Qwen3 14B | LLM alt | Apache 2.0 | ✅ | previous default (D009) |
+| Gemma 4 (`gemma4:26b`) | LLM (default, D015) | Apache 2.0 (official upstream card) | ✅ | 26B A4B official card confirmed 2026-12-30 |
+| Gemma 4 31B (`gemma4:31b`) | LLM (feedback eval only) | Apache 2.0 (official upstream card) | ✅ | 31B official card confirmed 2026-12-30 |
+| Qwen3 14B | LLM alt | Apache 2.0 (official upstream card) | ✅ | official card confirmed 2026-12-30 |
 | Ollama | LLM runtime | MIT | ✅ | |
 | piper-tts (piper1-gpl) | TTS engine | GPL-3.0 | ⚠️ | OK for a hosted service; distribution of a bundled app has GPL obligations. Original rhasspy/piper was MIT. |
-| Piper voices `de_DE-thorsten-medium` (default), `-high` | TTS voice | Thorsten dataset CC0 (check voice card) | ✅ (verify) | |
+| Piper voices `de_DE-thorsten-medium` (default), `-high` | TTS voice | Thorsten dataset CC0 (upstream model card) | ✅ | confirmed 2026-12-30 |
 | Kokoro-82M base weights (`hexgrad/Kokoro-82M`) | TTS model | Apache-2.0 | ✅ (verify) | base of all Kokoro voices; check hexgrad's training-data statement (it mentions synthetic audio) in T043 |
 | kokoro (semidark fork) | TTS engine | Apache-2.0 | ✅ | pinned `b96fef95e6a746495f92443fac7c688f90fc57fc`; fork of hexgrad/kokoro for German |
 | misaki (semidark fork) | G2P | Apache-2.0 | ✅ | pinned `6d252a2e02f3b030f22f56686f1a73786c16ffc8`; uses espeak-ng |
