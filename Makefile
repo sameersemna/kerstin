@@ -1,4 +1,4 @@
-.PHONY: setup voice vendor certs run test test-js lint check smoke bench persona-eval feedback-eval hint-eval exam-eval score-eval service-install service-uninstall service-status logs logs-tts kokoro-setup kokoro-voices kokoro-run cloud-config cloud-cost licenses proxy-smoke benchmark-report
+.PHONY: setup voice vendor certs run test test-js lint check smoke bench persona-eval feedback-eval hint-eval exam-eval score-eval service-install service-uninstall service-status logs logs-tts kokoro-setup kokoro-voices kokoro-run cloud-config cloud-cost licenses proxy-smoke benchmark-report ui-a11y
 
 VENV ?= .venv
 PY := $(VENV)/bin/python
@@ -71,6 +71,9 @@ bench:            ## latency baseline (server must be running)
 
 benchmark-report: ## summarize latency_bench --json-out JSON
 	$(PY) scripts/benchmark_report.py $(BENCHMARK_REPORT_ARGS)
+
+ui-a11y:          ## run 320px Lighthouse accessibility smoke on 7 local pages
+	bash scripts/ui_a11y_smoke.sh
 
 persona-eval:     ## scripted text-only persona eval (30 turns; needs Ollama)
 	$(PY) scripts/persona_eval.py $(EVAL_ARGS)

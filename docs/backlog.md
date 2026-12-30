@@ -40,7 +40,7 @@ _Last updated: 2026-12-30 (T047 final audit)_
 ## T046 follow-up
 
 - [ ] Run real assistive-technology and live microphone/GPU state checks.
-- [ ] Re-run Lighthouse after future UI changes.
+- [x] Re-run Lighthouse after future UI changes via `make ui-a11y`.
 
 ## T023 follow-up
 

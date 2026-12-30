@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- T046 automation: added `make ui-a11y` 320 px Lighthouse matrix for seven pages.
+- T046 automation: added 320 px Lighthouse smoke matrix for seven local UI pages.
 - T045 dashboard: added a local no-telemetry observability page.
 - T043 recheck: recorded upstream license-card findings and unresolved release gates.
 - T042 benchmark: added JSON latency output and a local p50/p90/max report.
