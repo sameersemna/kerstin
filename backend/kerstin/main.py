@@ -12,6 +12,7 @@ import mimetypes
 import random
 import struct
 import time
+import uuid
 from contextlib import asynccontextmanager
 
 import httpx
@@ -35,6 +36,7 @@ from .exam import load_presets, make_plan
 from .history import HistoryStore
 from .llm import OllamaLLM
 from .mistakes import MistakeLog, pick_focus
+from .observability import Observability
 from .prompts import PromptStore
 from .session import DRAFT_MAGIC, Deps, Session
 from .stt import make_stt
@@ -51,6 +53,7 @@ log = logging.getLogger("kerstin")
 deps: Deps | None = None
 auth_manager: AuthManager | None = None
 limit_guard: LimitGuard | None = None
+observability = Observability()
 _voice_health_cache: tuple[float, dict | None] = (0.0, None)
 VOICE_HEALTH_TTL_S = 10.0
 MAX_WS_TEXT_BYTES = 64 * 1024
@@ -115,10 +118,12 @@ async def require_http_auth(request: Request) -> str:
     cookie = request.cookies.get(auth_manager.cookie_name)
     username = auth_manager.verify_session_cookie(cookie)
     if username is None:
+        observability.record("auth_401")
         raise HTTPException(status_code=401, detail="authentication required")
     if limit_guard is not None:
         allowed = await limit_guard.http_allowed(username)
         if not allowed:
+            observability.record("auth_429")
             raise HTTPException(
                 status_code=429,
                 detail="rate limit exceeded",
@@ -131,6 +136,7 @@ async def require_http_auth(request: Request) -> str:
 async def lifespan(app: FastAPI):
     global deps, auth_manager, limit_guard, _voice_health_cache
     _voice_health_cache = (0.0, None)
+    observability.reset()
     cookie_secure = (
         settings.auth_cookie_secure
         if settings.auth_cookie_secure is not None
@@ -193,6 +199,7 @@ async def lifespan(app: FastAPI):
             if settings.history_log_enabled
             else None
         ),
+        observability=observability,
         thermal=(
             ThermalGuard(settings.thermal_hot_c, settings.thermal_resume_c)
             if settings.thermal_guard
@@ -215,6 +222,31 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title="Kerstin", version=__version__, lifespan=lifespan)
 
 
+@app.middleware("http")
+async def observability_middleware(request: Request, call_next):
+    incoming = request.headers.get("X-Request-ID")
+    request_id = (
+        incoming
+        if incoming and len(incoming) <= 128
+        else uuid.uuid4().hex
+    )
+    started = time.perf_counter()
+    response = await call_next(request)
+    elapsed_ms = int((time.perf_counter() - started) * 1000)
+    observability.record_http(request.method, response.status_code)
+    response.headers["X-Request-ID"] = request_id
+    response.headers["X-Process-Time"] = f"{elapsed_ms / 1000:.3f}"
+    log.info(
+        "http request_id=%s method=%s path=%s status=%d ms=%d",
+        request_id,
+        request.method,
+        request.url.path,
+        response.status_code,
+        elapsed_ms,
+    )
+    return response
+
+
 @app.post("/api/auth/login")
 async def auth_login(payload: LoginRequest) -> JSONResponse:
     if auth_manager is None or not auth_manager.enabled:
@@ -223,7 +255,9 @@ async def auth_login(payload: LoginRequest) -> JSONResponse:
             status_code=400,
         )
     if not auth_manager.authenticate(payload.username, payload.token):
+        observability.record("auth_login_failed")
         raise HTTPException(status_code=401, detail="invalid credentials")
+    observability.record("auth_login_success")
     response = JSONResponse(
         {"authenticated": True, "enabled": True, "username": payload.username}
     )
@@ -235,6 +269,7 @@ async def auth_login(payload: LoginRequest) -> JSONResponse:
 async def auth_logout() -> JSONResponse:
     if auth_manager is None or not auth_manager.enabled:
         return JSONResponse({"authenticated": False, "enabled": False})
+    observability.record("auth_logout")
     response = JSONResponse({"authenticated": False, "enabled": True})
     auth_manager.clear_login_cookie(response)
     return response
@@ -295,6 +330,7 @@ async def health() -> JSONResponse:
                 (settings.frontend_dir / "vendor" / name).is_file()
                 for name in FRONTEND_VENDOR_FILES
             ),
+            "observability": observability.snapshot(),
         }
     )
 
@@ -458,6 +494,7 @@ async def ws_endpoint(ws: WebSocket) -> None:
             await ws.close(code=1013)
             return
         slot_acquired = True
+        observability.session_started()
     await ws.accept()
     session: Session | None = None
 
@@ -489,6 +526,7 @@ async def ws_endpoint(ws: WebSocket) -> None:
                     draft_id = struct.unpack("<I", frame[4:8])[0]
                     await session.handle_draft(draft_id, frame[8:])
                 else:
+                    observability.record("turns")
                     await session.handle_audio(frame)
                 continue
 
@@ -591,6 +629,7 @@ async def ws_endpoint(ws: WebSocket) -> None:
         if session:
             await session.close()
         if slot_acquired and limit_guard is not None:
+            observability.session_closed()
             await limit_guard.release_session(limit_user)
 
 

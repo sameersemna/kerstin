@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- T045 observability: added in-memory health counters, request IDs and
+  process-time headers with no external telemetry.
 - T044 hardening: bounded 64 KiB WebSocket text and 10 MiB binary frames,
   strict login field lengths and malformed/non-object JSON handling.
 - T043 license: made Piper Thorsten the public default, removed unresolved

@@ -41,6 +41,7 @@ T007 early STT (fixed seed 17, `--runs 2`, Kokoro-kerstin, 20 warm turns): witho
 - Cloud deployment (T042): vendor-neutral Docker/Docker-Compose scaffold, NVIDIA GPU reservation, app/Ollama healthchecks, persistent volumes and dependency-free cost CLI. `make cloud-config` validates Compose and `make cloud-cost` emits a vendor-neutral estimate. No live provider, credentials or spend is required for this stage.
 - License audit (T043): Piper Thorsten is the public default; Kokoro Thorsten and Piper Thorsten are the only production voices. Kokoro Kerstin, Victoria and Coqui XTTS are outside the public catalog. `make licenses` passes; package/vendor metadata is recorded in `docs/LICENSES.md`.
 - Security hardening (T044): WebSocket text frames are capped at 64 KiB, binary audio frames at 10 MiB, malformed/non-object JSON gets a JSON error, and login username/token fields are strictly typed and length-bounded. Full suite/lint pass.
+- Observability (T045): `/health` includes process-local uptime/active-session/counter snapshots, HTTP responses include request ID/process time, and middleware logs no query text or transcript content. No external exporter or telemetry is added.
 
 ## Not yet verified
 - `LocalSTT` (faster-whisper): CTranslate2 PyPI wheels for aarch64 may be CPU-only; CUDA may need a source build. Not on the default path.

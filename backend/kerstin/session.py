@@ -26,6 +26,7 @@ from .feedback_checks import parse_errors
 from .history import HistoryStore
 from .llm import Message, OllamaLLM
 from .mistakes import CATEGORIES, MistakeLog, classify
+from .observability import Observability
 from .prompts import PromptStore
 from .stt import STT
 from .stt_filter import clean_transcript, is_echo
@@ -76,6 +77,7 @@ class Deps:
     hint_temperature: float = 0.2
     mistakes: MistakeLog | None = None
     history: HistoryStore | None = None
+    observability: Observability | None = None
     thermal: ThermalGuard | None = None
     piper: TTS | None = None
     http_client: httpx.AsyncClient | None = None
@@ -475,11 +477,15 @@ class Session:
                 )
             except Exception as exc:  # noqa: BLE001 — feedback already sent
                 log.warning("history save failed (%s)", type(exc).__name__)
+                if self.deps.observability is not None:
+                    self.deps.observability.record("history_failed")
                 await self.send_json(
                     {"type": "history_saved", "id": None, "error": "failed"}
                 )
             else:
                 log.info("history saved (id=%d messages=%d)", history_id, len(messages))
+                if self.deps.observability is not None:
+                    self.deps.observability.record("history_saved")
                 await self.send_json(
                     {"type": "history_saved", "id": history_id}
                 )
@@ -771,6 +777,8 @@ class Session:
         return await self.deps.thermal.check()
 
     async def _send_thermal(self, status: ThermalStatus, turn_id: int | None = None) -> None:
+        if self.deps.observability is not None:
+            self.deps.observability.record("thermal_hot")
         message = {"type": "thermal", "state": status.state, "temp_c": status.temp_c}
         if turn_id is not None:
             message["turn"] = turn_id

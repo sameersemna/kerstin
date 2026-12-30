@@ -1,6 +1,6 @@
 # Improvement backlog
 
-_Last updated: 2026-12-30 (T043 cycle 6)_
+_Last updated: 2026-12-30 (T045 observability cycle 8)_
 
 ## T040 follow-up
 
@@ -30,6 +30,11 @@ _Last updated: 2026-12-30 (T043 cycle 6)_
 
 - [x] Bound malformed/oversized WebSocket and login inputs.
 - [ ] Add a live reverse-proxy/body-size policy test.
+
+## T045 follow-up
+
+- [ ] Add persistent/remote metrics export only if explicitly approved.
+- [ ] Add dashboard panels for HTTP, auth and WebSocket counters.
 
 ## T023 follow-up
 

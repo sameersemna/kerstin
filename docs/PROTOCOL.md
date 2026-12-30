@@ -45,12 +45,13 @@ Version 0.1. Text frames are JSON; binary frames are audio. Any change here must
 Both sides start at 0 after `session`. Each utterance binary from the client increments the turn on both sides (the server increments even if the utterance is too short and ignored, to stay in sync). Draft frames and commits never increment the turn. In exam mode, server-initiated Kerstin turns (her talk, part openers and follow-up) also increment the server turn id.
 
 ## HTTP
+- Every HTTP response adds `X-Request-ID` and `X-Process-Time`. The process-time header is a decimal seconds value; request IDs are never sourced from logs or query strings.
 - `POST /api/auth/login` → `{"authenticated": true, "enabled": true, "username": "<name>"}` with a signed HttpOnly session cookie; invalid credentials return 401.
 - `POST /api/auth/logout` → `{"authenticated": false, "enabled": true}` and clears the session cookie.
 - `GET /api/auth/me` → auth state and username when authenticated.
 - When `KERSTIN_AUTH_ENABLED=true`, protected HTTP routes return 401 without a valid cookie; protected WebSockets close with 1008.
 - Session overload closes a protected WebSocket with 1013; HTTP overload returns 429.
-- `GET /health` → Ollama reachability, model presence, configured backends, `tts` (`default` and sidecar `kokoro` health/`gpu_resident` or `null`), `gpu_temp_c` (number or null) and `thermal` (`ok|hot|unknown|disabled`).
+- `GET /health` → Ollama reachability, model presence, configured backends, `tts` (`default` and sidecar `kokoro` health/`gpu_resident` or `null`), `gpu_temp_c` (number or null), `thermal` (`ok|hot|unknown|disabled`) and `observability` (`uptime_s`, `active_sessions`, counters).
 - `GET /api/voices` → `{"default": "<id>", "voices": [{"id","label","available"}]}`. Kokoro availability uses a ≤10 s cached sidecar `/health`; Piper is always available.
 - `GET /api/scenarios` → `[{"key","title"}]`.
 - `GET /api/exams` → `[{"key","title","note"}]` from the exam presets; `[]` if the exam file cannot be loaded.

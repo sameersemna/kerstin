@@ -157,3 +157,16 @@ After an exam, `exam_score` gives an estimate for four independent criteria (Auf
   at the cost of a fixed conservative transport limit.
 - **Status:** Accepted.
 - **Date:** 2026-12-30.
+
+## D031 · 2026-12-30 · Accepted — In-memory observability only
+
+- **Context:** Operators need basic health and failure visibility, but Kerstin
+  promises no telemetry and keeps transcripts private.
+- **Decision:** Add dependency-free in-memory counters, request IDs and process
+  timing. Expose a snapshot on `/health`; log method/path/status/request ID
+  and duration without query strings or WebSocket text.
+- **Consequences:** Metrics reset on process restart and are not remotely
+  exported. Operators can monitor active sessions and broad HTTP/auth/turn
+  counters without a third-party service.
+- **Status:** Accepted.
+- **Date:** 2026-12-30.
