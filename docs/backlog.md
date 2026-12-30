@@ -13,6 +13,12 @@ _Last updated: 2026-12-30 (T040 cycle 1)_
 - [ ] Complete qualified German privacy/Impressum review before public launch.
 - [ ] Confirm the configured STT/LLM/TTS hosts and their retention policies.
 - [ ] Validate visible EU AI Act disclosure against the final public UI.
+
+## T042 follow-up
+
+- [ ] Run a live single-node cloud deployment with provider credentials.
+- [ ] Benchmark real GPU/STT/LLM/TTS cost and latency.
+- [ ] Add a provider-specific DNS/TLS/secrets checklist after provider choice.
 - [ ] Add WebSocket 1008/1013 and HTTP 401/429 tests.
 - [ ] Verify login/logout and history/mistake route protection.
 

@@ -112,3 +112,19 @@ After an exam, `exam_score` gives an estimate for four independent criteria (Auf
 - **Consequences:** The repository can explain data flows and transparency obligations, but external operator data and qualified local legal review remain required. Public deployment stays gated by T041/T043 and the T040 auth decision.
 - **Status:** Accepted with external operator-review gate.
 - **Date:** 2026-12-30.
+
+## D028 · 2026-12-30 · Accepted — T042 uses vendor-neutral single-node container deployment
+
+- **Context:** Kerstin should be deployable outside the local GB10 without
+  coupling to one cloud vendor or requiring live provider credentials.
+- **Decision:** Use Docker Compose for one GPU VM node: the app container,
+  Ollama container with NVIDIA GPU reservation and persistent volumes.
+  External STT is an operator-configured HTTP service; the app uses Piper unless
+  a separately reviewed TTS sidecar is configured. Add a local cost formula
+  without asserting provider pricing.
+- **Consequences:** The repository gains a container scaffold and cost CLI, but
+  live cloud provisioning, DNS/TLS, DNS certificates and model benchmark data
+  remain external. Cloud deployment must preserve auth, no-audio default,
+  data-volume deletion and shared/GPU thermal constraints.
+- **Status:** Accepted.
+- **Date:** 2026-12-30.

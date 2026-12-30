@@ -1,4 +1,4 @@
-.PHONY: setup voice vendor certs run test test-js lint check smoke bench persona-eval feedback-eval hint-eval exam-eval score-eval service-install service-uninstall service-status logs logs-tts kokoro-setup kokoro-voices kokoro-run
+.PHONY: setup voice vendor certs run test test-js lint check smoke bench persona-eval feedback-eval hint-eval exam-eval score-eval service-install service-uninstall service-status logs logs-tts kokoro-setup kokoro-voices kokoro-run cloud-config cloud-cost
 
 VENV ?= .venv
 PY := $(VENV)/bin/python
@@ -10,6 +10,7 @@ HINT_ARGS ?=
 EXAM_ARGS ?=
 SCORE_ARGS ?=
 SERVICE_ARGS ?=
+CLOUD_COST_ARGS ?=
 KOKORO_DEVICE ?= cpu
 KOKORO_THREADS ?= 4
 
@@ -44,6 +45,16 @@ lint:
 
 check:            ## check Ollama, STT server, voice file, GPU temperature
 	bash scripts/check_env.sh
+
+cloud-config:     ## validate the vendor-neutral Docker Compose cloud scaffold
+	@if command -v docker >/dev/null 2>&1 && docker compose version >/dev/null 2>&1; then \
+		docker compose --env-file deploy/cloud.env.example -f deploy/docker-compose.cloud.yml config >/dev/null && echo "cloud compose config OK"; \
+	else \
+		echo "cloud compose config skipped (Docker Compose unavailable)"; \
+	fi
+
+cloud-cost:       ## estimate cloud GPU cost (CLOUD_COST_ARGS="--gpu-hourly-usd 2.0")
+	$(PY) scripts/cloud_cost.py $(CLOUD_COST_ARGS)
 
 smoke:            ## run the headless end-to-end test (server must be running)
 	$(PY) scripts/smoke_test.py

@@ -1,0 +1,26 @@
+FROM python:3.12-slim
+
+ENV PYTHONUNBUFFERED=1 \
+    KERSTIN_HOST=0.0.0.0 \
+    KERSTIN_PORT=8770 \
+    KERSTIN_TTS_BACKEND=piper
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends bash ca-certificates curl \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+COPY backend/pyproject.toml /app/backend/pyproject.toml
+COPY backend/kerstin /app/backend/kerstin
+COPY frontend /app/frontend
+COPY scripts/get_voice.sh /app/scripts/get_voice.sh
+
+RUN pip install --no-cache-dir --upgrade pip \
+    && pip install --no-cache-dir -e "/app/backend[piper]"
+
+RUN bash /app/scripts/get_voice.sh
+
+EXPOSE 8770
+
+CMD ["python", "-m", "kerstin"]

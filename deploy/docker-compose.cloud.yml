@@ -1,0 +1,60 @@
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.cloud
+    env_file:
+      - ./cloud.env.example
+    environment:
+      KERSTIN_HOST: 0.0.0.0
+      KERSTIN_PORT: 8770
+      KERSTIN_OLLAMA_URL: http://ollama:11434
+      KERSTIN_OLLAMA_MODEL: "${KERSTIN_OLLAMA_MODEL:-gemma4:26b}"
+      KERSTIN_OLLAMA_KEEP_ALIVE: "${KERSTIN_OLLAMA_KEEP_ALIVE:-10m}"
+      KERSTIN_STT_BACKEND: "${KERSTIN_STT_BACKEND:-http}"
+      KERSTIN_STT_URL: "${KERSTIN_STT_URL:-http://stt:8000}"
+      KERSTIN_STT_LANGUAGE: "${KERSTIN_STT_LANGUAGE:-de}"
+      KERSTIN_TTS_BACKEND: piper
+      KERSTIN_AUTH_ENABLED: "${KERSTIN_AUTH_ENABLED:-false}"
+      KERSTIN_AUTH_USERS_JSON: "${KERSTIN_AUTH_USERS_JSON:-{}}"
+      KERSTIN_AUTH_SESSION_SECRET: "${KERSTIN_AUTH_SESSION_SECRET:-}"
+      KERSTIN_AUTH_COOKIE_SECURE: "${KERSTIN_AUTH_COOKIE_SECURE:-true}"
+    ports:
+      - "${KERSTIN_PORT:-8770}:8770"
+    volumes:
+      - ../data:/app/data
+    depends_on:
+      ollama:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8770/health', timeout=3)"
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+
+  ollama:
+    image: ollama/ollama:latest
+    gpus: all
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    volumes:
+      - ollama:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 30s
+      timeout: 10s
+      retries: 10
+
+volumes:
+  ollama:

@@ -126,5 +126,6 @@ All settings are `KERSTIN_*` environment variables (see `.env.example`, defined 
 | `docs/PRIVACY.md` | Data and retention notice |
 | `docs/IMPRESSUM.md` | German operator-information template with placeholders |
 | `docs/AI_DISCLOSURE.md` | Visible AI-system disclosure |
+| `docs/CLOUD_DEPLOYMENT.md` | Vendor-neutral Docker/GPU cloud path and cost model |
 | `docs/LICENSES.md` | Component licenses (matters if Kerstin goes public) |
 | `docs/tasks/` | Task specs for Kilo Code |

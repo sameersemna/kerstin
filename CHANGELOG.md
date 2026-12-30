@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- T042 cloud: added vendor-neutral Docker/NVIDIA Compose scaffold, cost CLI
+  and cloud deployment/cost documentation.
 - T041 privacy: added privacy, Impressum and AI-disclosure documents plus
   public static pages and visible footer notices.
 - T040 limits: added in-memory per-user/global WebSocket concurrency and
