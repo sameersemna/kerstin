@@ -707,6 +707,15 @@ async def history_page(request: Request) -> Response:
     return FileResponse(settings.frontend_dir / "history.html")
 
 
+@app.get("/dashboard.html")
+async def dashboard_page(request: Request) -> Response:
+    if auth_manager is not None and auth_manager.enabled:
+        cookie = request.cookies.get(auth_manager.cookie_name)
+        if auth_manager.verify_session_cookie(cookie) is None:
+            return RedirectResponse("/login.html", status_code=303)
+    return FileResponse(settings.frontend_dir / "dashboard.html")
+
+
 @app.get("/index.html")
 async def index_alias(request: Request) -> Response:
     return await index(request)

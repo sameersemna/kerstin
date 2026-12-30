@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- T045 dashboard: added a local no-telemetry observability page.
 - T043 recheck: recorded upstream license-card findings and unresolved release gates.
 - T042 benchmark: added JSON latency output and a local p50/p90/max report.
 - T023 search: added protected history substring search and UI search/clear controls.

@@ -49,6 +49,7 @@ Both sides start at 0 after `session`. Each utterance binary from the client inc
 - `POST /api/auth/login` → `{"authenticated": true, "enabled": true, "username": "<name>"}` with a signed HttpOnly session cookie; invalid credentials return 401.
 - `POST /api/auth/logout` → `{"authenticated": false, "enabled": true}` and clears the session cookie.
 - `GET /api/auth/me` → auth state and username when authenticated.
+- `GET /dashboard.html` → protected local observability page; when auth is enabled it redirects unauthenticated users to `/login.html`.
 - When `KERSTIN_AUTH_ENABLED=true`, protected HTTP routes return 401 without a valid cookie; protected WebSockets close with 1008.
 - Session overload closes a protected WebSocket with 1013; HTTP overload returns 429.
 - `GET /health` → Ollama reachability, model presence, configured backends, `tts` (`default` and sidecar `kokoro` health/`gpu_resident` or `null`), `gpu_temp_c` (number or null), `thermal` (`ok|hot|unknown|disabled`) and `observability` (`uptime_s`, `active_sessions`, counters).

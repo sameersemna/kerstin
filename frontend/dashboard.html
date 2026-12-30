@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lokale Metriken · Kerstin</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="dashboard-page">
+  <header class="dashboard-header">
+    <div>
+      <h1>Lokale Metriken</h1>
+      <p>Aktualisiert alle 5 Sekunden</p>
+    </div>
+    <a class="history-back" href="/">Zurück zu Kerstin</a>
+  </header>
+  <main class="dashboard-main">
+    <section class="dashboard-grid" aria-label="Betriebsübersicht">
+      <article class="dashboard-card">
+        <h2>Status</h2>
+        <p id="dashboardStatus">Wird geladen …</p>
+      </article>
+      <article class="dashboard-card">
+        <h2>Laufzeit</h2>
+        <p id="dashboardUptime">–</p>
+      </article>
+      <article class="dashboard-card">
+        <h2>Aktive Sitzungen</h2>
+        <p id="dashboardActive">–</p>
+      </article>
+    </section>
+    <section class="dashboard-card" aria-labelledby="counterHeading">
+      <h2 id="counterHeading">Zähler</h2>
+      <table class="dashboard-table">
+        <thead><tr><th scope="col">Zähler</th><th scope="col">Wert</th></tr></thead>
+        <tbody id="dashboardCounters"></tbody>
+      </table>
+    </section>
+  </main>
+  <script src="dashboard_ui.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

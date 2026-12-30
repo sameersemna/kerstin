@@ -35,7 +35,7 @@ _Last updated: 2026-12-30 (T047 final audit)_
 ## T045 follow-up
 
 - [ ] Add persistent/remote metrics export only if explicitly approved.
-- [ ] Add dashboard panels for HTTP, auth and WebSocket counters.
+- [x] Add local dashboard panels for HTTP, auth and WebSocket counters.
 
 ## T046 follow-up
 
