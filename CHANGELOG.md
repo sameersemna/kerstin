@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- T049 CSP/HSTS: added CSP, frame/referrer/permissions headers and HTTPS HSTS.
+
 - T023 retention: added read-time 180-day pruning and owner-safe VACUUM clear/delete checks.
 
 - T023 ownership: history sessions and operations are scoped by authenticated principal.

@@ -45,7 +45,7 @@ _Last updated: 2026-12-30 (T050 second final audit)_
 ## T049 follow-up
 
 - [x] Add security headers and no-store sensitive-route policy.
-- [ ] Add CSP and HSTS policy review in the public reverse proxy.
+- [x] Add CSP/no-store policy and HTTPS HSTS review in the public reverse proxy.
 
 ## T023 follow-up
 
