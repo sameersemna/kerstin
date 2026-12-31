@@ -1,4 +1,23 @@
+---
+title: "T046 follow-up — UI accessibility automation"
+doc_type: planning
+status: deprecated
+authority: supporting
+owner: TBD
+last_reviewed: 2026-12-31
+supersedes: []
+related:
+  - ../ROADMAP.md
+  - ../STATUS.md
+  - ../backlog.md
+  - ../WORKFLOW.md
+agent_notes: Historical task record; do not override current canonical state.
+---
+
 # T046 follow-up — UI accessibility automation
+
+> **This document is the source of truth for:** the historical task specification and Worker report for T046 follow-up — UI accessibility automation.
+> **It is NOT the source of truth for:** current implementation state or roadmap/status rulings; use STATUS.md, ROADMAP.md and backlog.md.
 
 **Branch:** `task/T046-ui-automation` · **Mode:** QA | UI · **Owner:** implementation worker · **Reviewer:** lead/reviewer
 

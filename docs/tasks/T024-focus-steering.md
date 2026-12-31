@@ -1,4 +1,35 @@
+---
+title: "T024 — Focus steering from the mistake log"
+doc_type: planning
+status: deprecated
+authority: supporting
+owner: TBD
+last_reviewed: 2026-12-31
+supersedes: []
+related:
+  - ../ROADMAP.md
+  - ../STATUS.md
+  - ../backlog.md
+  - ../WORKFLOW.md
+agent_notes: Historical task record; do not override current canonical state.
+---
+
 # T024 — Focus steering from the mistake log
+
+> **This document is the source of truth for:** the historical task specification and Worker report for T024 — Focus steering from the mistake log.
+> **It is NOT the source of truth for:** current implementation state or roadmap/status rulings; use STATUS.md, ROADMAP.md and backlog.md.
+
+
+## Table of contents
+- [Goal](#goal)
+- [Context](#context)
+- [Spec](#spec)
+- [Files allowed to change](#files-allowed-to-change)
+- [Out of scope](#out-of-scope)
+- [Acceptance criteria](#acceptance-criteria)
+- [Manual check (Sameer, after merge)](#manual-check-sameer-after-merge)
+- [Worker report (Kilo Code fills this in)](#worker-report-kilo-code-fills-this-in)
+- [Review (Claude Code fills this in)](#review-claude-code-fills-this-in)
 
 **Branch:** `task/T024-focus-steering` · **Mode:** Code · **Owner:** Kilo Code · **Reviewer:** Claude Code
 

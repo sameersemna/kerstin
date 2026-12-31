@@ -1,4 +1,22 @@
+---
+title: Kilo Code rules for Kerstin
+doc_type: agent-instructions
+status: active
+authority: supporting
+owner: Kilo Code
+last_reviewed: 2026-12-31
+supersedes: []
+related:
+  - ../../docs/AGENTS.md
+  - ../../docs/WORKFLOW.md
+  - ../../docs/tasks/TASK_TEMPLATE.md
+agent_notes: Worker-specific implementation rules; canonical role coordination lives in docs/AGENTS.md.
+---
+
 # Kilo Code rules for Kerstin
+
+> **This document is the source of truth for:** Kilo Code worker implementation constraints.
+> **It is NOT the source of truth for:** repository status, roadmap priorities or canonical agent roles.
 
 You are the worker on Kerstin, a local German B2 speaking partner (Whisper → Ollama → Piper, FastAPI + browser client). Claude Code is the lead: it writes task specs and reviews your output.
 

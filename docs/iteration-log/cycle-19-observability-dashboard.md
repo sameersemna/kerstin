@@ -1,4 +1,22 @@
+---
+title: "Cycle 17 — Local observability dashboard"
+doc_type: planning
+status: deprecated
+authority: supporting
+owner: TBD
+last_reviewed: 2026-12-31
+supersedes: []
+related:
+  - ../ROADMAP.md
+  - ../STATUS.md
+  - ../backlog.md
+agent_notes: Historical cycle record; do not override current canonical state.
+---
+
 # Cycle 17 — Local observability dashboard
+
+> **This document is the source of truth for:** the historical recursive-cycle record: Cycle 17 — Local observability dashboard.
+> **It is NOT the source of truth for:** current implementation state or roadmap/status rulings; use STATUS.md, ROADMAP.md and backlog.md.
 
 **Date:** 2026-12-30
 

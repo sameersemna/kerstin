@@ -1,4 +1,19 @@
+---
+title: "Public release gates"
+doc_type: quality
+status: active
+authority: source-of-truth
+owner: TBD
+last_reviewed: 2026-12-31
+supersedes: []
+related: []
+agent_notes: Use this document according to its scope and authority.
+---
+
 # Public release gates
+
+> **This document is the source of truth for:** external public-release evidence and gate status.
+> **It is NOT the source of truth for:** executable test results or implementation architecture.
 
 The implementation is not complete for a public operator offer until the gates
 below have evidence. Repository tests cannot provide or fabricate this evidence.

@@ -1,4 +1,23 @@
+---
+title: "T020 — Mistake log (opt-in, local, categories only)"
+doc_type: planning
+status: deprecated
+authority: supporting
+owner: TBD
+last_reviewed: 2026-12-31
+supersedes: []
+related:
+  - ../ROADMAP.md
+  - ../STATUS.md
+  - ../backlog.md
+  - ../WORKFLOW.md
+agent_notes: Historical task record; do not override current canonical state.
+---
+
 # T020 — Mistake log (opt-in, local, categories only)
+
+> **This document is the source of truth for:** the historical task specification and Worker report for T020 — Mistake log (opt-in, local, categories only).
+> **It is NOT the source of truth for:** current implementation state or roadmap/status rulings; use STATUS.md, ROADMAP.md and backlog.md.
 
 **Branch:** `task/T020-mistake-log` · **Mode:** Code · **Owner:** Kilo Code · **Reviewer:** Claude Code
 

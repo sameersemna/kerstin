@@ -1,4 +1,19 @@
+---
+title: "Workflow — Claude Code (lead) ↔ Kilo Code (worker)"
+doc_type: planning
+status: active
+authority: source-of-truth
+owner: TBD
+last_reviewed: 2026-12-31
+supersedes: []
+related: []
+agent_notes: Use this document according to its scope and authority.
+---
+
 # Workflow — Claude Code (lead) ↔ Kilo Code (worker)
+
+> **This document is the source of truth for:** the lead/worker task review workflow.
+> **It is NOT the source of truth for:** task acceptance criteria or current implementation status.
 
 ```
 Sameer ──goal──▶ Claude Code ──task file + short prompt──▶ (Sameer pastes) ──▶ Kilo Code

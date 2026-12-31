@@ -1,4 +1,19 @@
+---
+title: "Architecture"
+doc_type: architecture
+status: active
+authority: source-of-truth
+owner: TBD
+last_reviewed: 2026-12-31
+supersedes: []
+related: []
+agent_notes: Use this document according to its scope and authority.
+---
+
 # Architecture
+
+> **This document is the source of truth for:** components and the turn flow.
+> **It is NOT the source of truth for:** requirements, the wire protocol or current verification status.
 
 ## Components
 
@@ -12,6 +27,17 @@
 | Sentence splitting | Server | `backend/kerstin/text.py` | German-aware (abbreviations, ordinals) |
 | Text-to-speech | Server | `backend/kerstin/tts.py` | Piper `piper-thorsten` (default) + optional Kokoro Thorsten sidecar; per-session voice |
 | Persona & scenarios | Server | `backend/prompts/` | `persona.md`, `scenarios.json`, `feedback.md` |
+
+```mermaid
+flowchart LR
+  Browser -->|PCM or draft| WebSocket
+  WebSocket --> Session
+  Session --> STT
+  Session --> LLM
+  LLM --> SentenceSplitter
+  SentenceSplitter --> TTS
+  TTS -->|WAV| Browser
+```
 
 ## Turn flow
 

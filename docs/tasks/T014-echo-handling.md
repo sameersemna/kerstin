@@ -1,4 +1,23 @@
+---
+title: "T014 — Echo handling: speaker mode, interrupt button, server-side echo filter"
+doc_type: planning
+status: deprecated
+authority: supporting
+owner: TBD
+last_reviewed: 2026-12-31
+supersedes: []
+related:
+  - ../ROADMAP.md
+  - ../STATUS.md
+  - ../backlog.md
+  - ../WORKFLOW.md
+agent_notes: Historical task record; do not override current canonical state.
+---
+
 # T014 — Echo handling: speaker mode, interrupt button, server-side echo filter
+
+> **This document is the source of truth for:** the historical task specification and Worker report for T014 — Echo handling: speaker mode, interrupt button, server-side echo filter.
+> **It is NOT the source of truth for:** current implementation state or roadmap/status rulings; use STATUS.md, ROADMAP.md and backlog.md.
 
 **Branch:** `task/T014-echo-handling` · **Mode:** Code · **Owner:** Kilo Code · **Reviewer:** Claude Code
 

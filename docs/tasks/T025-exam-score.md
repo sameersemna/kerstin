@@ -1,4 +1,38 @@
+---
+title: "T025 — Exam rubric scoring (estimate) + calibration"
+doc_type: planning
+status: deprecated
+authority: supporting
+owner: TBD
+last_reviewed: 2026-12-31
+supersedes: []
+related:
+  - ../ROADMAP.md
+  - ../STATUS.md
+  - ../backlog.md
+  - ../WORKFLOW.md
+agent_notes: Historical task record; do not override current canonical state.
+---
+
 # T025 — Exam rubric scoring (estimate) + calibration
+
+> **This document is the source of truth for:** the historical task specification and Worker report for T025 — Exam rubric scoring (estimate) + calibration.
+> **It is NOT the source of truth for:** current implementation state or roadmap/status rulings; use STATUS.md, ROADMAP.md and backlog.md.
+
+
+## Table of contents
+- [Goal](#goal)
+- [Context](#context)
+- [Proposed decision D022 (lead records it in DECISIONS.md on acceptance)](#proposed-decision-d022-lead-records-it-in-decisionsmd-on-acceptance)
+- [Spec](#spec)
+- [Files allowed to change](#files-allowed-to-change)
+- [Out of scope](#out-of-scope)
+- [Acceptance criteria](#acceptance-criteria)
+- [Worker report (Kilo Code fills this in)](#worker-report-kilo-code-fills-this-in)
+  - [Full `make score-eval` output](#full-make-score-eval-output)
+- [Review (Claude Code fills this in)](#review-claude-code-fills-this-in)
+  - [Follow-up (round 1) — required changes](#follow-up-round-1-required-changes)
+  - [Review — round 1](#review-round-1)
 
 **Branch:** `task/T025-exam-score` · **Mode:** Code · **Owner:** Kilo Code · **Reviewer:** Claude Code
 

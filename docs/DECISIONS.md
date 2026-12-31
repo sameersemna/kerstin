@@ -1,4 +1,19 @@
+---
+title: "Decision log"
+doc_type: architecture
+status: active
+authority: source-of-truth
+owner: TBD
+last_reviewed: 2026-12-31
+supersedes: []
+related: []
+agent_notes: Use this document according to its scope and authority.
+---
+
 # Decision log
+
+> **This document is the source of truth for:** accepted, superseded and open decisions.
+> **It is NOT the source of truth for:** live implementation details or current verification state.
 
 Format: ID · date · status (Accepted / Open / Superseded) · decision · why.
 

@@ -1,4 +1,22 @@
+---
+title: "Status"
+doc_type: quality
+status: active
+authority: source-of-truth
+owner: TBD
+last_reviewed: 2026-12-31
+supersedes: []
+related: []
+agent_notes: Use this document according to its scope and authority.
+---
+
 # Status
+
+> **This document is the source of truth for:** current verified and unverified state.
+> **It is NOT the source of truth for:** long-term direction or itemized future work.
+
+Use [ROADMAP.md](./ROADMAP.md) for direction and [backlog.md](./backlog.md) for
+open work. Do not copy future items or roadmap phases into this status section.
 
 _Last updated: 2026-12-30 (T050 final closeout)_
 
@@ -63,7 +81,7 @@ T007 early STT (fixed seed 17, `--runs 2`, Kokoro-kerstin, 20 warm turns): witho
 - Second final audit (T050): acceptance matrix complete. 342 Python tests + 57 JavaScript tests pass, lint/licenses/cloud config/cost/proxy/UI automation pass, and `make check` remains green. External operator/legal/live-cloud/live-voice/assistive checks remain.
 - Third final audit (T050 follow-up): executable matrix passes 350 Python +57 JavaScript tests, lint, licenses, cloud config/cost, proxy smoke, seven Lighthouse pages, 40 Playwright/axe tests and local environment checks. Operator/legal, live-cloud/billing, real microphone/GPU/assistive and remote-metrics decisions remain external.
 
-Public release evidence is tracked in [docs/RELEASE_GATES.md](docs/RELEASE_GATES.md); executable tests do not close these gates.
+Public release evidence is tracked in [docs/RELEASE_GATES.md](./RELEASE_GATES.md); executable tests do not close these gates.
 
 ## Not yet verified
 - `LocalSTT` (faster-whisper): CTranslate2 PyPI wheels for aarch64 may be CPU-only; CUDA may need a source build. Not on the default path.

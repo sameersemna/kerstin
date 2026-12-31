@@ -1,4 +1,23 @@
+---
+title: "T041 — Privacy, Impressum and AI disclosure"
+doc_type: planning
+status: deprecated
+authority: supporting
+owner: TBD
+last_reviewed: 2026-12-31
+supersedes: []
+related:
+  - ../ROADMAP.md
+  - ../STATUS.md
+  - ../backlog.md
+  - ../WORKFLOW.md
+agent_notes: Historical task record; do not override current canonical state.
+---
+
 # T041 — Privacy, Impressum and AI disclosure
+
+> **This document is the source of truth for:** the historical task specification and Worker report for T041 — Privacy, Impressum and AI disclosure.
+> **It is NOT the source of truth for:** current implementation state or roadmap/status rulings; use STATUS.md, ROADMAP.md and backlog.md.
 
 **Branch:** `task/T041-privacy-compliance` · **Mode:** Docs | UI · **Owner:** implementation worker · **Reviewer:** lead/reviewer
 

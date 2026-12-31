@@ -1,4 +1,21 @@
+---
+title: "Kokoro German TTS sidecar"
+doc_type: architecture
+status: active
+authority: supporting
+owner: TBD
+last_reviewed: 2026-12-31
+supersedes: []
+related:
+  - ../docs/CLOUD_DEPLOYMENT.md
+  - ../docs/LICENSES.md
+agent_notes: Supporting operational or provenance documentation.
+---
+
 # Kokoro German TTS sidecar
+
+> **This document is the source of truth for:** the Kokoro TTS sidecar setup and runtime operations.
+> **It is NOT the source of truth for:** the canonical cloud topology or public license evidence.
 
 Optional OpenAI-compatible Kokoro German TTS server for Kerstin. The default
 Kerstin backend is `auto`: Kokoro through this sidecar with Piper fallback.

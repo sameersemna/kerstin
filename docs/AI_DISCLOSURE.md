@@ -1,4 +1,19 @@
+---
+title: "AI disclosure"
+doc_type: reference
+status: active
+authority: source-of-truth
+owner: TBD
+last_reviewed: 2026-12-31
+supersedes: []
+related: []
+agent_notes: Use this document according to its scope and authority.
+---
+
 # AI disclosure
+
+> **This document is the source of truth for:** the visible AI disclosure and current UI text.
+> **It is NOT the source of truth for:** qualified legal interpretation or public-release approval.
 
 Kerstin is an AI-generated conversational system. It is not a person and is not
 a qualified teacher, medical professional, therapist or official examiner.

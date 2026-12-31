@@ -1,4 +1,39 @@
+---
+title: "T022 — Hint box: "Wie sagt man …?""
+doc_type: planning
+status: deprecated
+authority: supporting
+owner: TBD
+last_reviewed: 2026-12-31
+supersedes: []
+related:
+  - ../ROADMAP.md
+  - ../STATUS.md
+  - ../backlog.md
+  - ../WORKFLOW.md
+agent_notes: Historical task record; do not override current canonical state.
+---
+
 # T022 — Hint box: "Wie sagt man …?"
+
+> **This document is the source of truth for:** the historical task specification and Worker report for T022 — Hint box: "Wie sagt man …?".
+> **It is NOT the source of truth for:** current implementation state or roadmap/status rulings; use STATUS.md, ROADMAP.md and backlog.md.
+
+
+## Table of contents
+- [Goal](#goal)
+- [Context and design choices (lead)](#context-and-design-choices-lead)
+- [Spec](#spec)
+- [Files allowed to change](#files-allowed-to-change)
+- [Out of scope](#out-of-scope)
+- [Acceptance criteria](#acceptance-criteria)
+- [Manual check (Sameer, after merge)](#manual-check-sameer-after-merge)
+- [Worker report (Kilo Code fills this in)](#worker-report-kilo-code-fills-this-in)
+  - [Real hint samples (final prompt, `gemma4:26b`, seeds 14001–14010)](#real-hint-samples-final-prompt-gemma426b-seeds-1400114010)
+  - [Concurrent hint → turn delay (fixed seed, three pairs)](#concurrent-hint-turn-delay-fixed-seed-three-pairs)
+  - [Round 1 — hint quality and hold-out eval](#round-1-hint-quality-and-hold-out-eval)
+- [Review (Claude Code fills this in)](#review-claude-code-fills-this-in)
+  - [Follow-up (round 1) — required changes](#follow-up-round-1-required-changes)
 
 **Branch:** `task/T022-hint-button` · **Mode:** Code · **Owner:** Kilo Code · **Reviewer:** Claude Code
 

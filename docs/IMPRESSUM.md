@@ -1,4 +1,19 @@
+---
+title: "Impressum"
+doc_type: reference
+status: active
+authority: source-of-truth
+owner: TBD
+last_reviewed: 2026-12-31
+supersedes: []
+related: []
+agent_notes: Use this document according to its scope and authority.
+---
+
 # Impressum
+
+> **This document is the source of truth for:** the German operator-information template.
+> **It is NOT the source of truth for:** real operator identity or qualified legal review.
 
 **Vor Veröffentlichung ersetzen Sie alle Platzhalter durch vollständige,
 rechtlich geprüfte Angaben.**

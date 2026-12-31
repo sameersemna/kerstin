@@ -1,4 +1,22 @@
+---
+title: "Improvement backlog"
+doc_type: planning
+status: active
+authority: source-of-truth
+owner: TBD
+last_reviewed: 2026-12-31
+supersedes: []
+related: []
+agent_notes: Use this document according to its scope and authority.
+---
+
 # Improvement backlog
+
+> **This document is the source of truth for:** itemized improvement work and follow-up items.
+> **It is NOT the source of truth for:** long-term direction or current verified state.
+
+Use [ROADMAP.md](./ROADMAP.md) for direction and [STATUS.md](./STATUS.md) for
+what is currently verified.
 
 _Last updated: 2026-12-30 (T050 final closeout)_
 

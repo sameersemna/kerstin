@@ -1,4 +1,39 @@
+---
+title: "T005 — Model warm-up on session start + random seed per request"
+doc_type: planning
+status: deprecated
+authority: supporting
+owner: TBD
+last_reviewed: 2026-12-31
+supersedes: []
+related:
+  - ../ROADMAP.md
+  - ../STATUS.md
+  - ../backlog.md
+  - ../WORKFLOW.md
+agent_notes: Historical task record; do not override current canonical state.
+---
+
 # T005 — Model warm-up on session start + random seed per request
+
+> **This document is the source of truth for:** the historical task specification and Worker report for T005 — Model warm-up on session start + random seed per request.
+> **It is NOT the source of truth for:** current implementation state or roadmap/status rulings; use STATUS.md, ROADMAP.md and backlog.md.
+
+
+## Table of contents
+- [Goal](#goal)
+- [Context](#context)
+- [Hard rules](#hard-rules)
+- [Spec](#spec)
+- [Files allowed to change](#files-allowed-to-change)
+- [Out of scope](#out-of-scope)
+- [Acceptance criteria](#acceptance-criteria)
+- [Worker report (Kilo Code fills this in)](#worker-report-kilo-code-fills-this-in)
+  - [Cold-start smoke (turn 1)](#cold-start-smoke-turn-1)
+  - [`ollama ps`](#ollama-ps)
+  - [Warm bench — run A (`--runs 1`)](#warm-bench-run-a-runs-1)
+  - [Warm bench — run B (`--runs 1`)](#warm-bench-run-b-runs-1)
+- [Review (Claude Code fills this in)](#review-claude-code-fills-this-in)
 
 **Branch:** `task/T005-warmup-seed` · **Mode:** Code · **Owner:** Kilo Code · **Reviewer:** Claude Code
 

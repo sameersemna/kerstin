@@ -1,4 +1,19 @@
+---
+title: "Component licenses"
+doc_type: reference
+status: active
+authority: source-of-truth
+owner: TBD
+last_reviewed: 2026-12-31
+supersedes: []
+related: []
+agent_notes: Use this document according to its scope and authority.
+---
+
 # Component licenses
+
+> **This document is the source of truth for:** component, voice and package license evidence.
+> **It is NOT the source of truth for:** legal advice or qualified distribution review.
 
 TTS public/configured default: **Piper Thorsten** (D029).
 

@@ -1,4 +1,28 @@
+---
+title: "T023 — Local session history"
+doc_type: planning
+status: deprecated
+authority: supporting
+owner: TBD
+last_reviewed: 2026-12-31
+supersedes:
+  - T023-history-cursor.md
+  - T023-history-search.md
+  - T023-history-export.md
+  - T023-history-ownership.md
+  - T023-history-retention.md
+related:
+  - ../ROADMAP.md
+  - ../STATUS.md
+  - ../backlog.md
+  - ../WORKFLOW.md
+agent_notes: Historical task record; do not override current canonical state.
+---
+
 # T023 — Local session history
+
+> **This document is the source of truth for:** the historical task specification and Worker report for T023 — Local session history.
+> **It is NOT the source of truth for:** current implementation state or roadmap/status rulings; use STATUS.md, ROADMAP.md and backlog.md.
 
 **Branch:** `task/T023-session-history` · **Mode:** Architect | Code · **Owner:** implementation worker · **Reviewer:** lead/reviewer
 
@@ -115,9 +139,7 @@ When the learner explicitly opts in, save a text-only copy of completed conversa
 - `docs/STATUS.md`
 - `docs/ROADMAP.md`
 - `docs/backlog.md`
-- `docs/iteration-log/cycle-1.md`
-- `docs/iteration-log/cycle-2.md`
-- `docs/iteration-log/cycle-3.md`
+- `docs/iteration-log/T023-history.md`
 - `README.md`
 
 ## Out of scope
@@ -145,7 +167,7 @@ When the learner explicitly opts in, save a text-only copy of completed conversa
 
 ## Worker report
 
-- **Changed files:** `backend/kerstin/history.py`, `backend/kerstin/config.py`, `backend/kerstin/session.py`, `backend/kerstin/main.py`, `backend/tests/test_history.py`, `backend/tests/test_api_history.py`, `backend/tests/test_session.py`, `frontend/index.html`, `frontend/app.js`, `frontend/history.html`, `frontend/history.js`, `frontend/history_ui.js`, `frontend/tests/history_ui.test.js`, `frontend/style.css`, `docs/PROTOCOL.md`, `.env.example`, `docs/tasks/T023-session-history.md`, `docs/DECISIONS.md`, `CHANGELOG.md`, `docs/STATUS.md`, `docs/ROADMAP.md`, `docs/backlog.md`, `docs/iteration-log/cycle-1.md`, `docs/iteration-log/cycle-2.md`, `docs/iteration-log/cycle-3.md`, `README.md`.
+- **Changed files:** `backend/kerstin/history.py`, `backend/kerstin/config.py`, `backend/kerstin/session.py`, `backend/kerstin/main.py`, `backend/tests/test_history.py`, `backend/tests/test_api_history.py`, `backend/tests/test_session.py`, `frontend/index.html`, `frontend/app.js`, `frontend/history.html`, `frontend/history.js`, `frontend/history_ui.js`, `frontend/tests/history_ui.test.js`, `frontend/style.css`, `docs/PROTOCOL.md`, `.env.example`, `docs/tasks/T023-session-history.md`, `docs/DECISIONS.md`, `CHANGELOG.md`, `docs/STATUS.md`, `docs/ROADMAP.md`, `docs/backlog.md`, `docs/iteration-log/T023-history.md`, `README.md`.
 - **How tested:** Baseline `make test` passed 303 Python + 51 JS. Final `make test` passed 315 Python + 55 JS. Targeted T023 run passed 78 Python + 4 JS history tests. `make lint` passed. Live Uvicorn smoke served `/health`, `/api/history`, and `/history.html`; an empty list did not create `/tmp/kerstin-t023/history.sqlite3`. Lighthouse reported Accessibility 100 and Agentic Browsing 100.
 - **Measurements (if any):** No GPU or end-of-speech latency work was added. The history database has lazy-on-write behavior; reading an empty history left the temporary SQLite path absent. The browser empty state showed "Noch keine gespeicherten Gespräche." and Lighthouse passed 27 audits with one SEO failure (SEO score 75).
 - **Deviations from spec / extra files touched:** None. No extra dependency or audio file was added.
@@ -156,3 +178,172 @@ When the learner explicitly opts in, save a text-only copy of completed conversa
 
 - **Verdict:**
 - **Notes:**
+
+## Archived follow-up: T023 follow-up — History cursor pagination
+
+> **This document is the source of truth for:** the historical task specification and Worker report for T023 follow-up — History cursor pagination.
+> **It is NOT the source of truth for:** current implementation state or roadmap/status rulings; use STATUS.md, ROADMAP.md and backlog.md.
+
+**Branch:** `task/T023-history-cursor` · **Mode:** Code · **Owner:** implementation worker · **Reviewer:** lead/reviewer
+
+## Goal
+
+Add stable keyset pagination to history list/search while keeping offset
+compatibility.
+
+## Spec
+
+- Cursor encodes `(created_at, id)`.
+- `GET /api/history?cursor=<opaque>&limit=...` returns `next_cursor`.
+- Search uses the same cursor contract.
+- Invalid cursor returns 400.
+- UI appends pages with “Mehr laden”.
+- No audio or extra storage.
+
+## Acceptance criteria
+
+- [ ] A 3-session list returns 2/1 across two cursors.
+- [ ] Search also returns a cursor.
+- [ ] Invalid cursor returns 400.
+- [ ] `make test` and `make lint` pass.
+
+## Worker report
+
+- **Changed files:** `backend/kerstin/history.py`, `backend/kerstin/main.py`, `backend/tests/test_history.py`, `backend/tests/test_api_history.py`, `frontend/history.html`, `frontend/history.js`, `frontend/style.css`, `docs/PROTOCOL.md`, `docs/STATUS.md`, `docs/backlog.md`, `CHANGELOG.md`, `docs/tasks/T023-session-history.md`, `docs/iteration-log/T023-history.md`.
+- **How tested:** Full suite 346 Python +57 JS passed; lint passed; cursor 3→2+1 and invalid cursor tests passed.
+- **New dependencies:** None.
+- **Open questions:** None.
+
+## Review
+
+- **Verdict:** Accepted.
+- **Notes:** Offset compatibility remains; UI uses next_cursor.
+
+## Archived follow-up: T023 follow-up — History search
+
+> **This document is the source of truth for:** the historical task specification and Worker report for T023 follow-up — History search.
+> **It is NOT the source of truth for:** current implementation state or roadmap/status rulings; use STATUS.md, ROADMAP.md and backlog.md.
+
+**Branch:** `task/T023-history-search` · **Mode:** Code · **Owner:** implementation worker · **Reviewer:** lead/reviewer
+
+## Goal
+
+Search stored history without a new database engine or index.
+
+## Spec
+
+- `HistoryStore.search_sessions(q, limit, offset)`.
+- Substring match across title, scenario, exam, feedback and message text.
+- `GET /api/history/search?q=<text>&limit=50&offset=0`.
+- History UI search input and clear action.
+- Empty query returns 422.
+
+## Acceptance criteria
+
+- [ ] Title, feedback and message text searches return the session.
+- [ ] Missing query is 422.
+- [ ] No file/index is created on search miss.
+- [ ] `make test` and `make lint` pass.
+
+## Worker report
+
+- **Changed files:** `backend/kerstin/history.py`, `backend/kerstin/main.py`, `backend/tests/test_history.py`, `backend/tests/test_api_history.py`, `frontend/history.html`, `frontend/history.js`, `frontend/style.css`, `docs/PROTOCOL.md`, `docs/tasks/T023-session-history.md`, `docs/STATUS.md`, `docs/backlog.md`, `CHANGELOG.md`, `docs/iteration-log/T023-history.md`.
+- **How tested:** 12 focused history/search tests passed; full suite 341? Wait 341 in final. `make lint` passed.
+- **Measurements:** No full-text index or new database dependency.
+- **New dependencies:** None.
+- **Open questions:** Cursor pagination is not yet added.
+
+## Archived follow-up: T023 follow-up — History export
+
+> **This document is the source of truth for:** the historical task specification and Worker report for T023 follow-up — History export.
+> **It is NOT the source of truth for:** current implementation state or roadmap/status rulings; use STATUS.md, ROADMAP.md and backlog.md.
+
+**Branch:** `task/T023-history-export` · **Mode:** Code · **Owner:** implementation worker · **Reviewer:** lead/reviewer
+
+## Goal
+
+Let a learner download one stored conversation as Markdown or JSON without
+exposing audio or adding a new storage service.
+
+## Spec
+
+- `GET /api/history/{session_id}/export?format=markdown|json`.
+- Markdown includes title, date, scenario, transcript and feedback.
+- JSON includes the existing session detail object.
+- Download headers and fixed filenames.
+- Invalid format 400; missing/disabled history 404.
+- History UI adds Markdown/JSON links.
+- Existing auth dependency applies.
+
+## Acceptance criteria
+
+- [ ] Markdown export contains transcript and feedback.
+- [ ] JSON export contains ordered session messages.
+- [ ] Invalid format is 400.
+- [ ] Missing/disabled history is 404.
+- [ ] No audio or extra text is added.
+- [ ] `make test` and `make lint` pass.
+
+## Worker report
+
+- **Changed files:** `backend/kerstin/history.py`, `backend/kerstin/main.py`, `backend/tests/test_history.py`, `backend/tests/test_api_history.py`, `frontend/history.js`, `frontend/style.css`, `docs/PROTOCOL.md`, `docs/tasks/T023-session-history.md`, `docs/STATUS.md`, `docs/backlog.md`, `CHANGELOG.md`, `docs/iteration-log/T023-history.md`.
+- **How tested:** 10 focused history/export tests passed; full suite 339 Python + 55 JavaScript passed; `make lint` passed.
+- **Measurements:** No audio or extra text persisted.
+- **New dependencies:** None.
+- **Open questions:** None.
+
+## Review
+
+- **Verdict:** Accepted.
+- **Notes:** Markdown/JSON export is read-only and protected by existing auth.
+
+## Archived follow-up: T023 follow-up — History ownership
+
+> **This document is the source of truth for:** the historical task specification and Worker report for T023 follow-up — History ownership.
+> **It is NOT the source of truth for:** current implementation state or roadmap/status rulings; use STATUS.md, ROADMAP.md and backlog.md.
+
+## Goal
+
+Prevent one authenticated principal from listing or deleting another user's
+stored history.
+
+## Spec
+
+- Add `owner TEXT NOT NULL DEFAULT 'local'` to history sessions.
+- Lazy migrate existing databases.
+- Pass `Session.owner` from the WebSocket principal.
+- Scope list/search/get/export/delete/clear by owner.
+- Auth-disabled mode uses `local`.
+
+## Acceptance criteria
+
+- [ ] Cross-owner list/get/delete/clear isolation passes.
+- [ ] Existing local records remain owner `local`.
+- [ ] `make test` and `make lint` pass.
+
+## Worker report
+
+- **Changed files:** `backend/kerstin/history.py`, `backend/kerstin/session.py`, `backend/kerstin/main.py`, `backend/tests/test_history.py`, `backend/tests/test_session.py`, `docs/tasks/T023-session-history.md`, `docs/STATUS.md`, `docs/backlog.md`, `CHANGELOG.md`, `docs/iteration-log/T023-history.md`.
+- **How tested:** 97 focused history/session/auth tests passed; full suite 348 Python +57 JS passed; lint passed.
+- **New dependencies:** None.
+
+## Archived follow-up: T023 follow-up — History retention and clear
+
+> **This document is the source of truth for:** the historical task specification and Worker report for T023 follow-up — History retention and clear.
+> **It is NOT the source of truth for:** current implementation state or roadmap/status rulings; use STATUS.md, ROADMAP.md and backlog.md.
+
+## Goal
+
+Guarantee 180-day pruning and owner-safe clear/delete behavior.
+
+## Spec
+
+- Prune expired sessions on list/search/get reads.
+- Delete/clear only the requested owner.
+- VACUUM after deletion/pruning.
+
+## Worker report
+
+- **How tested:** 18 focused history/API tests passed; lint passed.
+- **Measurements:** owner-scoped clear leaves other owners; read-time prune removes old rows.
+- **New dependencies:** None.

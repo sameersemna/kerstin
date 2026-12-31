@@ -1,4 +1,19 @@
+---
+title: "Privacy notice"
+doc_type: reference
+status: active
+authority: source-of-truth
+owner: TBD
+last_reviewed: 2026-12-31
+supersedes: []
+related: []
+agent_notes: Use this document according to its scope and authority.
+---
+
 # Privacy notice
+
+> **This document is the source of truth for:** current privacy and data-processing implementation.
+> **It is NOT the source of truth for:** qualified legal review or operator identity.
 
 This document describes the current implementation of Kerstin. It is an
 implementation notice, not legal advice. A qualified review and the operator's

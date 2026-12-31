@@ -1,4 +1,19 @@
+---
+title: "WebSocket protocol — `/ws`"
+doc_type: reference
+status: active
+authority: source-of-truth
+owner: TBD
+last_reviewed: 2026-12-31
+supersedes: []
+related: []
+agent_notes: Use this document according to its scope and authority.
+---
+
 # WebSocket protocol — `/ws`
+
+> **This document is the source of truth for:** HTTP and WebSocket interface contracts.
+> **It is NOT the source of truth for:** product intent or implementation architecture.
 
 Version 0.1. Text frames are JSON; binary frames are audio. Any change here must be made in the same commit as the code change on both sides.
 

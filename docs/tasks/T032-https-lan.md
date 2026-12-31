@@ -1,4 +1,37 @@
+---
+title: "T032 — HTTPS on the LAN (no SSH tunnel)"
+doc_type: planning
+status: deprecated
+authority: supporting
+owner: TBD
+last_reviewed: 2026-12-31
+supersedes: []
+related:
+  - ../ROADMAP.md
+  - ../STATUS.md
+  - ../backlog.md
+  - ../WORKFLOW.md
+agent_notes: Historical task record; do not override current canonical state.
+---
+
 # T032 — HTTPS on the LAN (no SSH tunnel)
+
+> **This document is the source of truth for:** the historical task specification and Worker report for T032 — HTTPS on the LAN (no SSH tunnel).
+> **It is NOT the source of truth for:** current implementation state or roadmap/status rulings; use STATUS.md, ROADMAP.md and backlog.md.
+
+
+## Table of contents
+- [Goal](#goal)
+- [Context](#context)
+- [Hard rules for this task](#hard-rules-for-this-task)
+- [Spec](#spec)
+- [Files allowed to change](#files-allowed-to-change)
+- [Out of scope](#out-of-scope)
+- [Acceptance criteria](#acceptance-criteria)
+- [Manual check (Sameer, after merge)](#manual-check-sameer-after-merge)
+- [Worker report (Kilo Code fills this in)](#worker-report-kilo-code-fills-this-in)
+  - [Outputs](#outputs)
+- [Review (Claude Code fills this in)](#review-claude-code-fills-this-in)
 
 **Branch:** `task/T032-https-lan` · **Mode:** Code · **Owner:** Kilo Code · **Reviewer:** Claude Code
 

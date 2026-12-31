@@ -1,10 +1,22 @@
-# AGENTS.md — Kerstin (for Kilo Code, the worker)
+---
+title: AGENTS compatibility entry
+doc_type: agent-instructions
+status: deprecated
+authority: supporting
+owner: TBD
+last_reviewed: 2026-12-31
+supersedes: []
+related:
+  - docs/AGENTS.md
+  - docs/INDEX.md
+agent_notes: Compatibility-only root entry; use docs/AGENTS.md for canonical instructions.
+---
 
-You are the **implementation worker**. Claude Code is the lead and reviews everything you do. Detailed rules: `.kilocode/rules/kerstin-worker.md`.
+# AGENTS.md compatibility entry
 
-Short version:
-1. Work only on the task file you were given (`docs/tasks/T0NN-*.md`). Read it fully, plus the docs it references.
-2. Change only the files the task allows. If you need others, stop and say why in the report.
-3. `make test` and `make lint` must pass before you report.
-4. Fill in the **Worker report** section of the task file. Do not tick ROADMAP items or edit STATUS/DECISIONS — the lead does that.
-5. Respect the hard constraints in `CLAUDE.md` (GPU thermals, shared GPU, privacy, licenses, latency, persona).
+> **This document is the source of truth for:** nothing; it is a compatibility pointer only.
+> **It is NOT the source of truth for:** agent roles or repository workflow. Use `docs/AGENTS.md`.
+
+The canonical agent instructions are in
+[docs/AGENTS.md](docs/AGENTS.md). This root file remains only as a compatibility
+entry for tools that look for `AGENTS.md` in the repository root.

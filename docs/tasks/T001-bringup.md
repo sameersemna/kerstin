@@ -1,4 +1,37 @@
+---
+title: "T001 — Bring-up & smoke test on the GB10"
+doc_type: planning
+status: deprecated
+authority: supporting
+owner: TBD
+last_reviewed: 2026-12-31
+supersedes: []
+related:
+  - ../ROADMAP.md
+  - ../STATUS.md
+  - ../backlog.md
+  - ../WORKFLOW.md
+agent_notes: Historical task record; do not override current canonical state.
+---
+
 # T001 — Bring-up & smoke test on the GB10
+
+> **This document is the source of truth for:** the historical task specification and Worker report for T001 — Bring-up & smoke test on the GB10.
+> **It is NOT the source of truth for:** current implementation state or roadmap/status rulings; use STATUS.md, ROADMAP.md and backlog.md.
+
+
+## Table of contents
+- [Goal](#goal)
+- [Context](#context)
+- [Prerequisites (Sameer, before Kilo starts)](#prerequisites-sameer-before-kilo-starts)
+- [Hard rules for this task (shared services)](#hard-rules-for-this-task-shared-services)
+- [Spec](#spec)
+- [Files allowed to change](#files-allowed-to-change)
+- [Out of scope](#out-of-scope)
+- [Acceptance criteria](#acceptance-criteria)
+- [Worker report (Kilo Code fills this in)](#worker-report-kilo-code-fills-this-in)
+  - [Outputs](#outputs)
+- [Review (Claude Code fills this in)](#review-claude-code-fills-this-in)
 
 **Branch:** `task/T001-bringup` · **Mode:** Code · **Owner:** Kilo Code · **Reviewer:** Claude Code
 

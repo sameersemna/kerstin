@@ -1,4 +1,92 @@
+---
+title: "T016 — Feedback quality: eval with planted errors + prompt revision"
+doc_type: planning
+status: deprecated
+authority: supporting
+owner: TBD
+last_reviewed: 2026-12-31
+supersedes: []
+related:
+  - ../ROADMAP.md
+  - ../STATUS.md
+  - ../backlog.md
+  - ../WORKFLOW.md
+agent_notes: Historical task record; do not override current canonical state.
+---
+
 # T016 — Feedback quality: eval with planted errors + prompt revision
+
+> **This document is the source of truth for:** the historical task specification and Worker report for T016 — Feedback quality: eval with planted errors + prompt revision.
+> **It is NOT the source of truth for:** current implementation state or roadmap/status rulings; use STATUS.md, ROADMAP.md and backlog.md.
+
+
+## Table of contents
+- [Goal](#goal)
+- [Context](#context)
+- [Spec](#spec)
+- [Files allowed to change](#files-allowed-to-change)
+- [Out of scope](#out-of-scope)
+- [Acceptance criteria](#acceptance-criteria)
+- [Worker report (Kilo Code fills this in)](#worker-report-kilo-code-fills-this-in)
+  - [Baseline — unchanged prompt](#baseline-unchanged-prompt)
+- [Case `freies_gespraech`](#case-freiesgespraech)
+  - [EN · run 1 · seed 1234 · 10487 ms](#en-run-1-seed-1234-10487-ms)
+  - [DE · run 1 · seed 1235 · 10869 ms](#de-run-1-seed-1235-10869-ms)
+- [Case `wg_alltag`](#case-wgalltag)
+  - [EN · run 1 · seed 2234 · 10601 ms](#en-run-1-seed-2234-10601-ms)
+  - [DE · run 1 · seed 2235 · 10618 ms](#de-run-1-seed-2235-10618-ms)
+- [Case `arbeit_kollegen`](#case-arbeitkollegen)
+  - [EN · run 1 · seed 3234 · 10095 ms](#en-run-1-seed-3234-10095-ms)
+  - [DE · run 1 · seed 3235 · 10890 ms](#de-run-1-seed-3235-10890-ms)
+- [Case `diskussion`](#case-diskussion)
+  - [EN · run 1 · seed 4234 · 11590 ms](#en-run-1-seed-4234-11590-ms)
+  - [DE · run 1 · seed 4235 · 11413 ms](#de-run-1-seed-4235-11413-ms)
+- [Case `pruefung_planung`](#case-pruefungplanung)
+  - [EN · run 1 · seed 5234 · 10940 ms](#en-run-1-seed-5234-10940-ms)
+  - [DE · run 1 · seed 5235 · 10995 ms](#de-run-1-seed-5235-10995-ms)
+  - [After — revised prompt](#after-revised-prompt)
+- [Case `freies_gespraech`](#case-freiesgespraech)
+  - [EN · run 1 · seed 1234 · 10655 ms](#en-run-1-seed-1234-10655-ms)
+  - [DE · run 1 · seed 1235 · 9615 ms](#de-run-1-seed-1235-9615-ms)
+- [Case `wg_alltag`](#case-wgalltag)
+  - [EN · run 1 · seed 2234 · 10761 ms](#en-run-1-seed-2234-10761-ms)
+  - [DE · run 1 · seed 2235 · 10343 ms](#de-run-1-seed-2235-10343-ms)
+- [Case `arbeit_kollegen`](#case-arbeitkollegen)
+  - [EN · run 1 · seed 3234 · 9435 ms](#en-run-1-seed-3234-9435-ms)
+  - [DE · run 1 · seed 3235 · 8794 ms](#de-run-1-seed-3235-8794-ms)
+- [Case `diskussion`](#case-diskussion)
+  - [EN · run 1 · seed 4234 · 9941 ms](#en-run-1-seed-4234-9941-ms)
+  - [DE · run 1 · seed 4235 · 10515 ms](#de-run-1-seed-4235-10515-ms)
+- [Case `pruefung_planung`](#case-pruefungplanung)
+  - [EN · run 1 · seed 5234 · 8803 ms](#en-run-1-seed-5234-8803-ms)
+  - [DE · run 1 · seed 5235 · 7330 ms](#de-run-1-seed-5235-7330-ms)
+  - [Full before/after feedback (same case/seed)](#full-beforeafter-feedback-same-caseseed)
+  - [Was gut war](#was-gut-war)
+  - [Wichtigste Fehler](#wichtigste-fehler)
+  - [Besser ausdrücken](#besser-ausdrcken)
+  - [Tipp für das nächste Gespräch](#tipp-fr-das-nchste-gesprch)
+  - [Was gut war](#was-gut-war)
+  - [Wichtigste Fehler](#wichtigste-fehler)
+  - [Besser ausdrücken](#besser-ausdrcken)
+  - [Tipp für das nächste Gespräch](#tipp-fr-das-nchste-gesprch)
+  - [Round 1 re-eval — checker fixes, current prompt](#round-1-re-eval-checker-fixes-current-prompt)
+- [Case `freies_gespraech`](#case-freiesgespraech)
+  - [EN · run 1 · seed 1234 · 25713 ms](#en-run-1-seed-1234-25713-ms)
+  - [DE · run 1 · seed 1235 · 9487 ms](#de-run-1-seed-1235-9487-ms)
+- [Case `wg_alltag`](#case-wgalltag)
+  - [EN · run 1 · seed 2234 · 10240 ms](#en-run-1-seed-2234-10240-ms)
+  - [DE · run 1 · seed 2235 · 10577 ms](#de-run-1-seed-2235-10577-ms)
+- [Case `arbeit_kollegen`](#case-arbeitkollegen)
+  - [EN · run 1 · seed 3234 · 9086 ms](#en-run-1-seed-3234-9086-ms)
+  - [DE · run 1 · seed 3235 · 8856 ms](#de-run-1-seed-3235-8856-ms)
+- [Case `diskussion`](#case-diskussion)
+  - [EN · run 1 · seed 4234 · 9187 ms](#en-run-1-seed-4234-9187-ms)
+  - [DE · run 1 · seed 4235 · 9136 ms](#de-run-1-seed-4235-9136-ms)
+- [Case `pruefung_planung`](#case-pruefungplanung)
+  - [EN · run 1 · seed 5234 · 8840 ms](#en-run-1-seed-5234-8840-ms)
+  - [DE · run 1 · seed 5235 · 7364 ms](#de-run-1-seed-5235-7364-ms)
+- [Review (Claude Code fills this in)](#review-claude-code-fills-this-in)
+  - [Follow-up (round 1) — required changes](#follow-up-round-1-required-changes)
 
 **Branch:** `task/T016-feedback-quality` · **Mode:** Code · **Owner:** Kilo Code · **Reviewer:** Claude Code
 

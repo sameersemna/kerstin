@@ -1,4 +1,26 @@
+---
+title: Kerstin
+doc_type: reference
+status: active
+authority: supporting
+owner: TBD
+last_reviewed: 2026-12-31
+supersedes: []
+related:
+  - ./docs/INDEX.md
+  - ./docs/AGENTS.md
+  - ./docs/ARCHITECTURE.md
+  - ./docs/requirements/PRD.md
+  - ./docs/requirements/SRS.md
+  - ./docs/ROADMAP.md
+  - ./docs/STATUS.md
+agent_notes: Start with docs/INDEX.md for agent navigation. Use canonical docs instead of duplicating facts from this quickstart.
+---
+
 # Kerstin
+
+> **This document is the source of truth for:** project quickstart and a concise human-facing overview.
+> **It is NOT the source of truth for:** architecture, requirements, current status or decisions.
 
 A local, real-time German speaking partner at **B2 level**. You talk; Kerstin — a fellow B2 learner from Göteborg living in Berlin — talks back, asks follow-up questions and disagrees with you. She does **not** correct you mid-conversation; at the end you get a short feedback report.
 
@@ -115,20 +137,12 @@ All settings are `KERSTIN_*` environment variables (see `.env.example`, defined 
 
 ## Project docs
 
-| File | Purpose |
-|---|---|
-| `CLAUDE.md` | Instructions for Claude Code (lead / reviewer) |
-| `AGENTS.md`, `.kilocode/rules/` | Instructions for Kilo Code (worker) |
-| `docs/ARCHITECTURE.md` | Components and turn flow |
-| `docs/PROTOCOL.md` | WebSocket message contract |
-| `docs/ROADMAP.md` | Phases and task IDs |
-| `docs/WORKFLOW.md` | Lead ↔ worker loop, task format, review |
-| `docs/STATUS.md` | What works, what is unverified |
-| `docs/DECISIONS.md` | Decision log |
-| `docs/PRIVACY.md` | Data and retention notice |
-| `docs/IMPRESSUM.md` | German operator-information template with placeholders |
-| `docs/AI_DISCLOSURE.md` | Visible AI-system disclosure |
-| `docs/CLOUD_DEPLOYMENT.md` | Vendor-neutral Docker/GPU cloud path and cost model |
-| `docs/LICENSES.md` | Component licenses (matters if Kerstin goes public) |
-| `docs/RELEASE_GATES.md` | External operator, cloud, manual, policy and legal release evidence |
-| `docs/tasks/` | Task specs for Kilo Code |
+The canonical documentation entry point is [docs/INDEX.md](docs/INDEX.md).
+It links to product requirements, architecture, protocol, status, roadmap,
+backlog, decisions, testing, UI/UX evidence and public-release gates.
+
+Agent-specific compatibility entries:
+
+- [AGENTS.md](AGENTS.md)
+- [CLAUDE.md](CLAUDE.md)
+- [.kilocode/rules/kerstin-worker.md](.kilocode/rules/kerstin-worker.md)

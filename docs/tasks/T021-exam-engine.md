@@ -1,4 +1,50 @@
+---
+title: "T021 — Exam training engine (B2 speaking, two presets) — server side"
+doc_type: planning
+status: deprecated
+authority: supporting
+owner: TBD
+last_reviewed: 2026-12-31
+supersedes: []
+related:
+  - ../ROADMAP.md
+  - ../STATUS.md
+  - ../backlog.md
+  - ../WORKFLOW.md
+agent_notes: Historical task record; do not override current canonical state.
+---
+
 # T021 — Exam training engine (B2 speaking, two presets) — server side
+
+> **This document is the source of truth for:** the historical task specification and Worker report for T021 — Exam training engine (B2 speaking, two presets) — server side.
+> **It is NOT the source of truth for:** current implementation state or roadmap/status rulings; use STATUS.md, ROADMAP.md and backlog.md.
+
+
+## Table of contents
+- [Goal](#goal)
+- [Context and design (lead, D021)](#context-and-design-lead-d021)
+- [Spec](#spec)
+- [Files allowed to change](#files-allowed-to-change)
+- [Out of scope](#out-of-scope)
+- [Acceptance criteria](#acceptance-criteria)
+- [Worker report (Kilo Code fills this in)](#worker-report-kilo-code-fills-this-in)
+- [Preset `praesentation_diskussion_planung` — Präsentation, Diskussion und Planung](#preset-praesentationdiskussionplanung-prsentation-diskussion-und-planung)
+- [Preset `vortrag_diskussion` — Vortrag und Diskussion](#preset-vortragdiskussion-vortrag-und-diskussion)
+  - [Round 1 — exam.md wording + eval realism](#round-1-exammd-wording-eval-realism)
+- [Run `praesentation_diskussion_planung / A — Homeoffice / Berlin / autofrei / Abschied` — Präsentation, Diskussion und Planung](#run-praesentationdiskussionplanung-a-homeoffice-berlin-autofrei-abschied-prsentation-diskussion-und-planung)
+- [Run `vortrag_diskussion / A — Homeoffice / Berlin / autofrei / Abschied` — Vortrag und Diskussion](#run-vortragdiskussion-a-homeoffice-berlin-autofrei-abschied-vortrag-und-diskussion)
+- [Run `praesentation_diskussion_planung / B — Reisen / Bouldern / Homeoffice / Wochenende` — Präsentation, Diskussion und Planung](#run-praesentationdiskussionplanung-b-reisen-bouldern-homeoffice-wochenende-prsentation-diskussion-und-planung)
+- [Run `vortrag_diskussion / B — Reisen / Bouldern / Homeoffice / Wochenende` — Vortrag und Diskussion](#run-vortragdiskussion-b-reisen-bouldern-homeoffice-wochenende-vortrag-und-diskussion)
+  - [Round 2 — part-specific markers + exam no_question scope](#round-2-part-specific-markers-exam-noquestion-scope)
+- [Run `praesentation_diskussion_planung / A — Homeoffice / Berlin / autofrei / Abschied` — Präsentation, Diskussion und Planung](#run-praesentationdiskussionplanung-a-homeoffice-berlin-autofrei-abschied-prsentation-diskussion-und-planung)
+- [Run `vortrag_diskussion / A — Homeoffice / Berlin / autofrei / Abschied` — Vortrag und Diskussion](#run-vortragdiskussion-a-homeoffice-berlin-autofrei-abschied-vortrag-und-diskussion)
+- [Run `praesentation_diskussion_planung / B — Reisen / Bouldern / Homeoffice / Wochenende` — Präsentation, Diskussion und Planung](#run-praesentationdiskussionplanung-b-reisen-bouldern-homeoffice-wochenende-prsentation-diskussion-und-planung)
+- [Run `vortrag_diskussion / B — Reisen / Bouldern / Homeoffice / Wochenende` — Vortrag und Diskussion](#run-vortragdiskussion-b-reisen-bouldern-homeoffice-wochenende-vortrag-und-diskussion)
+- [Review (Claude Code fills this in)](#review-claude-code-fills-this-in)
+  - [Follow-up (round 1) — required changes](#follow-up-round-1-required-changes)
+  - [Review — round 1](#review-round-1)
+  - [Follow-up (round 2) — required changes](#follow-up-round-2-required-changes)
+  - [Review — round 2](#review-round-2)
 
 **Branch:** `task/T021-exam-engine` · **Mode:** Code · **Owner:** Kilo Code · **Reviewer:** Claude Code
 

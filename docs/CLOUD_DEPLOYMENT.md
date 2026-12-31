@@ -1,4 +1,19 @@
+---
+title: "Cloud GPU deployment path"
+doc_type: architecture
+status: active
+authority: source-of-truth
+owner: TBD
+last_reviewed: 2026-12-31
+supersedes: []
+related: []
+agent_notes: Use this document according to its scope and authority.
+---
+
 # Cloud GPU deployment path
+
+> **This document is the source of truth for:** vendor-neutral cloud deployment topology and operator setup.
+> **It is NOT the source of truth for:** live provider evidence or public-release approval.
 
 This is a vendor-neutral single-node deployment design. It is not a live
 provisioning script and does not require a cloud account or credentials.
@@ -21,6 +36,10 @@ flowchart LR
 - Piper runs in the app container unless a separate TTS is explicitly added,
 - a reverse proxy terminates public TLS and forwards to the app,
 - auth and limits protect public HTTP/WebSocket routes when enabled.
+
+For Kokoro-only or explicit sidecar operations, see
+[tts_server/README.md](../tts_server/README.md). That document is supporting
+operational detail; this document remains the cloud topology source.
 
 ## Prerequisites
 

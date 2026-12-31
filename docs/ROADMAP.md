@@ -1,4 +1,22 @@
+---
+title: "Roadmap"
+doc_type: planning
+status: active
+authority: source-of-truth
+owner: TBD
+last_reviewed: 2026-12-31
+supersedes: []
+related: []
+agent_notes: Use this document according to its scope and authority.
+---
+
 # Roadmap
+
+> **This document is the source of truth for:** long-term direction and task-phase commitments.
+> **It is NOT the source of truth for:** current verified state or itemized open work.
+
+Use [STATUS.md](./STATUS.md) for verified evidence and [backlog.md](./backlog.md)
+for itemized follow-up work.
 
 The lead (Claude Code) ticks items and writes task files. IDs are stable — refer to them in branches and commits.
 

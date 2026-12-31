@@ -1,4 +1,45 @@
+---
+title: "T015 — Model comparison for German correctness: qwen3:14b vs gemma4:26b"
+doc_type: planning
+status: deprecated
+authority: supporting
+owner: TBD
+last_reviewed: 2026-12-31
+supersedes: []
+related:
+  - ../ROADMAP.md
+  - ../STATUS.md
+  - ../backlog.md
+  - ../WORKFLOW.md
+agent_notes: Historical task record; do not override current canonical state.
+---
+
 # T015 — Model comparison for German correctness: qwen3:14b vs gemma4:26b
+
+> **This document is the source of truth for:** the historical task specification and Worker report for T015 — Model comparison for German correctness: qwen3:14b vs gemma4:26b.
+> **It is NOT the source of truth for:** current implementation state or roadmap/status rulings; use STATUS.md, ROADMAP.md and backlog.md.
+
+
+## Table of contents
+- [Goal](#goal)
+- [Context](#context)
+- [Spec](#spec)
+- [Hard rules](#hard-rules)
+- [Files allowed to change](#files-allowed-to-change)
+- [Out of scope](#out-of-scope)
+- [Acceptance criteria](#acceptance-criteria)
+- [Worker report (Kilo Code fills this in)](#worker-report-kilo-code-fills-this-in)
+  - [Step 3 — `think: false` for `gemma4:26b`](#step-3-think-false-for-gemma426b)
+  - [`ollama ps` while both models were resident](#ollama-ps-while-both-models-were-resident)
+  - [Eval run 1 — `qwen3:14b`, seed 1234](#eval-run-1-qwen314b-seed-1234)
+  - [Eval run 2 — `qwen3:14b`, seed 99](#eval-run-2-qwen314b-seed-99)
+  - [Eval run 3 — `gemma4:26b`, seed 1234](#eval-run-3-gemma426b-seed-1234)
+  - [Eval run 4 — `gemma4:26b`, seed 99](#eval-run-4-gemma426b-seed-99)
+  - [Bench tables — `qwen3:14b` (`--runs 2`)](#bench-tables-qwen314b-runs-2)
+  - [Bench tables — `gemma4:26b` (`--runs 2`)](#bench-tables-gemma426b-runs-2)
+  - [Default-behaviour check (no new flags)](#default-behaviour-check-no-new-flags)
+  - [Cool-down mechanism check (`--cool-at 58 --cool-to 55`)](#cool-down-mechanism-check-cool-at-58-cool-to-55)
+- [Review (Claude Code fills this in)](#review-claude-code-fills-this-in)
 
 **Branch:** `task/T015-model-german` · **Mode:** Code · **Owner:** Kilo Code · **Reviewer:** Claude Code
 
