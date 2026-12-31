@@ -46,16 +46,17 @@ test.describe("Theme engine (R1 H5, R2 dark purity, R1 C1/M4 tokens)", () => {
         warn: root.getPropertyValue("--warn").trim(),
       };
     });
-    expect(tokens.bg, "dark bg is not pure black (#000) neither white").toBe("#171614");
-    expect(tokens.panel, "dark panel avoids #FFFFFF glare").toBe("#201f1c");
-    // R1 C1: label on accent buttons is dark ink on the light-blue accent (7.68:1)
-    expect(tokens.onAccent).toBe("#171614");
+    expect(tokens.bg, "dark bg is not pure black (#000) neither white").toBe("#16130d");
+    expect(tokens.panel, "dark panel avoids #FFFFFF glare").toBe("#231f19");
+    // R1 C1: label on accent buttons is dark blue ink on the light-blue accent
+    expect(tokens.onAccent).toBe("#003259");
     // R2 H2/M2: AAA tokens
-    expect(tokens.muted).toBe("#b1a99d");
-    expect(tokens.whoFg).toBe("#cdc4b6");
-    expect(tokens.warn).toBe("#e4986e");
+    expect(tokens.muted).toBe("#c2c7d0");
+    expect(tokens.whoFg).toBe("#c2c7d0");
+    expect(tokens.warn).toBe("#ffb599");
     const primary = await page.locator("#startBtn").evaluate((el) => getComputedStyle(el));
-    expect(primary.color, "dark: computed on-accent label color").toBe("rgb(23, 22, 20)");
+    expect(primary.color, "dark: computed on-accent label color").toBe("rgb(0, 50, 89)");
+    expect(primary.backgroundColor, "dark: computed accent background").toBe("rgb(160, 202, 254)");
     // no visible opaque element painted pure white in dark mode
     const whitePainted = await page.evaluate(() =>
       Array.from(document.querySelectorAll("body *"))
@@ -69,10 +70,20 @@ test.describe("Theme engine (R1 H5, R2 dark purity, R1 C1/M4 tokens)", () => {
     expect(whitePainted, "no #FFFFFF background surfaces in dark mode").toBe(0);
   });
 
+  test("dashboard preserves a saved light theme in an OS-dark browser", async ({ page }) => {
+    await setTheme(page, "light");
+    await page.goto("/dashboard.html");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+    const bg = await page.evaluate(() =>
+      getComputedStyle(document.documentElement).getPropertyValue("--bg").trim()
+    );
+    expect(bg).toBe("#fff8f2");
+  });
+
   test("R1 C1: light keeps white-on-accent primary (6.84:1)", async ({ page }) => {
     await setTheme(page, "light");
     const primary = await page.locator("#startBtn").evaluate((el) => getComputedStyle(el));
     expect(primary.color).toBe("rgb(255, 255, 255)");
-    expect(primary.backgroundColor).toBe("rgb(31, 95, 139)");
+    expect(primary.backgroundColor).toBe("rgb(15, 66, 111)");
   });
 });

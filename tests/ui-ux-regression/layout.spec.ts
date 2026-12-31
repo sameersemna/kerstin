@@ -80,6 +80,92 @@ test.describe("Responsive layout, overflow & target sizes (R1 C2, R2 C1/H1/H3, 2
     expect(computed, "cap resolves proportionally").toMatch(/^min\(85%, /);
   });
 
+  test("history search controls are grouped in a bordered panel", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 1024 });
+    await page.goto("/history.html");
+    const panel = await page.locator(".history-search-panel").evaluate((el) => {
+      const cs = getComputedStyle(el);
+      const form = el.querySelector(".history-search") as HTMLElement;
+      return {
+        borderWidth: cs.borderWidth,
+        borderRadius: cs.borderRadius,
+        padding: cs.padding,
+        formVisible: form.offsetWidth > 0 && form.offsetHeight > 0,
+      };
+    });
+    expect(panel.borderWidth).toBe("1px");
+    expect(panel.borderRadius).toBe("12px");
+    expect(parseFloat(panel.padding)).toBeGreaterThanOrEqual(12);
+    expect(panel.formVisible).toBe(true);
+  });
+
+  test("desktop exam panel uses an 8/12 task-and-control split", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 1024 });
+    await page.reload();
+    const layout = await page.evaluate(() => {
+      const panel = document.getElementById("examPanel") as HTMLElement;
+      panel.hidden = false;
+      const cs = getComputedStyle(panel);
+      return {
+        display: cs.display,
+        columns: cs.gridTemplateColumns,
+      };
+    });
+    expect(layout.display).toBe("grid");
+    expect(layout.columns).toMatch(/.+ .+/);
+  });
+
+  test("desktop setup fields are open and utility actions stay on the right", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 1024 });
+    await page.reload();
+    const layout = await page.evaluate(() => {
+      const setup = document.querySelector(".sessionSetup") as HTMLDetailsElement;
+      const summary = document.querySelector(".sessionSetup summary") as HTMLElement;
+      const fields = document.querySelector(".setupFields") as HTMLElement;
+      const secondary = document.querySelector(".secondaryActions") as HTMLElement;
+      const setupRect = setup.getBoundingClientRect();
+      const secondaryRect = secondary.getBoundingClientRect();
+      return {
+        open: setup.open,
+        summaryDisplay: getComputedStyle(summary).display,
+        fieldsDisplay: getComputedStyle(fields).display,
+        setupRight: Math.round(setupRect.right),
+        secondaryLeft: Math.round(secondaryRect.left),
+      };
+    });
+    expect(layout.open).toBe(true);
+    expect(layout.summaryDisplay).toBe("none");
+    expect(layout.fieldsDisplay).not.toBe("none");
+    expect(layout.secondaryLeft).toBeGreaterThan(layout.setupRight);
+  });
+
+  test("R2-M5: mobile session actions stay fixed and reserve safe bottom clearance", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 884 });
+    const layout = await page.evaluate(() => {
+      const bar = document.querySelector(".sessionActions") as HTMLElement;
+      const state = document.querySelector("#state") as HTMLElement;
+      const barStyle = getComputedStyle(bar);
+      const stateStyle = getComputedStyle(state);
+      const barRect = bar.getBoundingClientRect();
+      return {
+        position: barStyle.position,
+        bottom: barStyle.bottom,
+        left: barStyle.left,
+        right: barStyle.right,
+        height: Math.round(barRect.height),
+        bodyBottomPadding: parseFloat(getComputedStyle(document.body).paddingBottom),
+        statusRadius: stateStyle.borderRadius,
+      };
+    });
+    expect(layout.position).toBe("fixed");
+    expect(layout.bottom).toBe("0px");
+    expect(layout.left).toBe("0px");
+    expect(layout.right).toBe("0px");
+    expect(layout.height).toBeGreaterThanOrEqual(60);
+    expect(layout.bodyBottomPadding).toBeGreaterThanOrEqual(68);
+    expect(layout.statusRadius).toBe("9999px");
+  });
+
   test("target sizes: ≥24px floor desktop, ≥44px on mobile touch", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     const sizes = await page.evaluate(() =>
@@ -119,6 +205,9 @@ test.describe("Responsive layout, overflow & target sizes (R1 C2, R2 C1/H1/H3, 2
     }
     // spacing: destructive 'Alle löschen' far from other buttons (R2 ≥8px separation)
     const clearance = await page2.evaluate(() => {
+      window.scrollTo(0, document.documentElement.scrollHeight);
+      const clearEl = document.querySelector("#clearMistakes") as HTMLElement;
+      clearEl.scrollIntoView({ block: "center" });
       const clear = document.querySelector("#clearMistakes")!.getBoundingClientRect();
       const others = Array.from(document.querySelectorAll("button"))
         .filter((b) => b.id !== "clearMistakes" && (b as HTMLElement).offsetParent !== null)

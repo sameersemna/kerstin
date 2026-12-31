@@ -22,6 +22,8 @@ test.describe("Keyboard navigation, focus visibility & traps (R1 H1, 2.4.7/2.4.1
   });
 
   test("focus-visible outline renders solid 2px on tabbed controls (R1 H1)", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 884 });
+    await page.reload();
     await page.locator(".sessionSetup summary").click();
     for (const sel of ["#mode", "#startBtn", "#themeToggle", ".sessionSetup summary"]) {
       await page.locator(sel).focus();

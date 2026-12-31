@@ -23,7 +23,7 @@
   <header>
     <h1>Kerstin <span class="sub">Deutsch sprechen · B2</span></h1>
     <div class="controls">
-      <details class="sessionSetup">
+      <details class="sessionSetup" open>
         <summary>Sitzungseinstellungen</summary>
         <div class="setupFields">
           <select id="mode" aria-label="Modus">
@@ -138,7 +138,14 @@
     (function () {
       const setup = document.querySelector(".sessionSetup");
       if (!setup) return;
-      setup.open = false;
+      const viewport = window.matchMedia("(max-width: 800px)");
+      const updateSetupForViewport = () => {
+        setup.open = !viewport.matches;
+      };
+      updateSetupForViewport();
+      if (typeof viewport.addEventListener === "function") {
+        viewport.addEventListener("change", updateSetupForViewport);
+      }
     })();
   </script>
   <script src="mic_gate.js"></script>

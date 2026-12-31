@@ -1,11 +1,13 @@
 {
   "stitchProjectId": "3253855799073165922",
-  "variantCallCount": 19,
-  "recursiveIterations": 20,
-  "currentIteration": 20,
+  "variantCallCount": 25,
+  "recursiveIterations": 40,
+  "currentIteration": 40,
   "cycleStatus": "completed",
-  "lastRecursiveSyncAt": "2026-12-30T21:10:00+01:00",
-  "projectPreview": "designs/cycle-17-metrics-legal-preview.png",
+  "lastRecursiveSyncAt": "2026-12-31T08:40:37Z",
+  "lastVisualComparisonAt": "2026-12-31T08:40:37Z",
+  "comparisonReport": ".stitch/iteration-10b-long-horizon-report-2026-12-31.md",
+  "projectPreview": "local/iteration-10b-main-desktop.png",
   "previewHistory": [
     "designs/cycle-1-main-preview.png",
     "designs/cycle-2-metrics-legal-preview.png",
@@ -14,10 +16,17 @@
     "designs/cycle-7-to-9-cross-screen-preview.png",
     "designs/cycle-10-login-history-preview.png",
     "designs/cycle-14-final-cross-screen-preview.png",
-    "designs/cycle-17-metrics-legal-preview.png"
+    "designs/cycle-17-metrics-legal-preview.png",
+    "local/iteration-10-main-desktop.png",
+    "local/iteration-10-main-mobile-active.png"
   ],
   "variantTimeouts": [
-    "main-conversation"
+    "main-conversation",
+    "iteration-4-main-desktop",
+    "iteration-6-cross-screen",
+    "iteration-10b-main-states",
+    "iteration-10b-history-login-metrics",
+    "iteration-10b-exam-feedback-legal"
   ],
   "variantRetries": [
     "main-conversation"
@@ -41,7 +50,13 @@
     "metrics-legal-c12",
     "exam-feedback-c15",
     "history-login-c16",
-    "metrics-legal-c17"
+    "metrics-legal-c17",
+    "iteration-4-main-desktop",
+    "iteration-5-mobile-main-history",
+    "iteration-6-cross-screen",
+    "iteration-10b-main-states",
+    "iteration-10b-history-login-metrics",
+    "iteration-10b-exam-feedback-legal"
   ],
   "features": {
     "main-conversation": {
@@ -53,12 +68,12 @@
         "frontend/style.css"
       ],
       "syncStatus": "synced",
-      "lastSyncedAt": "2026-12-30T19:28:00+01:00",
+      "lastSyncedAt": "2026-12-31T07:48:14Z",
       "comparisonStatus": "fixed",
-      "discrepanciesFixed": ["mobile sticky header", "safe-area action spacing", "desktop setup density"],
+      "discrepanciesFixed": ["mobile active action bar", "mobile idle action bar", "safe-area action spacing", "desktop setup fields open", "desktop utility navigation right-aligned", "Stitch palette alignment", "status pill"],
       "discrepanciesRemaining": [],
-      "lastComparedAt": "2026-12-30T22:03:56Z",
-      "notes": "Main idle/active/speaking/mobile layouts use existing CSS tokens and behavior; Stitch Tailwind/CDN code was not applied."
+      "lastComparedAt": "2026-12-31T08:17:48Z",
+      "notes": "10-iteration pass aligned main desktop/mobile with the Stitch palette and active-session action behavior; no functionality or live-region changes were made."
     },
     "exam": {
       "stitchProjectId": "3253855799073165922",
@@ -70,12 +85,12 @@
         "frontend/style.css"
       ],
       "syncStatus": "synced",
-      "lastSyncedAt": "2026-12-30T19:28:00+01:00",
-      "comparisonStatus": "deferred",
-      "discrepanciesFixed": [],
-      "discrepanciesRemaining": ["individual screenshot unavailable", "dynamic exam state not captured"],
-      "lastComparedAt": "2026-12-30T22:03:56Z",
-      "notes": "Exam design is preserved for a later layout pass; existing exam state machine remains unchanged."
+      "lastSyncedAt": "2026-12-31T07:48:14Z",
+      "comparisonStatus": "fixed",
+      "discrepanciesFixed": ["desktop 8/12 task-and-control split", "hidden panel precedence"],
+      "discrepanciesRemaining": ["dynamic live-state screenshot unavailable"],
+      "lastComparedAt": "2026-12-31T08:40:37Z",
+      "notes": "Exam layout is improved without changing the exam state machine or scoring logic."
     },
     "feedback": {
       "stitchProjectId": "3253855799073165922",
@@ -87,11 +102,11 @@
         "frontend/style.css"
       ],
       "syncStatus": "synced",
-      "lastSyncedAt": "2026-12-30T19:28:00+01:00",
+      "lastSyncedAt": "2026-12-31T07:48:14Z",
       "comparisonStatus": "deferred",
       "discrepanciesFixed": ["feedback and estimate surfaces moved into the conversation column"],
       "discrepanciesRemaining": ["individual screenshot unavailable", "dynamic feedback state not captured"],
-      "lastComparedAt": "2026-12-30T22:03:56Z",
+      "lastComparedAt": "2026-12-31T08:17:48Z",
       "notes": "Feedback/estimate layout remains for a later token-matched visual pass."
     },
     "history": {
@@ -104,12 +119,12 @@
         "frontend/style.css"
       ],
       "syncStatus": "synced",
-      "lastSyncedAt": "2026-12-30T19:28:00+01:00",
+      "lastSyncedAt": "2026-12-31T07:48:14Z",
       "comparisonStatus": "fixed",
-      "discrepanciesFixed": ["mobile sticky history header", "card and action safe separation"],
-      "discrepanciesRemaining": ["subtle desktop card density"],
-      "lastComparedAt": "2026-12-30T22:03:56Z",
-      "notes": "Existing local card/search/export/delete/load-more behavior is preserved; no layout-breaking behavior changed."
+      "discrepanciesFixed": ["mobile sticky history header", "card and action safe separation", "1100px cross-screen content width", "bordered search panel"],
+      "discrepanciesRemaining": ["populated-state card density unavailable"],
+      "lastComparedAt": "2026-12-31T08:40:37Z",
+      "notes": "Existing card/search/export/delete/load-more behavior is preserved; the 10b pass added a grouped 12px search panel."
     },
     "login": {
       "stitchProjectId": "3253855799073165922",
@@ -121,11 +136,11 @@
         "frontend/style.css"
       ],
       "syncStatus": "synced",
-      "lastSyncedAt": "2026-12-30T19:28:00+01:00",
+      "lastSyncedAt": "2026-12-31T07:48:14Z",
       "comparisonStatus": "matched",
       "discrepanciesFixed": ["login theme control placement", "mobile card spacing"],
       "discrepanciesRemaining": [],
-      "lastComparedAt": "2026-12-30T22:03:56Z",
+      "lastComparedAt": "2026-12-31T08:17:48Z",
       "notes": "Centered card and theme control mapped to local CSS and existing login handler."
     },
     "metrics": {
@@ -138,12 +153,12 @@
         "frontend/style.css"
       ],
       "syncStatus": "synced",
-      "lastSyncedAt": "2026-12-30T19:28:00+01:00",
-      "comparisonStatus": "matched",
-      "discrepanciesFixed": ["status-strip hierarchy", "refresh busy state"],
+      "lastSyncedAt": "2026-12-31T07:48:14Z",
+      "comparisonStatus": "fixed",
+      "discrepanciesFixed": ["status-strip hierarchy", "refresh busy state", "saved theme pre-paint", "theme script on /dashboard.html"],
       "discrepanciesRemaining": [],
-      "lastComparedAt": "2026-12-30T22:03:56Z",
-      "notes": "Status-strip layout added; /health refresh and counter rendering remain unchanged."
+      "lastComparedAt": "2026-12-31T08:17:48Z",
+      "notes": "Status-strip layout added; /health refresh and counter rendering remain unchanged. 1100px dashboard width and palette tokens are aligned."
     },
     "privacy": {
       "stitchProjectId": "3253855799073165922",
@@ -153,11 +168,11 @@
         "frontend/style.css"
       ],
       "syncStatus": "synced",
-      "lastSyncedAt": "2026-12-30T19:28:00+01:00",
+      "lastSyncedAt": "2026-12-31T07:48:14Z",
       "comparisonStatus": "deferred",
       "discrepanciesFixed": [],
       "discrepanciesRemaining": ["individual screenshot unavailable"],
-      "lastComparedAt": "2026-12-30T22:03:56Z",
+      "lastComparedAt": "2026-12-31T08:17:48Z",
       "notes": "Legal copy and placeholders were not changed; a later layout-only pass can improve section hierarchy."
     },
     "impressum": {
@@ -168,11 +183,11 @@
         "frontend/style.css"
       ],
       "syncStatus": "synced",
-      "lastSyncedAt": "2026-12-30T19:28:00+01:00",
+      "lastSyncedAt": "2026-12-31T07:48:14Z",
       "comparisonStatus": "deferred",
       "discrepanciesFixed": [],
       "discrepanciesRemaining": ["individual screenshot unavailable"],
-      "lastComparedAt": "2026-12-30T22:03:56Z",
+      "lastComparedAt": "2026-12-31T08:17:48Z",
       "notes": "Operator placeholders remain untouched pending legal/operator evidence."
     },
     "ai-disclosure": {
@@ -183,11 +198,11 @@
         "frontend/style.css"
       ],
       "syncStatus": "synced",
-      "lastSyncedAt": "2026-12-30T19:28:00+01:00",
+      "lastSyncedAt": "2026-12-31T07:48:14Z",
       "comparisonStatus": "deferred",
       "discrepanciesFixed": [],
       "discrepanciesRemaining": ["individual screenshot unavailable"],
-      "lastComparedAt": "2026-12-30T22:03:56Z",
+      "lastComparedAt": "2026-12-31T08:17:48Z",
       "notes": "Disclosure content remains unchanged; layout-only design pass remains optional."
     }
   }
