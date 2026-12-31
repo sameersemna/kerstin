@@ -115,6 +115,22 @@ test.describe("Responsive layout, overflow & target sizes (R1 C2, R2 C1/H1/H3, 2
     expect(layout.columns).toMatch(/.+ .+/);
   });
 
+  test("login heading stays one line on desktop", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 1024 });
+    await page.goto("/login.html");
+    const layout = await page.evaluate(() => {
+      const card = document.querySelector(".auth-card") as HTMLElement;
+      const heading = document.querySelector(".auth-card-head h1") as HTMLElement;
+      const cs = getComputedStyle(heading);
+      return {
+        cardWidth: Math.round(card.getBoundingClientRect().width),
+        headingWhiteSpace: cs.whiteSpace,
+      };
+    });
+    expect(layout.cardWidth).toBeGreaterThanOrEqual(420);
+    expect(layout.headingWhiteSpace).toBe("nowrap");
+  });
+
   test("desktop setup fields are open and utility actions stay on the right", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 1024 });
     await page.reload();

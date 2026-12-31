@@ -187,6 +187,8 @@
   }
 
   async function loadHistory(query = "", cursor = null, append = false) {
+    listEl.setAttribute("aria-busy", "true");
+    statusEl.textContent = "Wird geladen …";
     try {
       const cursorParam = cursor
         ? `&cursor=${encodeURIComponent(cursor)}`
@@ -227,6 +229,8 @@
       clearBtn.disabled = true;
       loadMoreBtn.hidden = true;
       listEl.replaceChildren();
+    } finally {
+      listEl.setAttribute("aria-busy", "false");
     }
   }
 

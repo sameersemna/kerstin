@@ -10,6 +10,9 @@
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     status.textContent = "";
+    form.setAttribute("aria-busy", "true");
+    button.setAttribute("aria-busy", "true");
+    button.textContent = "Wird angemeldet …";
     button.disabled = true;
     try {
       const response = await fetch("/api/auth/login", {
@@ -23,6 +26,9 @@
       if (!response.ok) {
         status.textContent = "Anmeldung fehlgeschlagen.";
         token.value = "";
+        form.setAttribute("aria-busy", "false");
+        button.setAttribute("aria-busy", "false");
+        button.textContent = "Anmelden";
         button.disabled = false;
         return;
       }
@@ -30,6 +36,9 @@
       location.assign("/");
     } catch {
       status.textContent = "Anmeldung konnte nicht erreicht werden.";
+      form.setAttribute("aria-busy", "false");
+      button.setAttribute("aria-busy", "false");
+      button.textContent = "Anmelden";
       button.disabled = false;
     }
   });

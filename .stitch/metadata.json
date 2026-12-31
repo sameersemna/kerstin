@@ -1,13 +1,13 @@
 {
   "stitchProjectId": "3253855799073165922",
-  "variantCallCount": 25,
-  "recursiveIterations": 40,
-  "currentIteration": 40,
+  "variantCallCount": 28,
+  "recursiveIterations": 50,
+  "currentIteration": 50,
   "cycleStatus": "completed",
-  "lastRecursiveSyncAt": "2026-12-31T08:40:37Z",
-  "lastVisualComparisonAt": "2026-12-31T08:40:37Z",
-  "comparisonReport": ".stitch/iteration-10b-long-horizon-report-2026-12-31.md",
-  "projectPreview": "local/iteration-10b-main-desktop.png",
+  "lastRecursiveSyncAt": "2026-12-31T10:26:28Z",
+  "lastVisualComparisonAt": "2026-12-31T10:41:26Z",
+  "comparisonReport": ".stitch/visual-comparison-2026-12-31-d2.md",
+  "projectPreview": "local/iteration-10c-exam-desktop.png",
   "previewHistory": [
     "designs/cycle-1-main-preview.png",
     "designs/cycle-2-metrics-legal-preview.png",
@@ -26,7 +26,9 @@
     "iteration-6-cross-screen",
     "iteration-10b-main-states",
     "iteration-10b-history-login-metrics",
-    "iteration-10b-exam-feedback-legal"
+    "iteration-10b-exam-feedback-legal",
+    "iteration-10c-main-states",
+    "iteration-10c-history-login-metrics"
   ],
   "variantRetries": [
     "main-conversation"
@@ -56,7 +58,10 @@
     "iteration-6-cross-screen",
     "iteration-10b-main-states",
     "iteration-10b-history-login-metrics",
-    "iteration-10b-exam-feedback-legal"
+    "iteration-10b-exam-feedback-legal",
+    "iteration-10c-main-states",
+    "iteration-10c-history-login-metrics",
+    "iteration-10c-exam-feedback-legal"
   ],
   "features": {
     "main-conversation": {
@@ -72,7 +77,7 @@
       "comparisonStatus": "fixed",
       "discrepanciesFixed": ["mobile active action bar", "mobile idle action bar", "safe-area action spacing", "desktop setup fields open", "desktop utility navigation right-aligned", "Stitch palette alignment", "status pill"],
       "discrepanciesRemaining": [],
-      "lastComparedAt": "2026-12-31T08:17:48Z",
+      "lastComparedAt": "2026-12-31T10:38:44Z",
       "notes": "10-iteration pass aligned main desktop/mobile with the Stitch palette and active-session action behavior; no functionality or live-region changes were made."
     },
     "exam": {
@@ -87,9 +92,9 @@
       "syncStatus": "synced",
       "lastSyncedAt": "2026-12-31T07:48:14Z",
       "comparisonStatus": "fixed",
-      "discrepanciesFixed": ["desktop 8/12 task-and-control split", "hidden panel precedence"],
+      "discrepanciesFixed": ["desktop 8/12 task-and-control split", "hidden panel precedence", "clear Reddit Mono countdown block"],
       "discrepanciesRemaining": ["dynamic live-state screenshot unavailable"],
-      "lastComparedAt": "2026-12-31T08:40:37Z",
+      "lastComparedAt": "2026-12-31T10:38:44Z",
       "notes": "Exam layout is improved without changing the exam state machine or scoring logic."
     },
     "feedback": {
@@ -103,10 +108,10 @@
       ],
       "syncStatus": "synced",
       "lastSyncedAt": "2026-12-31T07:48:14Z",
-      "comparisonStatus": "deferred",
+      "comparisonStatus": "matched",
       "discrepanciesFixed": ["feedback and estimate surfaces moved into the conversation column"],
-      "discrepanciesRemaining": ["individual screenshot unavailable", "dynamic feedback state not captured"],
-      "lastComparedAt": "2026-12-31T08:17:48Z",
+      "discrepanciesRemaining": ["dynamic live feedback data still requires a real session"],
+      "lastComparedAt": "2026-12-31T10:38:44Z",
       "notes": "Feedback/estimate layout remains for a later token-matched visual pass."
     },
     "history": {
@@ -120,10 +125,10 @@
       ],
       "syncStatus": "synced",
       "lastSyncedAt": "2026-12-31T07:48:14Z",
-      "comparisonStatus": "fixed",
-      "discrepanciesFixed": ["mobile sticky history header", "card and action safe separation", "1100px cross-screen content width", "bordered search panel"],
-      "discrepanciesRemaining": ["populated-state card density unavailable"],
-      "lastComparedAt": "2026-12-31T08:40:37Z",
+      "comparisonStatus": "deferred",
+      "discrepanciesFixed": ["mobile sticky history header", "card and action safe separation", "1100px cross-screen content width", "bordered search panel", "loading aria-busy state"],
+      "discrepanciesRemaining": ["populated-state card density unavailable", "populated search-panel data unavailable"],
+      "lastComparedAt": "2026-12-31T10:38:44Z",
       "notes": "Existing card/search/export/delete/load-more behavior is preserved; the 10b pass added a grouped 12px search panel."
     },
     "login": {
@@ -137,10 +142,10 @@
       ],
       "syncStatus": "synced",
       "lastSyncedAt": "2026-12-31T07:48:14Z",
-      "comparisonStatus": "matched",
-      "discrepanciesFixed": ["login theme control placement", "mobile card spacing"],
+      "comparisonStatus": "fixed",
+      "discrepanciesFixed": ["login theme control placement", "mobile card spacing", "accessible submission busy state", "desktop heading stays on one line"],
       "discrepanciesRemaining": [],
-      "lastComparedAt": "2026-12-31T08:17:48Z",
+      "lastComparedAt": "2026-12-31T10:41:26Z",
       "notes": "Centered card and theme control mapped to local CSS and existing login handler."
     },
     "metrics": {
@@ -157,7 +162,7 @@
       "comparisonStatus": "fixed",
       "discrepanciesFixed": ["status-strip hierarchy", "refresh busy state", "saved theme pre-paint", "theme script on /dashboard.html"],
       "discrepanciesRemaining": [],
-      "lastComparedAt": "2026-12-31T08:17:48Z",
+      "lastComparedAt": "2026-12-31T10:26:28Z",
       "notes": "Status-strip layout added; /health refresh and counter rendering remain unchanged. 1100px dashboard width and palette tokens are aligned."
     },
     "privacy": {
@@ -172,7 +177,7 @@
       "comparisonStatus": "deferred",
       "discrepanciesFixed": [],
       "discrepanciesRemaining": ["individual screenshot unavailable"],
-      "lastComparedAt": "2026-12-31T08:17:48Z",
+      "lastComparedAt": "2026-12-31T10:26:28Z",
       "notes": "Legal copy and placeholders were not changed; a later layout-only pass can improve section hierarchy."
     },
     "impressum": {
@@ -187,7 +192,7 @@
       "comparisonStatus": "deferred",
       "discrepanciesFixed": [],
       "discrepanciesRemaining": ["individual screenshot unavailable"],
-      "lastComparedAt": "2026-12-31T08:17:48Z",
+      "lastComparedAt": "2026-12-31T10:26:28Z",
       "notes": "Operator placeholders remain untouched pending legal/operator evidence."
     },
     "ai-disclosure": {

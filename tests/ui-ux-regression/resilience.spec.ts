@@ -40,6 +40,42 @@ test.describe("Resilience against slow/failed API responses", () => {
     ).toBe(0);
   });
 
+  test("login submission exposes an accessible busy state", async ({ page }) => {
+    await page.goto("/login.html");
+    await page.route("**/api/auth/login", async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, 500));
+      await route.fulfill({
+        status: 401,
+        contentType: "application/json",
+        body: '{"detail":"invalid"}',
+      });
+    });
+    await page.locator("#username").fill("lernende");
+    await page.locator("#token").fill("invalid");
+    await page.locator("#loginButton").click();
+    await expect(page.locator("#loginForm")).toHaveAttribute("aria-busy", "true");
+    await expect(page.locator("#loginButton")).toHaveAttribute("aria-busy", "true");
+    await expect(page.locator("#loginButton")).toHaveText("Wird angemeldet …");
+    await expect(page.locator("#loginStatus")).toHaveText("Anmeldung fehlgeschlagen.");
+    await expect(page.locator("#loginButton")).toBeEnabled();
+  });
+
+  test("history loading exposes busy and completion states", async ({ page }) => {
+    await page.route("**/api/history?limit=100*", async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, 500));
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({ enabled: true, sessions: [], next_cursor: null }),
+      });
+    });
+    await page.goto("/history.html");
+    await expect(page.locator("#historyStatus")).toHaveText("Wird geladen …");
+    await expect(page.locator("#historyList")).toHaveAttribute("aria-busy", "true");
+    await expect(page.locator("#historyList")).toHaveAttribute("aria-busy", "false");
+    await expect(page.locator("#historyStatus")).toHaveText("Noch keine gespeicherten Gespräche.");
+  });
+
   test("slow /api/voices does not wedge the UI (state stays 'bereit')", async ({ page }) => {
     await page.route("**/api/voices", async (route) => {
       await new Promise((r) => setTimeout(r, 2000));
